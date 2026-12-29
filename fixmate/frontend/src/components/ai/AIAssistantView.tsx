@@ -18,7 +18,8 @@ import {
   Cpu,
   Layers,
   Wrench,
-  X
+  X,
+  Square
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { apiService } from '../../services/api';
@@ -59,6 +60,7 @@ export const AIAssistantView: React.FC<Props> = ({
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
 
   // Per-thread conversation state so switching/starting threads isolates history
   const [threads, setThreads] = useState([
@@ -127,6 +129,9 @@ export const AIAssistantView: React.FC<Props> = ({
       }
     ], targetThreadId);
 
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
     try {
       const metadata = await apiService.streamAIChat(
         {
@@ -140,7 +145,8 @@ export const AIAssistantView: React.FC<Props> = ({
             updateActiveMessages((prev) => prev.map((message) => (
               message.id === aiMessageId ? { ...message, text: accumulated } : message
             )), targetThreadId);
-          }
+          },
+          signal: controller.signal
         }
       );
 
@@ -161,17 +167,21 @@ export const AIAssistantView: React.FC<Props> = ({
           : message
       )), targetThreadId);
     } catch (err) {
-      console.warn('[AI Assistant] Streaming response failed:', err);
+      const wasAborted = controller.signal.aborted;
+      if (!wasAborted) {
+        console.warn('[AI Assistant] Streaming response failed:', err);
+      }
       updateActiveMessages((prev) => prev.map((message) => (
         message.id === aiMessageId
           ? {
               ...message,
-              text: accumulated.trim() || 'I could not complete that answer. Please retry the question, or check the local API connection.',
+              text: accumulated.trim() || (wasAborted ? 'Generation stopped.' : 'I could not complete that answer. Please retry the question, or check the local API connection.'),
               isStreaming: false
             }
           : message
       )), targetThreadId);
     } finally {
+      abortControllerRef.current = null;
       setIsGenerating(false);
     }
   };
@@ -330,7 +340,7 @@ export const AIAssistantView: React.FC<Props> = ({
 
                   {/* Text Card */}
                   <div
-                    className={`p-4 rounded-2xl text-xs sm:text-sm leading-relaxed transition-all ${
+                    className={`p-4 rounded-2xl text-xs sm:text-sm leading-relaxed transition-all select-text ${
                       msg.sender === 'user'
                         ? 'bg-studio-accent/10 text-studio-text border border-studio-accent/30 rounded-tr-none shadow-xs'
                         : 'bg-white text-studio-text border border-studio-border rounded-tl-none shadow-card'
@@ -384,15 +394,22 @@ export const AIAssistantView: React.FC<Props> = ({
                   {/* Message Meta & Action Bar */}
                   <div className="flex items-center gap-2 text-[10px] font-mono text-studio-muted px-1">
                     <span>{msg.timestamp}</span>
-                    {msg.sender === 'ai' && (
-                      <button
-                        onClick={() => handleCopy(msg.id, msg.text)}
-                        className="hover:text-studio-accent flex items-center gap-0.5 transition-colors fm-variant-icon"
-                        title="Copy message"
-                      >
-                        {copiedId === msg.id ? <Check className="w-3 h-3 text-studio-success" /> : <Copy className="w-3 h-3" />}
-                        <span>{copiedId === msg.id ? 'Copied' : 'Copy'}</span>
-                      </button>
+                    {msg.sender === 'ai' && !msg.isStreaming && msg.id !== 'welcome' && (
+                      <>
+                        {msg.deviceId && (
+                          <span className="px-1.5 py-0.5 rounded bg-studio-accent/10 border border-studio-accent/25 text-studio-accent text-[9px]">
+                            {msg.deviceId}
+                          </span>
+                        )}
+                        <button
+                          onClick={() => handleCopy(msg.id, msg.text)}
+                          className="hover:text-studio-accent flex items-center gap-0.5 transition-colors fm-variant-icon"
+                          title="Copy message"
+                        >
+                          {copiedId === msg.id ? <Check className="w-3 h-3 text-studio-success" /> : <Copy className="w-3 h-3" />}
+                          <span>{copiedId === msg.id ? 'Copied' : 'Copy'}</span>
+                        </button>
+                      </>
                     )}
                   </div>
                 </div>
@@ -482,13 +499,24 @@ export const AIAssistantView: React.FC<Props> = ({
               className="flex-1 bg-transparent py-3.5 pr-14 text-xs sm:text-sm text-studio-text placeholder-studio-muted focus:outline-none"
             />
 
-            <button
-              onClick={() => handleSend()}
-              disabled={isGenerating || (!inputQuery.trim() && !attachedImage)}
-              className="absolute right-2.5 p-2 rounded-xl bg-studio-accent hover:bg-studio-accentHover disabled:opacity-40 text-white transition-all shadow-xs fm-variant-primary"
-            >
-              <Send className="w-4 h-4" />
-            </button>
+            {isGenerating ? (
+              <button
+                type="button"
+                onClick={() => abortControllerRef.current?.abort()}
+                className="absolute right-2.5 p-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white transition-all shadow-xs"
+                title="Stop generating"
+              >
+                <Square className="w-4 h-4 fill-current" />
+              </button>
+            ) : (
+              <button
+                onClick={() => handleSend()}
+                disabled={!inputQuery.trim() && !attachedImage}
+                className="absolute right-2.5 p-2 rounded-xl bg-studio-accent hover:bg-studio-accentHover disabled:opacity-40 text-white transition-all shadow-xs fm-variant-primary"
+              >
+                <Send className="w-4 h-4" />
+              </button>
+            )}
           </div>
 
           <div className="mt-2 flex items-center justify-between text-[11px] font-mono text-studio-muted">

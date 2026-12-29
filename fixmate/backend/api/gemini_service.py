@@ -35,7 +35,7 @@ def get_gemini_model() -> str:
     return os.environ.get('GEMINI_MODEL', 'gemini-3.8-flash').strip()
 
 def get_gemini_fast_model() -> str:
-    return os.environ.get('GEMINI_FAST_MODEL', 'gemini-3-flash-preview').strip()
+    return os.environ.get('GEMINI_FAST_MODEL', 'gemini-3.5-flash-lite').strip()
 
 def get_gemini_complex_model() -> str:
     return os.environ.get('GEMINI_COMPLEX_MODEL', 'gemini-3.1-pro-preview').strip()
@@ -651,7 +651,7 @@ def call_gemini_diagnosis(
     # Start with a fast interactive model. Reasoning-heavy preview models can
     # exceed the request budget before returning a first token.
     candidate_models = []
-    for candidate in ([model_override] if model_override else []) + ['gemini-2.5-flash', get_gemini_fast_model(), primary_model, get_gemini_complex_model()]:
+    for candidate in ([model_override] if model_override else []) + [get_gemini_fast_model(), 'gemini-3.5-flash-lite', 'gemini-3.5-flash', primary_model, get_gemini_complex_model(), 'gemini-2.5-flash']:
         if candidate and candidate not in candidate_models:
             candidate_models.append(candidate)
 
@@ -1083,6 +1083,12 @@ def stream_gemini_chat(
     answer general questions without switching to a different chatbot.
     """
     extra_devices = find_devices_in_query(problem, limit=5) if problem else []
+    if not extra_devices and not device and history:
+        prior_text = ' '.join(
+            item.get('content', '') for item in history[-4:]
+            if isinstance(item, dict) and isinstance(item.get('content'), str)
+        )
+        extra_devices = find_devices_in_query(prior_text, limit=4)
     target_devices: List[Device] = []
     if device:
         target_devices.append(device)
@@ -1158,12 +1164,15 @@ CATALOGUE INDEX ({len(catalogue_rows)} devices in this project; complete ground 
 
 {device_context}
 RULES:
-1. Answer thoroughly and directly in clean markdown (`###` headings, `•` bullets, numbered steps). Give all relevant verified information requested — including full specifications, teardown notes, repairability score, serviceable components, and repair guide procedures.
+1. Structure every answer clearly for a technician or DIY repairer using clean markdown (`###` section headings, `•` bullets, numbered steps):
+   - Start with a sharp 1-2 line direct summary identifying the exact model(s) or subsystem.
+   - Include a **Verified Hardware & Specs** section when describing, comparing, or summarizing devices.
+   - Include **Root Causes & Component Impact** (using exact FixMate component keys/names when available) and **Diagnostic & Repair Steps** (numbered measurements, voltages/diode baselines, tools, or disassembly sequence).
+   - End with **Safety Precaution** covering lithium battery charge limits (<25%), thermal limits, ESD strap, or high voltage when relevant.
 2. When the user asks about multiple devices, a brand, a category, or all devices in the project, cover all matching devices clearly using the catalogue index and resolved manifests above.
 3. Ground every model-specific claim in the catalogue index or resolved device manifests. Do not fabricate part numbers, fake torque numbers, or unlisted models.
 4. If a record has no custom step-by-step repair guide published yet, share all its recorded specifications, teardown notes, repairability score, and 3D status clearly while noting that no full step guide is published.
-5. For troubleshooting or repair questions, include physical inspection checks and a clear safety notice for batteries, mains power, glass, or high voltage.
-6. Do not output raw JSON or code fences.
+5. Do not output raw JSON or code fences.
 """
 
     contents: List[Any] = []
@@ -1195,13 +1204,13 @@ RULES:
 
     primary_model = model_override or get_gemini_model()
     candidate_models: List[str] = []
-    for candidate in ([model_override] if model_override else []) + ['gemini-2.5-flash', get_gemini_fast_model(), primary_model, get_gemini_complex_model()]:
+    for candidate in ([model_override] if model_override else []) + [get_gemini_fast_model(), 'gemini-3.5-flash-lite', 'gemini-3.5-flash', primary_model, get_gemini_complex_model(), 'gemini-2.5-flash']:
         if candidate and candidate not in candidate_models:
             candidate_models.append(candidate)
 
     client = genai.Client(
         api_key=api_key,
-        http_options=types.HttpOptions(api_version='v1beta', timeout=30000)
+        http_options=types.HttpOptions(api_version='v1beta', timeout=15000)
     )
 
     emitted = False

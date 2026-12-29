@@ -569,7 +569,9 @@ function buildDeterministicChatAnswer({ devices, query, componentKey }) {
 }
 
 async function callGeminiText({ apiKey, prompt, systemInstruction }) {
-  const models = [process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-2.0-flash'].filter(Boolean);
+  const models = [process.env.GEMINI_FAST_MODEL, process.env.GEMINI_MODEL, 'gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash']
+    .filter(Boolean)
+    .filter((m, idx, arr) => arr.indexOf(m) === idx);
   for (const model of models) {
     try {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -805,17 +807,20 @@ async function handleChatStream(request) {
 
   const groundContext = buildDeviceGroundContext(devices, query);
   const systemInstruction = [
-    'You are FixMate AI, the complete hardware engineering assistant for the entire FixMate project catalogue.',
-    'Give complete, well-structured answers using the verified specs, teardown notes, serviceable components, and repair guides from the catalog context below.',
-    'If multiple devices or a brand/category are requested, cover all matching models cleanly.',
-    'If a record has no custom step-by-step repair guide published, share its specs, teardown notes, and repairability score clearly while noting that no full step guide is published.',
-    'Keep formatting clean with ### headings and bullet points (`•`).',
+    'You are FixMate AI, the complete hardware engineering & repair assistant for the FixMate 313-device catalogue.',
+    'Format answers cleanly with `###` section headings, `•` bullets, and numbered steps:',
+    '- Open with a concise 1-2 sentence direct answer identifying the target device(s) or subsystem.',
+    '- Include **Hardware Specifications** & **Teardown Notes** when summarizing or comparing devices.',
+    '- Include **Serviceable Components & Root Causes**, **Step-by-Step Checks / Repair Guide**, and **Tools & Safety Precaution** when diagnosing or repairing.',
+    '- Never wrap output in JSON or code fences. Only state specifications, part keys, and guide IDs grounded in the catalog context below.',
     '',
     '=== VERIFIED FIXMATE CATALOG CONTEXT ===',
     groundContext,
   ].join('\n');
 
-  const geminiModels = [process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-2.0-flash'].filter(Boolean);
+  const geminiModels = [process.env.GEMINI_FAST_MODEL, process.env.GEMINI_MODEL, 'gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash']
+    .filter(Boolean)
+    .filter((m, idx, arr) => arr.indexOf(m) === idx);
   const contents = [];
   for (const msg of history.slice(-6)) {
     if (msg && typeof msg.content === 'string' && msg.content.trim()) {
