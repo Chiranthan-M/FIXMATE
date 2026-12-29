@@ -888,7 +888,8 @@ export const FALLBACK_DEVICES: DeviceSummary[] = [
   }
 ];
 
-const API_BASE = '/api';
+const CONFIGURED_API_ORIGIN = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const API_BASE = CONFIGURED_API_ORIGIN ? `${CONFIGURED_API_ORIGIN}/api` : '/api';
 
 function getCsrfToken(): string {
   const match = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);

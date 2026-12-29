@@ -41,5 +41,7 @@ python backend/manage.py test api
 
 ## 3. Cloud Deployment (Vercel + Supabase / Railway)
 
-1. **Frontend**: Deploy `frontend/dist` as a static SPA on Vercel with rewrites configured in `vercel.json` to proxy `/api/*` to the Django API service.
-2. **Backend**: Deploy Django with Gunicorn/Uvicorn on Railway, Render, or AWS ECS connected to a managed PostgreSQL database. Set `ALLOWED_HOSTS` and `CORS_ALLOWED_ORIGINS` accordingly.
+1. **Frontend (Vercel):**
+   - Keep **Root Directory** as `.` (`fixmate` repo root) — `[vercel.json](../../vercel.json)` runs `npm --prefix frontend install`, `npm --prefix frontend run build`, and publishes `frontend/dist` with SPA history rewrites while `[.vercelignore](../../.vercelignore)` excludes `backend/`, `docs/`, `scripts/`, and `archive/`.
+   - Optional: set `VITE_API_URL` in Vercel Environment Variables to your hosted Django origin (e.g. `https://your-api.up.railway.app`) so `/api/*` requests connect to the backend; otherwise the frontend runs in offline catalog mode.
+2. **Backend:** Deploy Django with Gunicorn/Uvicorn on Railway, Render, or AWS ECS connected to a managed PostgreSQL database. Set `ALLOWED_HOSTS` and `CORS_ALLOWED_ORIGINS` accordingly.

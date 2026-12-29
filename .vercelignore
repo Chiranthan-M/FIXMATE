@@ -1,0 +1,20 @@
+# Exclude non-frontend workspace directories from Vercel deployment uploads
+archive/
+hardware-lab-3d/
+node_modules/
+fixmate/archive/
+fixmate/assets/
+fixmate/backend/
+fixmate/bin/
+fixmate/chrome-temp/
+fixmate/docs/
+fixmate/scripts/
+fixmate/node_modules/
+fixmate/frontend/node_modules/
+fixmate/frontend/dist/
+*.log
+*.sqlite3
+.env
+.env.*
+!fixmate/.env.example
+fixmate/backend/api.env.txt
