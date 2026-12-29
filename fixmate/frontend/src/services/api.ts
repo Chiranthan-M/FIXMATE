@@ -2282,6 +2282,61 @@ function buildFallbackDiagnosticTests(deviceId?: string): DiagnosticTestItem[] {
   return filtered.length ? filtered : FALLBACK_DIAGNOSTIC_TESTS;
 }
 
+function formatCatalogDeviceFallback(
+  dev: (typeof CATALOG_DEVICE_DATA)[string],
+  query: string,
+  componentKey?: string
+) {
+  const rules = inferClientSymptomRules(query);
+  const subSet = new Set(rules.map((r) => r.subsystem));
+  const allComps = dev.components || [];
+  const matchedComps = allComps.filter((c) => c.key === componentKey || subSet.has(c.subsystem));
+  const pickedComps = (matchedComps.length ? matchedComps : allComps).slice(0, 3);
+  const guides = (dev.guides || []).filter((g) => pickedComps.some((c) => c.key === g.target) || dev.guides.length === 1);
+  const guideIds = (guides.length ? guides : (dev.guides || [])).slice(0, 2).map((g) => g.id);
+
+  const lines = [
+    `### ${dev.brand} ${dev.name}${dev.modelNumber ? ` (${dev.modelNumber})` : ''} — Complete Hardware Profile`,
+    '',
+    `• **Category**: ${CATALOG_CATEGORY_LABELS[dev.category] || dev.category} · **Repairability Score**: ${dev.repairability > 0 ? `${dev.repairability}/10` : 'Representative baseline record'}`,
+    `• **Teardown Architecture**: ${dev.notes}`,
+  ];
+
+  const allSpecs = Object.entries(dev.specs || {});
+  if (allSpecs.length) {
+    lines.push('', '**Hardware Specifications:**');
+    allSpecs.forEach(([k, v]) => {
+      lines.push(`• **${k.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())}**: ${v}`);
+    });
+  }
+
+  if (allComps.length) {
+    lines.push('', `**Serviceable Components (${allComps.length}):**`);
+    allComps.forEach((c) => {
+      lines.push(`• **${c.name}** (\`${c.key}\`) — Subsystem: *${c.subsystem}* · Difficulty: *${c.difficulty}*`);
+    });
+  }
+
+  if ((dev.guides || []).length) {
+    lines.push('', `**Verified Repair Guides (${dev.guides.length}):**`);
+    dev.guides.forEach((g) => {
+      lines.push(`• **${g.title}** (${g.difficulty}, ~${g.minutes} min)`);
+      g.steps.slice(0, 4).forEach((s, i) => {
+        lines.push(`  ${i + 1}. **${s.title}**: ${s.instructions}${s.tool ? ` *(Tool: ${s.tool})*` : ''}`);
+      });
+    });
+  }
+
+  const matchingTest = FALLBACK_DIAGNOSTIC_TESTS.find((t) => rules.some((r) => r.subsystem === t.subsystem)) || FALLBACK_DIAGNOSTIC_TESTS[0];
+  lines.push('', '**Recommended Checks & Safety:**', `1. **${matchingTest.name}**: ${matchingTest.procedure}`, `2. **Safety**: ${matchingTest.safety_requirements}`);
+
+  return {
+    text: lines.join('\n'),
+    componentIds: pickedComps.map((c) => c.key),
+    guideIds
+  };
+}
+
 function streamFallbackAIChat(
   payload: {
     device_id?: string;
@@ -2295,7 +2350,7 @@ function streamFallbackAIChat(
 ): { device_id: string | null; component_ids: string[]; guide_ids: string[] } {
   const query = String(payload.query || payload.problem || payload.symptom || '').trim();
   const devices = resolveCatalogDevicesForPrompt(payload.device_id, query, payload.history);
-  const rules = inferClientSymptomRules(query);
+  const allDevices = Object.values(CATALOG_DEVICE_DATA);
 
   let text = '';
   let deviceId: string | null = null;
@@ -2304,63 +2359,84 @@ function streamFallbackAIChat(
 
   if (devices.length >= 2) {
     deviceId = devices[0].id;
-    const lines = [`### Hardware Comparison (${devices.map((d) => `${d.brand} ${d.name}`).join(' vs ')})`, ''];
-    for (const d of devices) {
-      const specs = Object.entries(d.specs || {}).slice(0, 5).map(([k, v]) => `**${k}**: ${v}`).join(' · ');
-      lines.push(`**${d.brand} ${d.name}** (${d.modelNumber || d.id}) — Repairability **${d.repairability || 'N/A'}/10**`);
-      if (specs) lines.push(`- ${specs}`);
-      if (d.notes) lines.push(`- *Teardown*: ${d.notes}`);
-      lines.push('');
-    }
-    text = lines.join('\n').trim();
+    const sections = devices.slice(0, 4).map((d) => formatCatalogDeviceFallback(d, query, payload.component_key));
+    componentIds = sections[0].componentIds;
+    guideIds = sections[0].guideIds;
+    text = `### Multi-Device Comparison (${devices.slice(0, 4).map((d) => `${d.brand} ${d.name}`).join(' vs ')})\n\n${sections.map((s) => s.text).join('\n\n---\n\n')}`;
   } else if (devices.length === 1) {
     const dev = devices[0];
     deviceId = dev.id;
-    const subSet = new Set(rules.map((r) => r.subsystem));
-    const comps = (dev.components || []).filter((c) => c.key === payload.component_key || subSet.has(c.subsystem));
-    const pickedComps = (comps.length ? comps : (dev.components || [])).slice(0, 3);
-    componentIds = pickedComps.map((c) => c.key);
-    const guides = (dev.guides || []).filter((g) => componentIds.includes(g.target) || dev.guides.length === 1);
-    guideIds = (guides.length ? guides : (dev.guides || [])).slice(0, 2).map((g) => g.id);
-
-    const lines = [
-      `### ${dev.brand} ${dev.name}${dev.modelNumber ? ` (${dev.modelNumber})` : ''} — Repair Copilot`,
-      '',
-      `- **Repairability Score**: ${dev.repairability > 0 ? `${dev.repairability}/10` : 'Representative baseline record'}`,
-      `- **Primary Fault Focus**: ${rules[0].hint}`,
-      `- **Teardown Notes**: ${dev.notes}`,
-    ];
-    const specLine = Object.entries(dev.specs || {}).slice(0, 4).map(([k, v]) => `${k}: ${v}`).join(' · ');
-    if (specLine) lines.push(`- **Verified Specs**: ${specLine}`);
-    if (pickedComps.length) {
-      lines.push('', '### Serviceable Components');
-      pickedComps.forEach((c) => lines.push(`- **${c.name}** (\`${c.key}\`) — *${c.difficulty}*`));
-    }
-    const matchingTest = FALLBACK_DIAGNOSTIC_TESTS.find((t) => rules.some((r) => r.subsystem === t.subsystem)) || FALLBACK_DIAGNOSTIC_TESTS[0];
-    lines.push('', '### Recommended Diagnostic Step', `1. **${matchingTest.name}**: ${matchingTest.procedure}`, `2. **Safety**: ${matchingTest.safety_requirements}`);
-    if (guideIds.length) {
-      const g = dev.guides.find((item) => item.id === guideIds[0]);
-      if (g) {
-        lines.push('', `### Verified Guide: ${g.title} (${g.difficulty}, ~${g.minutes} min)`);
-        g.steps.slice(0, 3).forEach((s, i) => lines.push(`${i + 1}. **${s.title}**: ${s.instructions}`));
-      }
-    }
-    text = lines.join('\n');
+    const single = formatCatalogDeviceFallback(dev, query, payload.component_key);
+    text = single.text;
+    componentIds = single.componentIds;
+    guideIds = single.guideIds;
   } else {
-    const wantsLaptops = query.toLowerCase().includes('laptop');
-    const top = Object.values(CATALOG_DEVICE_DATA)
-      .filter((d) => d.repairability > 0 && (!wantsLaptops || d.category === 'laptops'))
-      .sort((a, b) => b.repairability - a.repairability)
-      .slice(0, 5);
-    deviceId = top[0]?.id || null;
-    const lines = [
-      wantsLaptops ? '### Easiest Laptops to Repair in FixMate' : '### FixMate Hardware Copilot',
-      '',
-      ...top.map((d, i) => `${i + 1}. **${d.brand} ${d.name}** — **${d.repairability}/10**: ${d.notes}`),
-      '',
-      `- **Likely subsystem**: ${rules[0].hint}`
-    ];
-    text = lines.join('\n');
+    const tokens = new Set(normalizeLookupText(query).split(' ').filter(Boolean));
+    const catAliases: Record<string, string> = {
+      phone: 'smartphones', phones: 'smartphones', smartphone: 'smartphones', smartphones: 'smartphones', mobile: 'smartphones',
+      laptop: 'laptops', laptops: 'laptops', notebook: 'laptops',
+      tablet: 'tablets', tablets: 'tablets', ipad: 'tablets',
+      desktop: 'desktops', desktops: 'desktops', pc: 'desktops',
+      game: 'gaming', gaming: 'gaming', console: 'gaming', consoles: 'gaming', handheld: 'gaming',
+      audio: 'audio', earbuds: 'audio', headphone: 'audio', headphones: 'audio',
+      watch: 'wearables', watches: 'wearables', wearable: 'wearables', wearables: 'wearables',
+      camera: 'cameras', cameras: 'cameras',
+      drone: 'drones', drones: 'drones',
+      appliance: 'appliances', appliances: 'appliances', vacuum: 'appliances',
+      smart: 'smart-home', home: 'smart-home',
+      printer: '3d-printing', '3d': '3d-printing',
+      vr: 'xr', xr: 'xr'
+    };
+    const wantedCats = new Set([...tokens].map((t) => catAliases[t]).filter(Boolean));
+    const wantedBrands = new Set(allDevices.map((d) => normalizeLookupText(d.brand)).filter((b) => b && tokens.has(b)));
+    const matched = (wantedCats.size || wantedBrands.size)
+      ? allDevices
+          .filter((d) => (!wantedCats.size || wantedCats.has(d.category)) && (!wantedBrands.size || wantedBrands.has(normalizeLookupText(d.brand))))
+          .sort((a, b) => b.repairability - a.repairability)
+      : [];
+
+    if (matched.length) {
+      deviceId = matched[0].id;
+      const lines = [
+        `### FixMate Matching Devices (${matched.length} models)`,
+        '',
+        ...matched.slice(0, 15).map((d) => {
+          const specLine = Object.entries(d.specs || {}).slice(0, 5).map(([k, v]) => `**${k}**: ${v}`).join(' · ');
+          return [
+            `• **${d.brand} ${d.name}**${d.modelNumber ? ` (${d.modelNumber})` : ''} — Repairability **${d.repairability}/10** | Parts: ${d.components.length} | Guides: ${d.guides.length}`,
+            specLine ? `  *Specs:* ${specLine}` : '',
+            d.notes ? `  *Teardown:* ${d.notes}` : ''
+          ].filter(Boolean).join('\n');
+        })
+      ];
+      text = lines.join('\n');
+    } else {
+      const byCat = new Map<string, typeof allDevices>();
+      allDevices.forEach((d) => {
+        const list = byCat.get(d.category) || [];
+        list.push(d);
+        byCat.set(d.category, list);
+      });
+      const top = allDevices
+        .filter((d) => d.repairability > 0)
+        .sort((a, b) => (b.guides.length - a.guides.length) || (b.repairability - a.repairability))
+        .slice(0, 12);
+      deviceId = top[0]?.id || null;
+      text = [
+        `### FixMate Complete Project Catalogue (${allDevices.length} Devices)`,
+        '',
+        '**Categories in This Project:**',
+        ...Array.from(byCat.entries())
+          .sort((a, b) => b[1].length - a[1].length)
+          .map(([cat, list]) => {
+            const sample = list.slice().sort((a, b) => b.repairability - a.repairability).slice(0, 3).map((x) => `${x.brand} ${x.name}`).join(', ');
+            return `• **${CATALOG_CATEGORY_LABELS[cat] || cat}** (${list.length} models): ${sample}`;
+          }),
+        '',
+        '**Top Detailed Teardowns & Guides:**',
+        ...top.map((d) => `• **${d.brand} ${d.name}** (${d.modelNumber || d.category}) — **${d.repairability}/10**: ${d.notes}`)
+      ].join('\n');
+    }
   }
 
   handlers.onDelta(text);

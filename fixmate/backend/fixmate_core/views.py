@@ -1,23 +1,39 @@
 from django.http import HttpResponse, JsonResponse
-import json
+from api.models import Device, RepairGuide, DeviceCategory, Manufacturer
+from api.gemini_service import get_gemini_api_key
+
 
 def root_landing_view(request):
     """
     Landing page for FixMate backend root URL (http://127.0.0.1:8000/).
     Distinguishes JSON consumers from browser requests and guides users to
-    the frontend 3D Studio application running on http://localhost:5174/.
+    the frontend 3D Studio application running on http://localhost:5173/.
     """
     accept_header = request.META.get('HTTP_ACCEPT', '')
     format_param = request.GET.get('format', '')
+
+    device_count = Device.objects.count()
+    guide_count = RepairGuide.objects.count()
+    category_count = DeviceCategory.objects.count()
+    manufacturer_count = Manufacturer.objects.count()
+    ai_configured = bool(get_gemini_api_key())
 
     api_metadata = {
         "app": "FixMate Universal Hardware & Repair Ecosystem",
         "service": "Django REST Framework Backend",
         "version": "1.0.0",
         "status": "HEALTHY_ONLINE",
-        "frontend_url": "http://localhost:5174/",
+        "frontend_url": "http://localhost:5173/",
+        "stats": {
+            "devices": device_count,
+            "repair_guides": guide_count,
+            "categories": category_count,
+            "manufacturers": manufacturer_count,
+            "ai_configured": ai_configured,
+        },
         "endpoints": {
-            "frontend_studio": "http://localhost:5174/",
+            "health": "/api/health/",
+            "frontend_studio": "http://localhost:5173/",
             "django_admin": "/admin/",
             "api_root": "/api/",
             "devices": "/api/devices/",
@@ -31,6 +47,7 @@ def root_landing_view(request):
             "diagnoses": "/api/diagnoses/",
             "repair_cases": "/api/repair-cases/",
             "ai_diagnose": "/api/ai/diagnose/",
+            "ai_chat_stream": "/api/ai/chat/stream/",
             "ai_visual_inspect": "/api/ai/visual-inspect/",
             "universal_search": "/api/search/",
             "admin_import": "/api/admin/import/"
@@ -417,11 +434,14 @@ def root_landing_view(request):
                 The full interactive 3D Web Application, Universal Teardown Kinematic Scrubber, and Device Catalog run on the Vite frontend server.
             </p>
             <div class="cta-group">
-                <a href="http://localhost:5174/" class="btn-primary">
+                <a href="http://localhost:5173/" class="btn-primary">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <polygon points="5 3 19 12 5 21 5 3"></polygon>
                     </svg>
-                    <span>Launch 3D Studio (localhost:5174)</span>
+                    <span>Launch 3D Studio (localhost:5173)</span>
+                </a>
+                <a href="/api/health/" class="btn-secondary">
+                    <span>API Health JSON</span>
                 </a>
                 <a href="/admin/" class="btn-secondary">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -452,8 +472,8 @@ def root_landing_view(request):
                         <div class="card-icon">📱</div>
                         <span class="card-method">GET /api/devices/</span>
                     </div>
-                    <h3>Device Catalog</h3>
-                    <p>Access all 12+ multi-category consumer hardware profiles with 3D kinematic specifications.</p>
+                    <h3>Device Catalog (Live SQLite DB)</h3>
+                    <p>Access verified multi-category consumer hardware profiles, specifications, and 3D kinematic records.</p>
                 </div>
                 <div class="card-footer">
                     <span>Explore Devices</span>

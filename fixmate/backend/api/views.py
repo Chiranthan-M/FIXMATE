@@ -55,10 +55,26 @@ from .serializers import (
 from .gemini_service import (
     resolve_device, find_device_in_query, validate_and_process_image,
     call_gemini_diagnosis, run_deterministic_fallback_diagnosis,
-    stream_gemini_chat, ImageValidationError
+    stream_gemini_chat, ImageValidationError, get_gemini_api_key
 )
 
 logger = logging.getLogger(__name__)
+
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def api_health(request):
+    """Lightweight health check reporting live Django database & AI status."""
+    return Response({
+        'ok': True,
+        'status': 'ok',
+        'service': 'django-rest-framework',
+        'ai_configured': bool(get_gemini_api_key()),
+        'device_count': Device.objects.count(),
+        'repair_guide_count': RepairGuide.objects.count(),
+        'category_count': DeviceCategory.objects.count(),
+        'manufacturer_count': Manufacturer.objects.count(),
+    })
 
 # ==============================================================================
 # EXISTING KINEMATIC SIMULATOR VIEWSET (PRESERVED)

@@ -456,7 +456,7 @@ export const StudioChatPanel: React.FC<Props> = ({
     try {
       const controller = new AbortController();
       abortRef.current = controller;
-      const timer = window.setTimeout(() => controller.abort(), 14000);
+      const timer = window.setTimeout(() => controller.abort(), 30000);
 
       const metadata = await apiService.streamAIChat(
         {

@@ -59,6 +59,10 @@ export const FormattedAIMarkdown: React.FC<FormattedAIMarkdownProps> = ({
         const trimmed = line.trim();
         if (!trimmed) return <div key={index} className={compact ? 'h-1.5' : 'h-1'} />;
 
+        if (/^[-*_]{3,}$/.test(trimmed)) {
+          return <hr key={index} className="border-t border-studio-border/80 my-2" />;
+        }
+
         if (trimmed.startsWith('### ')) {
           return (
             <h4

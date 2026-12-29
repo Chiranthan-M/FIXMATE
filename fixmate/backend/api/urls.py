@@ -7,7 +7,7 @@ from .views import (
     DeviceComponentViewSet, AssetSourceViewSet, AssetLicenseViewSet,
     AssetVerificationViewSet, ComponentRelationshipViewSet, RepairProgressViewSet,
     CommunityReviewViewSet, RepairCommunityPostViewSet,
-    universal_search, ai_device_diagnosis, ai_chat_stream, ai_visual_hardware_inspection,
+    universal_search, api_health, ai_device_diagnosis, ai_chat_stream, ai_visual_hardware_inspection,
     admin_bulk_import_devices, ai_device_assistant, user_record_repair_progress,
     BoardLayoutViewSet, device_boardview,
     admin_create_device, admin_update_device, admin_create_asset,
@@ -45,6 +45,7 @@ router.register(r'boardviews', BoardLayoutViewSet, basename='boardview')
 
 urlpatterns = [
     # Global Search & AI Diagnosis
+    path('health/', api_health, name='api-health'),
     path('search/', universal_search, name='universal-search'),
     path('diagnosis', ai_device_diagnosis, name='ai-diagnosis-noslash'),
     path('diagnosis/', ai_device_diagnosis, name='ai-diagnosis'),

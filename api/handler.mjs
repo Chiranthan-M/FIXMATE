@@ -224,7 +224,7 @@ function resolveDevicesFromText(deviceId, query, history = []) {
       }
     }
     scored.sort((a, b) => b.score - a.score);
-    for (const entry of scored.slice(0, 3)) {
+    for (const entry of scored.slice(0, 5)) {
       pushUnique(entry.rec);
     }
   }
@@ -347,136 +347,224 @@ function buildDeviceDetail(rec) {
   };
 }
 
-function buildDeviceGroundContext(devices) {
+function buildDeviceGroundContext(devices, query = '') {
+  const byCat = new Map();
+  for (const d of DEVICE_LIST) {
+    byCat.set(d.category, (byCat.get(d.category) || 0) + 1);
+  }
+  const catSummary = Array.from(byCat.entries())
+    .map(([c, count]) => `${CATEGORY_LABELS[c] || c} (${count})`)
+    .join(', ');
+
   if (!devices.length) {
-    const topRepairable = DEVICE_LIST
-      .filter((d) => Number(d.repairability) >= 7)
-      .sort((a, b) => Number(b.repairability) - Number(a.repairability))
-      .slice(0, 8)
-      .map((d) => `- ${fullDeviceName(d)} (${d.category}, score ${d.repairability}/10): ${d.notes}`);
+    const { matches } = query ? findCategoryOrBrandMatches(query) : { matches: [] };
+    const pool = matches.length
+      ? matches.slice(0, 35)
+      : DEVICE_LIST
+          .filter((d) => Number(d.repairability) > 0 || (d.components && d.components.length) || (d.guides && d.guides.length))
+          .sort((a, b) => (Number(b.repairability) || 0) - (Number(a.repairability) || 0))
+          .slice(0, 35);
+    const detailedDevices = pool.map((d) => {
+      const specs = Object.entries(d.specs || {}).map(([k, v]) => `${k}: ${v}`).join(' | ');
+      return `- ${fullDeviceName(d)} (id=${d.id}, model=${d.modelNumber || 'N/A'}, category=${d.category}, score=${d.repairability}/10): ${d.notes}${specs ? ` [Specs: ${specs}]` : ''}`;
+    });
     return [
-      `Catalogue total: ${DEVICE_LIST.length} hardware devices across ${Object.keys(CATEGORY_LABELS).length} categories.`,
-      'Notable high-repairability models:',
-      ...topRepairable,
+      `Catalogue total: ${DEVICE_LIST.length} hardware devices across ${Object.keys(CATEGORY_LABELS).length} categories (${catSummary}).`,
+      matches.length ? `Matching brand/category hardware records (${matches.length} total):` : 'Detailed featured hardware records:',
+      ...detailedDevices,
     ].join('\n');
   }
 
-  return devices.map((rec) => {
-    const specsEntries = Object.entries(rec.specs || {})
-      .slice(0, 8)
-      .map(([k, v]) => `${k}: ${v}`)
-      .join(' | ');
-    const comps = (rec.components || [])
-      .map((c) => `${c.key} (${c.name}, ${c.difficulty})`)
-      .join(', ');
-    const guides = (rec.guides || [])
-      .map((g) => `${g.id}: ${g.title} [${g.difficulty}, ${g.minutes} min]`)
-      .join('; ');
-    return [
-      `Device: ${fullDeviceName(rec)} (id=${rec.id}, model=${rec.modelNumber || 'N/A'}, category=${rec.category}, repairability=${rec.repairability}/10)`,
-      `Teardown notes: ${rec.notes}`,
-      specsEntries ? `Specs: ${specsEntries}` : '',
-      comps ? `Components: ${comps}` : 'Components: Procedural digital twin assembly',
-      guides ? `Guides: ${guides}` : 'Guides: No custom step guide published in compact catalog',
-    ].filter(Boolean).join('\n');
-  }).join('\n\n---\n\n');
+  return [
+    `Catalogue total: ${DEVICE_LIST.length} devices (${catSummary}).`,
+    ...devices.map((rec) => {
+      const specsEntries = Object.entries(rec.specs || {})
+        .map(([k, v]) => `${k}: ${v}`)
+        .join(' | ');
+      const comps = (rec.components || [])
+        .map((c) => `${c.key} (${c.name}, ${c.subsystem}, ${c.difficulty})`)
+        .join(', ');
+      const guides = (rec.guides || [])
+        .map((g) => `${g.id}: ${g.title} [${g.difficulty}, ${g.minutes} min, steps: ${(g.steps || []).map((s) => s.title).join(' -> ')}]`)
+        .join('; ');
+      return [
+        `Device: ${fullDeviceName(rec)} (id=${rec.id}, model=${rec.modelNumber || 'N/A'}, category=${rec.category}, repairability=${rec.repairability}/10)`,
+        `Teardown notes: ${rec.notes}`,
+        specsEntries ? `Full Specs: ${specsEntries}` : '',
+        comps ? `All Components: ${comps}` : 'Components: Procedural 3D twin assembly available',
+        guides ? `All Guides: ${guides}` : 'Guides: No custom step guide published in compact catalog',
+      ].filter(Boolean).join('\n');
+    }),
+  ].join('\n\n---\n\n');
 }
 
-function buildDeterministicChatAnswer({ devices, query, componentKey }) {
-  const lower = String(query || '').toLowerCase();
+function findCategoryOrBrandMatches(query) {
+  const tokens = new Set(normalizeText(query).split(' ').filter(Boolean));
+  const catAliases = {
+    phone: 'smartphones', phones: 'smartphones', smartphone: 'smartphones', smartphones: 'smartphones', mobile: 'smartphones',
+    laptop: 'laptops', laptops: 'laptops', notebook: 'laptops',
+    tablet: 'tablets', tablets: 'tablets', ipad: 'tablets',
+    desktop: 'desktops', desktops: 'desktops', pc: 'desktops',
+    game: 'gaming', gaming: 'gaming', console: 'gaming', consoles: 'gaming', handheld: 'gaming',
+    audio: 'audio', earbuds: 'audio', headphone: 'audio', headphones: 'audio',
+    watch: 'wearables', watches: 'wearables', wearable: 'wearables', wearables: 'wearables',
+    camera: 'cameras', cameras: 'cameras',
+    drone: 'drones', drones: 'drones',
+    appliance: 'appliances', appliances: 'appliances', vacuum: 'appliances',
+    smart: 'smart-home', home: 'smart-home',
+    printer: '3d-printing', '3d': '3d-printing',
+    vr: 'xr', xr: 'xr',
+  };
+  const wantedCats = new Set([...tokens].map((t) => catAliases[t]).filter(Boolean));
+  const wantedBrands = new Set(DEVICE_LIST.map((d) => normalizeText(d.brand)).filter((b) => b && tokens.has(b)));
+  if (!wantedCats.size && !wantedBrands.size) return { wantedCats, wantedBrands, matches: [] };
+  const matches = DEVICE_LIST.filter(
+    (d) =>
+      (!wantedCats.size || wantedCats.has(d.category)) &&
+      (!wantedBrands.size || wantedBrands.has(normalizeText(d.brand)))
+  ).sort((a, b) => (Number(b.repairability) || 0) - (Number(a.repairability) || 0));
+  return { wantedCats, wantedBrands, matches };
+}
+
+function formatSingleDeviceSection(dev, query, componentKey) {
   const symptomRules = inferSymptomProfile(query);
-
-  // Comparison or ranking query without a single device lock
-  if (devices.length >= 2) {
-    const lines = [`### Hardware Comparison (${devices.map((d) => fullDeviceName(d)).join(' vs ')})`, ''];
-    for (const dev of devices) {
-      const specs = Object.entries(dev.specs || {}).slice(0, 5).map(([k, v]) => `**${k}**: ${v}`).join(' · ');
-      lines.push(`**${fullDeviceName(dev)}** (${dev.modelNumber || dev.id}) — Repairability **${dev.repairability || 'N/A'}/10**`);
-      if (specs) lines.push(`• ${specs}`);
-      if (dev.notes) lines.push(`• *Teardown*: ${dev.notes}`);
-      lines.push('');
-    }
-    return {
-      text: lines.join('\n').trim(),
-      deviceId: devices[0].id,
-      componentIds: pickMatchingComponents(devices[0], query, componentKey).map((c) => c.key),
-      guideIds: pickMatchingGuides(devices[0], pickMatchingComponents(devices[0], query, componentKey), query).map((g) => g.id),
-    };
-  }
-
-  if (!devices.length) {
-    const wantsLaptops = lower.includes('laptop');
-    const pool = DEVICE_LIST
-      .filter((d) => Number(d.repairability) > 0 && (!wantsLaptops || d.category === 'laptops'))
-      .sort((a, b) => Number(b.repairability) - Number(a.repairability))
-      .slice(0, 5);
-    const lines = [
-      wantsLaptops
-        ? '### Easiest Laptops to Repair in FixMate'
-        : '### FixMate Hardware Copilot',
-      '',
-      wantsLaptops
-        ? 'Top serviceable laptop records ranked by FixMate repairability score:'
-        : `I analyzed your question across **${DEVICE_LIST.length} catalogue models**. Name a specific device (for example **iPhone 16 Pro**, **Galaxy M31s**, **Pixel 9 Pro**, or **Framework Laptop 16**) for exact disassembly notes, or review the suspected subsystem below:`,
-      '',
-      ...pool.map((d, i) => `${i + 1}. **${fullDeviceName(d)}** — **${d.repairability}/10**: ${d.notes}`),
-      '',
-      `• **Likely subsystem**: ${symptomRules[0].hint}`,
-      `• **First check**: ${DIAGNOSTIC_TEST_CATALOG.find((t) => t.subsystem === symptomRules[0].subsystem)?.procedure || 'Verify power isolation and inspect flex connectors before replacement.'}`,
-    ];
-    return {
-      text: lines.join('\n'),
-      deviceId: pool[0]?.id || null,
-      componentIds: [],
-      guideIds: [],
-    };
-  }
-
-  const dev = devices[0];
   const matchedComps = pickMatchingComponents(dev, query, componentKey);
-  const matchedGuides = pickMatchingGuides(dev, matchedComps, query);
+  const allComps = Array.isArray(dev.components) ? dev.components : [];
+  const allGuides = Array.isArray(dev.guides) ? dev.guides : [];
   const relevantTest = DIAGNOSTIC_TEST_CATALOG.find((t) => symptomRules.some((r) => r.subsystem === t.subsystem)) || DIAGNOSTIC_TEST_CATALOG[0];
 
   const lines = [
-    `### ${fullDeviceName(dev)}${dev.modelNumber ? ` (${dev.modelNumber})` : ''} — Diagnostic Assessment`,
+    `### ${fullDeviceName(dev)}${dev.modelNumber ? ` (${dev.modelNumber})` : ''} — Complete Hardware Profile`,
     '',
-    `• **Repairability Score**: ${dev.repairability > 0 ? `${dev.repairability}/10` : 'Representative baseline record'}`,
-    `• **Suspected Subsystem**: ${symptomRules[0].hint}`,
-    `• **Teardown Intelligence**: ${dev.notes}`,
+    `• **Category**: ${CATEGORY_LABELS[dev.category] || dev.category} · **Repairability Score**: ${dev.repairability > 0 ? `${dev.repairability}/10` : 'Representative baseline record'}`,
+    `• **Teardown Architecture**: ${dev.notes}`,
   ];
 
-  const specItems = Object.entries(dev.specs || {}).slice(0, 4);
-  if (specItems.length) {
-    lines.push(`• **Key Hardware Specs**: ${specItems.map(([k, v]) => `${k}: ${v}`).join(' · ')}`);
+  const allSpecs = Object.entries(dev.specs || {});
+  if (allSpecs.length) {
+    lines.push('', '**Hardware Specifications:**');
+    for (const [k, v] of allSpecs) {
+      lines.push(`• **${k.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())}**: ${v}`);
+    }
   }
 
-  if (matchedComps.length) {
-    lines.push('', '### Likely Serviceable Components');
-    for (const c of matchedComps) {
-      lines.push(`- **${c.name}** (\`${c.key}\`) — Difficulty: *${c.difficulty}*${c.safety?.length ? ` · Safety: ${c.safety[0]}` : ''}`);
+  if (allComps.length) {
+    lines.push('', `**Serviceable Components (${allComps.length}):**`);
+    for (const c of allComps) {
+      lines.push(`• **${c.name}** (\`${c.key}\`) — Subsystem: *${c.subsystem}* · Difficulty: *${c.difficulty}*${c.safety?.length ? ` · Safety: ${c.safety[0]}` : ''}`);
+    }
+  }
+
+  if (allGuides.length) {
+    lines.push('', `**Verified Repair Guides (${allGuides.length}):**`);
+    for (const g of allGuides) {
+      lines.push(`• **${g.title}** (${g.difficulty}, ~${g.minutes} min)`);
+      for (const [idx, s] of (g.steps || []).slice(0, 4).entries()) {
+        lines.push(`  ${idx + 1}. **${s.title}**: ${s.instructions}${s.tool ? ` *(Tool: ${s.tool})*` : ''}`);
+      }
     }
   }
 
   lines.push(
     '',
-    '### Recommended Next Checks',
+    '**Recommended Checks & Safety:**',
     `1. **${relevantTest.name}**: ${relevantTest.procedure}`,
-    `2. **Safety First**: ${relevantTest.safety_requirements}`,
+    `2. **Safety**: ${relevantTest.safety_requirements}`,
   );
-
-  if (matchedGuides.length) {
-    const g = matchedGuides[0];
-    lines.push('', `### Verified Procedure: ${g.title} (${g.difficulty}, ~${g.minutes} min)`);
-    for (const [idx, s] of (g.steps || []).slice(0, 3).entries()) {
-      lines.push(`${idx + 1}. **${s.title}**: ${s.instructions}${s.tool ? ` *(Tool: ${s.tool})*` : ''}`);
-    }
-  }
 
   return {
     text: lines.join('\n'),
-    deviceId: dev.id,
     componentIds: matchedComps.map((c) => c.key),
-    guideIds: matchedGuides.map((g) => g.id),
+    guideIds: pickMatchingGuides(dev, matchedComps, query).map((g) => g.id),
+  };
+}
+
+function buildDeterministicChatAnswer({ devices, query, componentKey }) {
+  const symptomRules = inferSymptomProfile(query);
+
+  if (devices.length >= 2) {
+    const sections = devices.slice(0, 4).map((dev) => formatSingleDeviceSection(dev, query, componentKey));
+    const firstMatched = pickMatchingComponents(devices[0], query, componentKey);
+    return {
+      text: `### Multi-Device Comparison (${devices.slice(0, 4).map((d) => fullDeviceName(d)).join(' vs ')})\n\n${sections.map((s) => s.text).join('\n\n---\n\n')}`,
+      deviceId: devices[0].id,
+      componentIds: firstMatched.map((c) => c.key),
+      guideIds: pickMatchingGuides(devices[0], firstMatched, query).map((g) => g.id),
+    };
+  }
+
+  if (!devices.length) {
+    const { wantedCats, wantedBrands, matches } = findCategoryOrBrandMatches(query);
+    if (matches.length) {
+      const heading = [
+        ...[...wantedBrands].map((b) => b.toUpperCase()),
+        ...[...wantedCats].map((c) => CATEGORY_LABELS[c] || c),
+      ].join(' ');
+      const lines = [
+        `### FixMate ${heading} Catalogue (${matches.length} models)`,
+        '',
+      ];
+      for (const d of matches.slice(0, 15)) {
+        const specLine = Object.entries(d.specs || {}).slice(0, 5).map(([k, v]) => `**${k}**: ${v}`).join(' · ');
+        lines.push(`• **${fullDeviceName(d)}**${d.modelNumber ? ` (${d.modelNumber})` : ''} — Repairability **${d.repairability || 0}/10** | Parts: ${(d.components || []).length} | Guides: ${(d.guides || []).length}`);
+        if (specLine) lines.push(`  *Specs:* ${specLine}`);
+        if (d.notes) lines.push(`  *Teardown:* ${d.notes}`);
+      }
+      if (matches.length > 15) {
+        lines.push('', `*Showing 15 of ${matches.length} matching models. Name any model for its complete component list and step guide.*`);
+      }
+      return {
+        text: lines.join('\n'),
+        deviceId: matches[0]?.id || null,
+        componentIds: [],
+        guideIds: [],
+      };
+    }
+
+    const byCat = new Map();
+    for (const d of DEVICE_LIST) {
+      if (!byCat.has(d.category)) byCat.set(d.category, []);
+      byCat.get(d.category).push(d);
+    }
+    const topDetailed = DEVICE_LIST
+      .filter((d) => Number(d.repairability) > 0)
+      .sort((a, b) => ((b.guides?.length || 0) - (a.guides?.length || 0)) || ((Number(b.repairability) || 0) - (Number(a.repairability) || 0)))
+      .slice(0, 12);
+
+    const lines = [
+      `### FixMate Complete Project Catalogue (${DEVICE_LIST.length} Devices)`,
+      '',
+      '**Categories in This Project:**',
+      ...Array.from(byCat.entries())
+        .sort((a, b) => b[1].length - a[1].length)
+        .map(([cat, list]) => {
+          const topNames = list.slice().sort((a, b) => (Number(b.repairability) || 0) - (Number(a.repairability) || 0)).slice(0, 3).map((x) => fullDeviceName(x)).join(', ');
+          return `• **${CATEGORY_LABELS[cat] || cat}** (${list.length} models): ${topNames}`;
+        }),
+      '',
+      '**Top Detailed Teardowns & Repair Guides:**',
+      ...topDetailed.map((d) => {
+        const specs = Object.entries(d.specs || {}).slice(0, 3).map(([k, v]) => `${k}: ${v}`).join(' · ');
+        return `• **${fullDeviceName(d)}** (${d.modelNumber || d.category}) — **${d.repairability}/10**${specs ? ` · ${specs}` : ''}`;
+      }),
+      '',
+      `• **Suspected Subsystem Hint**: ${symptomRules[0].hint}`,
+      '• Ask about any specific brand, category, or device model for complete specifications, components, teardown notes, and repair procedures.',
+    ];
+    return {
+      text: lines.join('\n'),
+      deviceId: topDetailed[0]?.id || null,
+      componentIds: [],
+      guideIds: [],
+    };
+  }
+
+  const single = formatSingleDeviceSection(devices[0], query, componentKey);
+  return {
+    text: single.text,
+    deviceId: devices[0].id,
+    componentIds: single.componentIds,
+    guideIds: single.guideIds,
   };
 }
 
@@ -715,12 +803,13 @@ async function handleChatStream(request) {
     return streamTextAsSse(fallback.text, fallback);
   }
 
-  const groundContext = buildDeviceGroundContext(devices);
+  const groundContext = buildDeviceGroundContext(devices, query);
   const systemInstruction = [
-    'You are FixMate AI, an expert hardware repair & teardown engineering assistant.',
-    'Answer ONLY using verified hardware engineering facts and the FixMate catalog context below.',
-    'If the user asks about a model whose record says "No verified teardown or repair procedure is published", state clearly that no verified teardown is published rather than fabricating screw counts.',
-    'Keep formatting clean with concise headings and bullet points.',
+    'You are FixMate AI, the complete hardware engineering assistant for the entire FixMate project catalogue.',
+    'Give complete, well-structured answers using the verified specs, teardown notes, serviceable components, and repair guides from the catalog context below.',
+    'If multiple devices or a brand/category are requested, cover all matching models cleanly.',
+    'If a record has no custom step-by-step repair guide published, share its specs, teardown notes, and repairability score clearly while noting that no full step guide is published.',
+    'Keep formatting clean with ### headings and bullet points (`•`).',
     '',
     '=== VERIFIED FIXMATE CATALOG CONTEXT ===',
     groundContext,
@@ -755,7 +844,7 @@ async function handleChatStream(request) {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemInstruction }] },
           contents,
-          generationConfig: { temperature: 0.25, maxOutputTokens: 1400 },
+          generationConfig: { temperature: 0.25, maxOutputTokens: 2048 },
         }),
       });
       if (!upstream.ok || !upstream.body) {

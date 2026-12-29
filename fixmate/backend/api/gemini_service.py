@@ -187,18 +187,11 @@ MODEL_QUALIFIER_TOKENS = {
 }
 
 
-def find_device_in_query(query: str) -> Optional[Device]:
-    """Find the catalogue device named in a free-form question.
-
-    This is what lets the single assistant detect ``my iPhone 13 battery
-drains`` without a per-device chat scope. It requires a whole-name or
-    whole-alias match. A longer qualifier immediately after the match (for
-    example ``iPhone 13 Pro`` when only the base iPhone 13 is catalogued) is
-    rejected rather than silently returning the wrong model.
-    """
+def find_devices_in_query(query: str, limit: int = 6) -> List[Device]:
+    """Find all catalogue devices named in a free-form question, ranked best-first."""
     normalized_query = _normalize_match_text(query)
     if len(normalized_query) < 4:
-        return None
+        return []
 
     devices = (
         Device.objects.select_related('manufacturer', 'category')
@@ -206,8 +199,7 @@ drains`` without a per-device chat scope. It requires a whole-name or
         .order_by('manufacturer__name', 'release_year', 'model_name')
     )
 
-    best_device: Optional[Device] = None
-    best_score = 0
+    scored_matches: List[Tuple[int, Device]] = []
     for device in devices:
         names = {
             device.model_name,
@@ -218,6 +210,7 @@ drains`` without a per-device chat scope. It requires a whole-name or
             names.add(device.model_number)
         names.update(alias.alias for alias in device.aliases.all())
 
+        device_best = 0
         for name in names:
             normalized_name = _normalize_match_text(name)
             if len(normalized_name) < 4:
@@ -234,24 +227,31 @@ drains`` without a per-device chat scope. It requires a whole-name or
             score = len(normalized_name)
             if normalized_name == normalized_query:
                 score += 100
-            if score > best_score:
-                best_score = score
-                best_device = device
+            if device.repairability_score > 0:
+                score += 5
+            if score > device_best:
+                device_best = score
 
-    return best_device
+        if device_best > 0:
+            scored_matches.append((device_best, device))
+
+    scored_matches.sort(key=lambda item: item[0], reverse=True)
+    return [item[1] for item in scored_matches[:limit]]
+
+
+def find_device_in_query(query: str) -> Optional[Device]:
+    """Find the top catalogue device named in a free-form question."""
+    matches = find_devices_in_query(query, limit=1)
+    return matches[0] if matches else None
 
 
 def get_catalogue_context() -> List[Dict[str, Any]]:
-    """Return a compact, verified index of every device in the catalogue.
-
-    The assistant receives this on every request so one chat can answer across
-    brands and generations. Detailed component/guide manifests are added only
-    for the device resolved from the question.
-    """
+    """Return a rich, verified index of every device in the catalogue."""
     devices = (
         Device.objects.select_related('manufacturer', 'category')
         .annotate(
             guide_total=Count('repair_guides', distinct=True),
+            component_total=Count('components', distinct=True),
             photo_total=Count('images', filter=Q(images__is_verified=True), distinct=True),
         )
         .order_by('manufacturer__name', 'release_year', 'model_name')
@@ -263,12 +263,20 @@ def get_catalogue_context() -> List[Dict[str, Any]]:
         rows.append({
             'id': device.id,
             'name': f"{device.manufacturer.name} {device.model_name}",
+            'brand': device.manufacturer.name,
+            'model_number': device.model_number or '',
             'release_year': device.release_year,
             'category': device.category.name if device.category else 'Uncategorised',
-            'processor': str(specs.get('processor', '') or '')[:80],
-            'battery': str(specs.get('battery', '') or '')[:80],
+            'category_id': device.category.id if device.category else '',
+            'processor': str(specs.get('processor', '') or ''),
+            'display': str(specs.get('display', '') or ''),
+            'battery': str(specs.get('battery', '') or ''),
+            'ram': str(specs.get('ram', specs.get('memory', '')) or ''),
+            'storage': str(specs.get('storage', '') or ''),
+            'teardown_notes': str(device.teardown_notes or '').strip(),
             'repairability_score': device.repairability_score,
             'has_3d': bool(device.has_internal_teardown_3d),
+            'component_count': device.component_total,
             'guide_count': device.guide_total,
             'verified_photo_count': device.photo_total,
         })
@@ -278,13 +286,27 @@ def get_catalogue_context() -> List[Dict[str, Any]]:
 def format_catalogue_for_prompt(rows: List[Dict[str, Any]]) -> str:
     lines = []
     for row in rows:
+        spec_parts = []
+        if row.get('processor'):
+            spec_parts.append(f"CPU: {row['processor']}")
+        if row.get('display'):
+            spec_parts.append(f"Display: {row['display']}")
+        if row.get('battery'):
+            spec_parts.append(f"Battery: {row['battery']}")
+        if row.get('ram'):
+            spec_parts.append(f"RAM: {row['ram']}")
+        if row.get('storage'):
+            spec_parts.append(f"Storage: {row['storage']}")
+        specs_summary = ' ; '.join(spec_parts) or 'Basic catalogue record'
+        notes_val = row.get('teardown_notes') or ''
+        notes_snippet = f" | Notes: {notes_val[:140]}" if notes_val else ''
         lines.append(
-            f"- {row['id']} | {row['name']} | {row['release_year']} | "
-            f"{row['category']} | {row['processor'] or 'CPU not recorded'} | "
-            f"{row['battery'] or 'battery not recorded'} | "
+            f"- {row['id']} | {row['name']} ({row['model_number'] or 'N/A'}, {row['release_year']}) | "
+            f"{row['category']} | {specs_summary} | "
             f"repairability {row['repairability_score']}/10 | "
-            f"3D {'yes' if row['has_3d'] else 'no'} | "
-            f"guides {row['guide_count']} | photos {row['verified_photo_count']}"
+            f"parts {row.get('component_count', 0)} | guides {row['guide_count']} | "
+            f"photos {row['verified_photo_count']} | 3D {'yes' if row['has_3d'] else 'no'}"
+            f"{notes_snippet}"
         )
     return "\n".join(lines)
 
@@ -311,12 +333,22 @@ def get_device_knowledge_manifest(device: Device) -> Dict[str, Any]:
 
     verified_guides = []
     for g in guides:
+        steps = list(g.steps.order_by('step_number'))
         verified_guides.append({
             'guide_id': g.id,
             'title': g.title,
+            'summary': g.summary,
             'difficulty': g.difficulty,
             'target_component_key': g.target_component_key or '',
-            'estimated_time_minutes': g.estimated_time_minutes
+            'estimated_time_minutes': g.estimated_time_minutes,
+            'steps': [
+                {
+                    'step_number': s.step_number,
+                    'title': s.title,
+                    'tool_hint': s.tool_hint or '',
+                }
+                for s in steps[:10]
+            ],
         })
 
     verified_problems = []
@@ -355,6 +387,10 @@ def get_device_knowledge_manifest(device: Device) -> Dict[str, Any]:
         'device_name': f"{device.manufacturer.name} {device.model_name}",
         'model_number': device.model_number,
         'release_year': device.release_year,
+        'category_name': device.category.name if device.category else 'Hardware',
+        'summary': device.summary or '',
+        'teardown_notes': device.teardown_notes or '',
+        'has_internal_teardown_3d': bool(device.has_internal_teardown_3d),
         'specifications': device.specifications or {},
         'repairability_score': device.repairability_score,
         'verified_components': verified_components,
@@ -848,15 +884,65 @@ Analyze any attached image(s) for physical defects and formulate a verified hard
     }
 
 
-def _fallback_chat_markdown(result: Dict[str, Any]) -> str:
-    """Render the deterministic diagnosis as readable markdown."""
-    lines = [f"### Diagnostic Assessment for {result.get('device', 'your device')}", ""]
+def _fallback_chat_markdown(result: Dict[str, Any], manifest: Optional[Dict[str, Any]] = None) -> str:
+    """Render complete hardware specifications, components, guides, and diagnostics."""
+    device_label = result.get('device', 'your device')
+    lines = [f"### {device_label} — Complete Hardware & Repair Profile", ""]
+
+    if manifest:
+        meta_bits = []
+        if manifest.get('model_number'):
+            meta_bits.append(f"Model `{manifest['model_number']}`")
+        if manifest.get('release_year'):
+            meta_bits.append(str(manifest['release_year']))
+        if manifest.get('category_name'):
+            meta_bits.append(manifest['category_name'])
+        meta_bits.append(f"Repairability **{manifest.get('repairability_score', 0)}/10**")
+        if manifest.get('has_internal_teardown_3d'):
+            meta_bits.append("3D Teardown Ready")
+        lines.append(" · ".join(meta_bits))
+        lines.append("")
+
+        if manifest.get('teardown_notes'):
+            lines.append(f"*Teardown Architecture:* {manifest['teardown_notes']}")
+            lines.append("")
+
+        specs = manifest.get('specifications') or {}
+        if specs:
+            lines.append("**Hardware Specifications:**")
+            for k, v in specs.items():
+                label = str(k).replace('_', ' ').title()
+                lines.append(f"• **{label}**: {v}")
+            lines.append("")
+
+        comps = manifest.get('verified_components') or []
+        if comps:
+            lines.append("**Serviceable Components:**")
+            for c in comps:
+                part_no = f" (`{c['part_number']}`)" if c.get('part_number') else ''
+                lines.append(
+                    f"• **{c['name']}**{part_no} — Subsystem: *{c['subsystem']}* · Difficulty: *{c['replacement_difficulty']}*"
+                )
+            lines.append("")
+
+        guides = manifest.get('verified_guides') or []
+        if guides:
+            lines.append("**Verified Repair Guides:**")
+            for g in guides:
+                lines.append(f"• **{g['title']}** ({g['difficulty']}, ~{g['estimated_time_minutes']} min)")
+                for s in (g.get('steps') or [])[:4]:
+                    tool_suffix = f" *(Tool: {s['tool_hint']})*" if s.get('tool_hint') else ''
+                    lines.append(f"  {s['step_number']}. {s['title']}{tool_suffix}")
+            lines.append("")
+
     causes = result.get('possible_causes') or []
-    for index, cause in enumerate(causes, start=1):
-        confidence = round(float(cause.get('confidence', 0.7)) * 100)
-        lines.append(f"**{index}. {cause.get('cause', 'Hardware anomaly')}** ({confidence}% confidence)")
-        for evidence in cause.get('evidence') or []:
-            lines.append(f"   • {evidence}")
+    if causes:
+        lines.append("**Diagnostic & Troubleshooting Assessment:**")
+        for index, cause in enumerate(causes, start=1):
+            confidence = round(float(cause.get('confidence', 0.7)) * 100)
+            lines.append(f"{index}. **{cause.get('cause', 'Hardware anomaly')}** ({confidence}% confidence)")
+            for evidence in (cause.get('evidence') or [])[:2]:
+                lines.append(f"   • {evidence}")
         lines.append("")
 
     checks = result.get('recommended_checks') or []
@@ -867,40 +953,113 @@ def _fallback_chat_markdown(result: Dict[str, Any]) -> str:
 
     warnings = result.get('safety_warnings') or []
     if warnings:
-        lines.append(f"⚠️ **Safety Notice:** {warnings[0]}")
+        lines.append(f"**Safety Notice:** {warnings[0]}")
 
     return "\n".join(lines).strip()
 
 
 def _fallback_catalogue_markdown(query: str, catalogue_rows: List[Dict[str, Any]]) -> str:
-    """Render a useful catalogue-wide answer when no device or model is available."""
-    lines = [
-        "### One assistant for the whole FixMate catalogue",
-        "",
-        f"I can answer across all {len(catalogue_rows)} devices in the verified catalogue, "
-        "including the Apple, Samsung, Google, OnePlus, Framework, Valve and Sony records.",
-        "",
-        "To give you a model-specific answer, include the exact brand and model in your "
-        "question — for example **iPhone 15**, **Galaxy S24 Ultra** or **Pixel 9 Pro** — "
-        "and describe what changed.",
-        "",
-        "**Useful details to include:**",
-        "• The exact model name or model number",
-        "• Whether the fault started after a drop, liquid exposure, repair or update",
-        "• Whether the device still powers on, charges or displays an image",
-        "• Any measurements you already have (battery health, charging current, temperatures)",
-        "",
-        "I will only reference parts, guides and 3D records that exist in FixMate's "
-        "verified catalogue. If your device is not listed, I will say so instead of "
-        "inventing hardware details.",
+    """Render a comprehensive multi-device / brand / category answer across the whole catalogue."""
+    q_norm = _normalize_match_text(query)
+    q_tokens = set(q_norm.split())
+
+    category_aliases = {
+        'phone': 'smartphones', 'phones': 'smartphones', 'smartphone': 'smartphones', 'smartphones': 'smartphones', 'mobile': 'smartphones',
+        'laptop': 'laptops', 'laptops': 'laptops', 'notebook': 'laptops',
+        'tablet': 'tablets', 'tablets': 'tablets', 'ipad': 'tablets',
+        'desktop': 'desktops', 'desktops': 'desktops', 'pc': 'desktops', 'mac': 'desktops',
+        'game': 'gaming', 'gaming': 'gaming', 'console': 'gaming', 'consoles': 'gaming', 'handheld': 'gaming',
+        'audio': 'audio', 'earbuds': 'audio', 'headphone': 'audio', 'headphones': 'audio',
+        'watch': 'wearables', 'watches': 'wearables', 'wearable': 'wearables', 'wearables': 'wearables',
+        'camera': 'cameras', 'cameras': 'cameras',
+        'drone': 'drones', 'drones': 'drones',
+        'appliance': 'appliances', 'appliances': 'appliances', 'vacuum': 'appliances',
+        'smart': 'smart-home', 'home': 'smart-home',
+        'printer': '3d-printing', '3d': '3d-printing',
+        'vr': 'xr', 'xr': 'xr', 'headset': 'xr',
+    }
+    wanted_cats = {category_aliases[t] for t in q_tokens if t in category_aliases}
+    wanted_brands = {
+        row['brand'].lower()
+        for row in catalogue_rows
+        if row.get('brand') and _normalize_match_text(row['brand']) in q_tokens
+    }
+
+    matched = [
+        row for row in catalogue_rows
+        if (not wanted_cats or row.get('category_id') in wanted_cats or _normalize_match_text(row.get('category', '')) in q_tokens)
+        and (not wanted_brands or row.get('brand', '').lower() in wanted_brands)
     ]
-    lowered = (query or '').lower()
-    if any(word in lowered for word in ['battery', 'charging', 'charger', 'power']):
+
+    if not (wanted_cats or wanted_brands) or not matched:
+        by_cat: Dict[str, List[Dict[str, Any]]] = {}
+        for row in catalogue_rows:
+            by_cat.setdefault(row.get('category', 'Other'), []).append(row)
+
+        lines = [
+            f"### FixMate Complete Project Catalogue ({len(catalogue_rows)} Devices)",
+            "",
+            "Here is the complete breakdown across every hardware category in this project:",
+            "",
+        ]
+        for cat_name, items in sorted(by_cat.items(), key=lambda kv: len(kv[1]), reverse=True):
+            featured = sorted(items, key=lambda r: (r['repairability_score'], r['guide_count']), reverse=True)[:4]
+            featured_labels = ", ".join(
+                f"**{f['name']}** ({f['repairability_score']}/10)" if f['repairability_score'] > 0 else f['name']
+                for f in featured
+            )
+            lines.append(f"• **{cat_name}** ({len(items)} models): {featured_labels}")
+
+        lines.extend(["", "**Top Verified Teardowns & Repair Guides:**"])
+        top_detailed = sorted(
+            [r for r in catalogue_rows if r['repairability_score'] > 0],
+            key=lambda r: (r['guide_count'], r['repairability_score']),
+            reverse=True,
+        )[:12]
+        for row in top_detailed:
+            specs = ", ".join(part for part in [row.get('processor'), row.get('battery')] if part)
+            notes_val = row.get('teardown_notes') or ''
+            notes_part = f" · *Teardown:* {notes_val[:110]}" if notes_val else ''
+            specs_part = f" · {specs}" if specs else ''
+            lines.append(
+                f"• **{row['name']}** ({row['model_number'] or row['category']}) — **{row['repairability_score']}/10**"
+                f"{specs_part}{notes_part}"
+            )
         lines.extend([
             "",
-            "⚠️ **Safety:** Stop using a battery that is swollen, punctured or unusually hot. "
-            "Do not open a mains-powered device while it is connected to power.",
+            "Ask about any specific model, brand, or category (for example **\"Apple devices\"**, **\"compare iPhone 15 vs iPhone 16\"**, or **\"all laptops\"**) for full specs, parts, teardown notes, and guides.",
         ])
+        return "\n".join(lines).strip()
+
+    matched_sorted = sorted(
+        matched,
+        key=lambda r: (r['repairability_score'], r['guide_count'], r['component_count']),
+        reverse=True,
+    )
+    heading_parts = []
+    if wanted_brands:
+        heading_parts.append(", ".join(b.title() for b in sorted(wanted_brands)))
+    if wanted_cats:
+        heading_parts.append(", ".join(c.replace('-', ' ').title() for c in sorted(wanted_cats)))
+    title = " ".join(heading_parts) or "Matching"
+
+    lines = [f"### FixMate {title} Devices ({len(matched_sorted)} models found)", ""]
+    for row in matched_sorted[:15]:
+        spec_bits = [row.get('processor'), row.get('display'), row.get('battery'), row.get('ram'), row.get('storage')]
+        spec_text = " · ".join(b for b in spec_bits if b)
+        model_suffix = f" ({row['model_number']})" if row.get('model_number') else ''
+        lines.append(
+            f"• **{row['name']}**{model_suffix} — Repairability **{row['repairability_score']}/10** | "
+            f"Parts: {row.get('component_count', 0)} | Guides: {row['guide_count']}"
+        )
+        if spec_text:
+            lines.append(f"  *Specs:* {spec_text}")
+        if row.get('teardown_notes'):
+            lines.append(f"  *Teardown:* {row['teardown_notes']}")
+
+    if len(matched_sorted) > 15:
+        lines.extend(["", f"*Showing the top 15 detailed entries of {len(matched_sorted)} matching models. Name any model to inspect its complete guide and components.*"])
+
     return "\n".join(lines).strip()
 
 
@@ -923,12 +1082,32 @@ def stream_gemini_chat(
     catalogue index is always supplied so the assistant can compare devices and
     answer general questions without switching to a different chatbot.
     """
-    manifest = get_device_knowledge_manifest(device) if device else None
+    extra_devices = find_devices_in_query(problem, limit=5) if problem else []
+    target_devices: List[Device] = []
+    if device:
+        target_devices.append(device)
+    for d in extra_devices:
+        if not any(existing.id == d.id for existing in target_devices):
+            target_devices.append(d)
+
+    manifests = [get_device_knowledge_manifest(d) for d in target_devices[:4]]
+    manifest = manifests[0] if manifests else None
     catalogue_rows = get_catalogue_context()
     catalogue_text = format_catalogue_for_prompt(catalogue_rows)
     api_key = get_gemini_api_key()
 
     def fallback_markdown() -> str:
+        if target_devices and len(target_devices) >= 2:
+            sections = []
+            for d, m in zip(target_devices[:4], manifests):
+                res = run_deterministic_fallback_diagnosis(
+                    device=d,
+                    problem=problem,
+                    selected_component_key=selected_component_key,
+                    image_observations=["Analysis performed with the verified FixMate hardware engine."]
+                )
+                sections.append(_fallback_chat_markdown(res, m))
+            return "\n\n---\n\n".join(sections)
         if device:
             result = run_deterministic_fallback_diagnosis(
                 device=device,
@@ -936,7 +1115,7 @@ def stream_gemini_chat(
                 selected_component_key=selected_component_key,
                 image_observations=["Analysis performed with the verified FixMate hardware engine."]
             )
-            return _fallback_chat_markdown(result)
+            return _fallback_chat_markdown(result, manifest)
         return _fallback_catalogue_markdown(problem, catalogue_rows)
 
     if not api_key:
@@ -955,44 +1134,36 @@ def stream_gemini_chat(
             yield chunk
         return
 
-    if manifest:
-        device_context = f"""RESOLVED TARGET DEVICE (best match for this question):
-- Model: {manifest['device_name']}
-- Model number: {manifest['model_number']}
-- Release year: {manifest['release_year']}
-- Specifications: {json.dumps(manifest['specifications'])}
-- Repairability score: {manifest['repairability_score']}/10
-
-VERIFIED COMPONENTS FOR THIS MODEL (use only these keys when naming parts):
-{json.dumps(manifest['verified_components'], indent=2)}
-
-VERIFIED REPAIR GUIDES FOR THIS MODEL (use only these IDs when referencing a guide):
-{json.dumps(manifest['verified_guides'], indent=2)}
-
-If the question is actually about another device named in the catalogue, answer about that device instead and say so.
-"""
+    if manifests:
+        device_blocks = []
+        for m in manifests:
+            device_blocks.append(f"""TARGET DEVICE MANIFEST — {m['device_name']} ({m['model_number'] or 'N/A'}, {m['release_year']}):
+- Category: {m.get('category_name', 'Hardware')} | Repairability Score: {m['repairability_score']}/10 | 3D Teardown: {'Available' if m.get('has_internal_teardown_3d') else 'Procedural'}
+- Teardown Notes: {m.get('teardown_notes') or 'See specifications below'}
+- Full Specifications: {json.dumps(m['specifications'])}
+- Verified Components: {json.dumps(m['verified_components'])}
+- Verified Repair Guides: {json.dumps(m['verified_guides'])}
+- Boardview Rails: {json.dumps(m.get('boardview_rails', []))}
+- Community Quirk Findings: {json.dumps(m.get('known_quirks', []))}""")
+        device_context = "\n\n".join(device_blocks)
     else:
         device_context = """NO SINGLE TARGET DEVICE RESOLVED:
-The question may be general, may compare several devices, or may not include an exact model. Answer from the catalogue index when possible. If exact model-specific steps are needed, ask for the brand and model and give a few catalogue examples. Never guess the model from generic words such as 'phone', 'laptop' or 'console'.
+The user is asking across categories, brands, comparisons, or the whole project catalog. Use the full CATALOGUE INDEX above to give comprehensive, accurate details across all matching devices (specs, repairability scores, teardown notes, components, and guides). Ask for an exact model only if they need step-by-step teardown instructions for an unnamed device.
 """
 
-    system_instruction = f"""You are FixMate AI, the single hardware assistant for the entire FixMate catalogue. One chat handles every brand, every generation and general hardware questions; do not behave as if there is a separate assistant per device.
+    system_instruction = f"""You are FixMate AI, the complete hardware engineering assistant for the entire FixMate project catalogue. One unified assistant knows every brand, model, component, specification, repairability score, 3D teardown note, and repair guide in the database.
 
-CATALOGUE INDEX ({len(catalogue_rows)} verified devices; these are the only devices whose exact records you may claim):
+CATALOGUE INDEX ({len(catalogue_rows)} devices in this project; complete ground truth):
 {catalogue_text}
 
 {device_context}
 RULES:
-1. Answer the user's actual question directly in clear, practical markdown. You may compare devices, explain specifications, troubleshoot symptoms, or discuss repairability.
-2. Ground every model-specific claim in the catalogue index or the resolved device manifest. Do not invent devices, part numbers, torque values, diagnostic codes, repair steps, guide IDs or 3D models.
-3. If the catalogue has no components or guides for a model, say that the hardware record and photo exist but no verified teardown procedure is published. Do not fill the gap with generic steps presented as model-specific.
-4. If the user names a device that is not in the catalogue, say it is not in FixMate's verified catalogue and offer general safety guidance only.
-5. If no exact device is named and the question needs model-specific steps, ask for the brand and model. Do not silently choose a device.
-6. Start with a short assessment, then use short headed sections or bullets. Keep it under 260 words.
-7. Include the physical checks that would confirm the likely cause before recommending parts.
-8. Include one concrete safety warning when the work involves batteries, mains power, glass or high voltage.
-9. Do not output JSON, code fences or a preamble about being an AI.
-10. If the evidence is insufficient, say what measurement or observation is needed next.
+1. Answer thoroughly and directly in clean markdown (`###` headings, `•` bullets, numbered steps). Give all relevant verified information requested — including full specifications, teardown notes, repairability score, serviceable components, and repair guide procedures.
+2. When the user asks about multiple devices, a brand, a category, or all devices in the project, cover all matching devices clearly using the catalogue index and resolved manifests above.
+3. Ground every model-specific claim in the catalogue index or resolved device manifests. Do not fabricate part numbers, fake torque numbers, or unlisted models.
+4. If a record has no custom step-by-step repair guide published yet, share all its recorded specifications, teardown notes, repairability score, and 3D status clearly while noting that no full step guide is published.
+5. For troubleshooting or repair questions, include physical inspection checks and a clear safety notice for batteries, mains power, glass, or high voltage.
+6. Do not output raw JSON or code fences.
 """
 
     contents: List[Any] = []
@@ -1045,7 +1216,7 @@ RULES:
                 config=types.GenerateContentConfig(
                     system_instruction=system_instruction,
                     temperature=0.25,
-                    max_output_tokens=1200,
+                    max_output_tokens=2048,
                 )
             )
             for chunk in response_stream:
