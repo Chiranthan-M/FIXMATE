@@ -120,29 +120,29 @@ export const AIDiagnosisModal: React.FC<Props> = ({
     reader.readAsDataURL(file);
   };
 
-  // Run AI Photo Hardware Diagnostic
+  // Run AI Photo Hardware Diagnostic (parallel visual inspect + structured multimodal triage)
   async function runPhotoDiagnosis(imageDataUrl: string, hint?: string) {
     if (analysisInFlightRef.current) return;
     analysisInFlightRef.current = true;
     setIsAnalyzingPhoto(true);
     setFeedbackState(null);
+    const activeHint = hint !== undefined ? hint : activeDefectHint;
     try {
-      // 1. Call visual inspect
-      const result = await apiService.runVisualHardwareInspection({
-        device_id: selectedDevice,
-        image: imageDataUrl,
-        defect_hint: hint || activeDefectHint,
-        notes: userNotes
-      });
+      const [result, geminiResult] = await Promise.all([
+        apiService.runVisualHardwareInspection({
+          device_id: selectedDevice,
+          image: imageDataUrl,
+          defect_hint: activeHint,
+          notes: userNotes
+        }),
+        apiService.runAIDiagnosis({
+          device_id: selectedDevice,
+          query: [activeHint, userNotes].filter(Boolean).join(' — ') || 'Visual hardware damage inspection',
+          images: [imageDataUrl],
+          component_key: initialComponentKey
+        })
+      ]);
       setVisualResult(result);
-
-      // 2. Also run Gemini structured diagnosis
-      const geminiResult = await apiService.runAIDiagnosis({
-        device_id: selectedDevice,
-        query: userNotes || hint || activeDefectHint || 'Visual hardware damage inspection',
-        images: [imageDataUrl],
-        component_key: initialComponentKey
-      });
       if (geminiResult) {
         setTextResult(geminiResult);
       }
@@ -321,26 +321,67 @@ export const AIDiagnosisModal: React.FC<Props> = ({
                 </div>
               </div>
 
-              {/* Right Column: Provenance-Safe Reference Notice */}
+              {/* Right Column: Visual Inspection Focus Selector & Photo Tips */}
               <div className="lg:col-span-7 flex flex-col gap-2.5">
                 <span className="text-xs font-mono uppercase text-studio-muted font-bold tracking-wide flex items-center justify-between">
-                  <span>Failure Reference Library</span>
-                  <span className="text-[11px] text-studio-muted font-semibold">No sample photos bundled</span>
+                  <span>Visual Inspection Focus</span>
+                  <span className="text-[11px] text-studio-accent font-semibold">Gemini Vision Multimodal</span>
                 </span>
 
-                <div className="flex-1 min-h-[180px] rounded-xl border border-dashed border-studio-border bg-white p-5 flex flex-col items-center justify-center text-center gap-2 shadow-xs">
-                  <div className="w-9 h-9 rounded-xl bg-studio-accent/10 border border-studio-accent/30 text-studio-accent flex items-center justify-center">
-                    <Camera className="w-4 h-4" />
+                <div className="flex-1 rounded-xl border border-studio-border bg-white p-4 flex flex-col justify-between gap-3 shadow-xs">
+                  <div className="space-y-2">
+                    <p className="text-xs text-studio-muted leading-relaxed">
+                      Leave on <strong className="text-studio-text">Auto-Detect</strong> for Gemini Vision to identify visible damage directly from the photo, or lock onto a subsystem focus:
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {[
+                        { label: 'Auto-Detect (Photo AI)', value: '' },
+                        { label: 'Cracked Display', value: 'cracked screen display glass' },
+                        { label: 'Swollen Battery', value: 'swollen battery bulge' },
+                        { label: 'Charging Port', value: 'usb charging port damaged' },
+                        { label: 'Liquid / Corrosion', value: 'liquid water corrosion oxidation' },
+                        { label: 'Camera / Lens', value: 'camera lens glass cracked' },
+                        { label: 'Thermal / Overheat', value: 'overheating burn thermal paste' },
+                        { label: 'Bent Frame', value: 'bent frame chassis dent' }
+                      ].map((chip) => {
+                        const selected = activeDefectHint === chip.value;
+                        return (
+                          <button
+                            key={chip.label}
+                            type="button"
+                            onClick={() => {
+                              setActiveDefectHint(chip.value);
+                              if (uploadedImage) {
+                                runPhotoDiagnosis(uploadedImage, chip.value);
+                              }
+                            }}
+                            className={`px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-semibold border transition-all ${
+                              selected
+                                ? 'bg-studio-accent text-white border-studio-accent shadow-xs'
+                                : 'bg-studio-surfaceSecondary/70 text-studio-text border-studio-border hover:border-studio-accent/50'
+                            }`}
+                          >
+                            {chip.label}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
-                  <h4 className="text-xs font-bold text-studio-text">
-                    Use your own device photo
-                  </h4>
-                  <p className="text-[11px] text-studio-muted max-w-xs leading-relaxed">
-                    This library only displays photographs with confirmed provenance. Upload a photo of your device above for an AI-assisted visual check, or switch to Symptom Search.
-                  </p>
-                  <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.08em] text-studio-muted/70">
-                    No illustrative or generated hardware images
-                  </span>
+
+                  <div className="pt-2 border-t border-studio-border/60 grid grid-cols-3 gap-2 text-[10px] font-mono text-studio-muted">
+                    <div className="flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-studio-success shrink-0" />
+                      <span>Use bright, even lighting</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-studio-success shrink-0" />
+                      <span>Focus on damage seam</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-studio-success shrink-0" />
+                      <span>Keep lens 15–25 cm away</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -423,11 +464,67 @@ export const AIDiagnosisModal: React.FC<Props> = ({
                     </div>
 
                     <div className="bg-studio-surface p-2.5 rounded-xl border border-studio-border">
-                      <span className="text-studio-muted block text-[10px] uppercase">Subsystem Group</span>
-                      <span className="text-studio-warning font-bold uppercase">{visualResult.subsystem}</span>
+                      <span className="text-studio-muted block text-[10px] uppercase">Estimated Part Spec</span>
+                      <span className="text-studio-text font-bold">{visualResult.replacement_part?.estimated_cost || '$29 - $149 USD'}</span>
                     </div>
                   </div>
                 </div>
+
+                {/* 1B. Visual Indicators, Gemini Multimodal Observations & Risks */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="p-4 rounded-2xl bg-white border border-studio-border shadow-xs space-y-2.5">
+                    <span className="text-xs font-mono uppercase text-studio-muted font-bold tracking-wide flex items-center gap-1.5">
+                      <Eye className="w-3.5 h-3.5 text-studio-accent" />
+                      <span>Observed Visual Indicators</span>
+                    </span>
+                    <ul className="space-y-1.5 text-xs text-studio-text font-mono">
+                      {Array.from(new Set([
+                        ...(textResult?.image_observations || []),
+                        ...(visualResult.analysis_details?.visual_indicators || [])
+                      ])).map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-studio-accent shrink-0 mt-1.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 shadow-xs space-y-2.5">
+                    <span className="text-xs font-mono uppercase text-rose-800 font-bold tracking-wide flex items-center gap-1.5">
+                      <ShieldAlert className="w-3.5 h-3.5 text-rose-600" />
+                      <span>Safety Hazards & Required PPE</span>
+                    </span>
+                    <ul className="space-y-2 text-xs text-rose-900 font-mono">
+                      {(visualResult.safety_guidelines || []).slice(0, 3).map((sg, idx) => (
+                        <li key={idx} className="space-y-0.5">
+                          <strong className="block font-sans text-rose-800">{sg.title}</strong>
+                          <span>{sg.warning}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* 1C. Required Service Tools */}
+                {visualResult.required_tools && visualResult.required_tools.length > 0 && (
+                  <div className="p-4 rounded-2xl bg-white border border-studio-border shadow-xs space-y-2">
+                    <span className="text-xs font-mono uppercase text-studio-muted font-bold tracking-wide flex items-center gap-1.5">
+                      <Wrench className="w-3.5 h-3.5 text-studio-accent" />
+                      <span>Required Service Tools</span>
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {visualResult.required_tools.map((tool, idx) => (
+                        <span
+                          key={idx}
+                          className="px-2.5 py-1 rounded-lg bg-studio-surfaceSecondary border border-studio-border text-xs font-mono text-studio-text"
+                        >
+                          {tool.name}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {/* 2. Step-by-Step Solution & Engineering Guidelines */}
                 <div className="space-y-3">
@@ -459,11 +556,43 @@ export const AIDiagnosisModal: React.FC<Props> = ({
                           <p className="text-xs text-studio-muted leading-relaxed font-normal">
                             {step.instruction}
                           </p>
+                          {step.warning && (
+                            <p className="text-[11px] font-mono text-rose-700 bg-rose-50 border border-rose-200/80 rounded-lg px-2.5 py-1 mt-1">
+                              Warning: {step.warning}
+                            </p>
+                          )}
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
+
+                {/* 3. Direct Verified Repair Guide Link (if available from multimodal diagnosis) */}
+                {textResult?.recommended_guide && onSelectGuide && (
+                  <div className="p-4 rounded-2xl bg-white border border-studio-border flex items-center justify-between gap-3 shadow-xs">
+                    <div>
+                      <span className="text-[10px] font-mono uppercase text-studio-accent font-bold block">
+                        Verified OEM Repair Procedure
+                      </span>
+                      <h4 className="text-sm font-bold text-studio-text mt-0.5">
+                        {textResult.recommended_guide.title}
+                      </h4>
+                      <span className="text-xs text-studio-muted font-mono">
+                        {textResult.recommended_guide.difficulty} &bull; {textResult.recommended_guide.estimated_time}
+                      </span>
+                    </div>
+                    <button
+                      onClick={() => {
+                        onClose();
+                        onSelectGuide(textResult.recommended_guide!.id);
+                      }}
+                      className="px-4 py-2 rounded-xl bg-studio-accent hover:bg-studio-accentHover text-xs font-bold text-white transition-colors flex items-center gap-1.5 shadow-xs fm-variant-primary"
+                    >
+                      <span>Open Guide</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="py-12 flex flex-col items-center justify-center text-center text-studio-muted bg-white border border-studio-border rounded-2xl p-6">

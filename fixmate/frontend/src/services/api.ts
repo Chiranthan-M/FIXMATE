@@ -1394,29 +1394,23 @@ export const apiService = {
     image?: string;
     model?: string;
   }): Promise<AIDiagnosisResult | null> {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 14000);
     try {
       const res = await fetch(`${API_BASE}/diagnosis/`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: controller.signal
       });
       const contentType = (res.headers.get('content-type') || '').toLowerCase();
       if (!res.ok || contentType.includes('text/html')) throw new Error(`HTTP ${res.status}`);
       return await res.json();
     } catch (err) {
-      console.warn('[API] AI diagnosis failed, trying alias endpoint:', err);
-      try {
-        const res2 = await fetch(`${API_BASE}/ai/diagnose/`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const ct2 = (res2.headers.get('content-type') || '').toLowerCase();
-        if (res2.ok && !ct2.includes('text/html')) return await res2.json();
-      } catch (err2) {
-        console.warn('[API] AI diagnosis alias failed:', err2);
-      }
+      console.warn('[API] AI diagnosis failed, falling back cleanly:', err);
       return buildFallbackAIDiagnosis(payload);
+    } finally {
+      window.clearTimeout(timer);
     }
   },
 
@@ -1426,17 +1420,23 @@ export const apiService = {
     defect_hint?: string;
     notes?: string;
   }): Promise<VisualHardwareDiagnosis> {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 14000);
     try {
       const res = await fetch(`${API_BASE}/ai/visual-inspect/`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: controller.signal
       });
-      if (res.ok) {
+      const contentType = (res.headers.get('content-type') || '').toLowerCase();
+      if (res.ok && !contentType.includes('text/html')) {
         return await res.json();
       }
     } catch (err) {
       console.warn('[API] Visual inspect endpoint failed, utilizing client hardware engine:', err);
+    } finally {
+      window.clearTimeout(timer);
     }
     return buildFallbackVisualDiagnosis(payload);
   },
@@ -2023,8 +2023,36 @@ function buildFallbackVisualDiagnosis(payload: {
   };
 
   const canonicalId = aliasMap[payload.device_id] || payload.device_id;
-  const dev = DEV_MAP[canonicalId] || DEV_MAP['apple-iphone-16-pro'];
-  const [compKey, compName, compSub, toolsStr, conf] = dev[defectType] || dev.CRACKED_DISPLAY;
+  const catalogRec = CATALOG_DEVICE_DATA[canonicalId] || CATALOG_DEVICE_DATA[payload.device_id];
+  let dev = DEV_MAP[canonicalId];
+  if (!dev && catalogRec) {
+    const subMap: Record<VisualHardwareDiagnosis['defect_type'], string> = {
+      CRACKED_DISPLAY: 'display',
+      SWOLLEN_BATTERY: 'battery',
+      LIQUID_CORROSION: 'motherboard',
+      PORT_DAMAGE: 'charging',
+      CAMERA_FRACTURE: 'camera',
+      THERMAL_CHOKE: 'motherboard',
+      CHASSIS_DEFORMATION: 'frame',
+    };
+    const sub = subMap[defectType];
+    const matchedComp = catalogRec.components?.find((c) => c.subsystem === sub) || catalogRec.components?.[0];
+    const fullName = `${catalogRec.brand} ${catalogRec.name}`;
+    dev = {
+      name: fullName,
+      [defectType]: [
+        matchedComp?.key || sub,
+        matchedComp?.name || `${fullName} ${sub.toUpperCase()} Assembly`,
+        sub,
+        'ESD Nylon Spudger, Precision Screwdriver Kit, Thermal Heat Pad 70°C, 99.9% IPA',
+        87,
+      ],
+    } as (typeof DEV_MAP)[string];
+  }
+  if (!dev) {
+    dev = DEV_MAP['apple-iphone-16-pro'];
+  }
+  const [compKey, compName, compSub, toolsStr, conf] = dev[defectType] || dev.CRACKED_DISPLAY || Object.values(dev).find(Array.isArray)!;
 
   const DEFECT_TITLES: Record<VisualHardwareDiagnosis['defect_type'], [string, VisualHardwareDiagnosis['severity'], VisualHardwareDiagnosis['repairability_verdict']]> = {
     CRACKED_DISPLAY: ['Shattered Glass Fracture & Micro-Crack Delamination', 'CRITICAL', 'REPLACE_RECOMMENDED'],

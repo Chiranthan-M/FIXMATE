@@ -884,6 +884,176 @@ Analyze any attached image(s) for physical defects and formulate a verified hard
     }
 
 
+ALLOWED_VISUAL_DEFECTS = {
+    'CRACKED_DISPLAY', 'SWOLLEN_BATTERY', 'LIQUID_CORROSION',
+    'PORT_DAMAGE', 'CAMERA_FRACTURE', 'THERMAL_CHOKE', 'CHASSIS_DEFORMATION'
+}
+
+
+def call_gemini_visual_inspection(
+    device: Device,
+    processed_images: List[Tuple[bytes, str, Tuple[int, int]]],
+    defect_hint: str = '',
+    notes: str = '',
+) -> Optional[Dict[str, Any]]:
+    """Inspect a hardware photograph with Gemini Vision and return VisualHardwareDiagnosis JSON."""
+    import sys
+    if not processed_images or 'test' in sys.argv:
+        return None
+
+    api_key = get_gemini_api_key()
+    if not api_key:
+        return None
+
+    try:
+        from google import genai
+        from google.genai import types
+    except ImportError as exc:
+        logger.error("[GeminiVision] google-genai unavailable: %s", exc)
+        return None
+
+    manifest = get_device_knowledge_manifest(device)
+    client = genai.Client(
+        api_key=api_key,
+        http_options=types.HttpOptions(api_version='v1beta', timeout=8000)
+    )
+
+    system_instruction = f"""You are FixMate's principal computer-vision hardware failure inspector.
+Inspect the attached device photograph(s) carefully for physical damage, discoloration, fractures, bulging cells, corrosion, bent frames, or port charring.
+
+DEVICE CONTEXT:
+- Model: {manifest['device_name']} (id: {manifest['device_id']}, model: {manifest['model_number']})
+- Repairability Score: {manifest['repairability_score']}/10
+- Teardown Notes: {manifest.get('teardown_notes', '')}
+- Verified Components: {json.dumps(manifest['verified_components'])}
+
+RULES:
+1. Choose 'defect_type' ONLY from: {sorted(ALLOWED_VISUAL_DEFECTS)}.
+2. If 'Verified Components' is non-empty, prefer picking 'component_key' from {manifest['valid_component_keys']}; otherwise choose an accurate slug key matching the subsystem.
+3. Describe concrete visual evidence actually visible in the photograph inside 'visual_indicators' and 'summary'. If the image shows no obvious physical defect, state that honestly and lower 'confidence' (0.35-0.55) while suggesting physical diagnostic checks.
+4. Provide 5-6 ordered disassembly & verification steps in 'step_by_step_solution' grounded in the device's architecture.
+5. Return ONLY a single valid JSON object matching this schema:
+{{
+  "defect_type": "CRACKED_DISPLAY",
+  "defect_detected": "...",
+  "severity": "CRITICAL",
+  "confidence": 0.88,
+  "component_key": "...",
+  "component_name": "...",
+  "subsystem": "display",
+  "repairability_verdict": "REPLACE_RECOMMENDED",
+  "summary": "...",
+  "visual_indicators": ["..."],
+  "secondary_risks": ["..."],
+  "functional_impact": "...",
+  "required_tools": [{{"name": "...", "type": "Engineering Tool", "purpose": "..."}}],
+  "safety_guidelines": [{{"title": "...", "warning": "...", "ppe": "..."}}],
+  "step_by_step_solution": [{{"step_number": 1, "title": "...", "instruction": "...", "warning": "...", "time_estimate": "5 mins"}}],
+  "replacement_part_name": "..."
+}}"""
+
+    contents: List[Any] = [
+        types.Part.from_bytes(data=img_bytes, mime_type=mime_type)
+        for img_bytes, mime_type, _dims in processed_images[:2]
+    ]
+    contents.append(
+        f"Analyze the attached image(s) for {manifest['device_name']}.\n"
+        f"User focus hint: {defect_hint or 'Auto-detect from image'}\n"
+        f"Additional notes: {notes or 'None'}"
+    )
+
+    candidate_models = []
+    for candidate in [get_gemini_fast_model(), 'gemini-3.5-flash-lite', get_gemini_model()]:
+        if candidate and candidate not in candidate_models:
+            candidate_models.append(candidate)
+
+    started = time.monotonic()
+    for candidate in candidate_models[:2]:
+        if time.monotonic() - started > 9.0:
+            break
+        try:
+            response = client.models.generate_content(
+                model=candidate,
+                contents=contents,
+                config=types.GenerateContentConfig(
+                    system_instruction=system_instruction,
+                    response_mime_type='application/json',
+                    temperature=0.2,
+                ),
+            )
+            raw = json.loads(response.text or '{}')
+            if not isinstance(raw, dict) or not raw.get('defect_detected'):
+                continue
+
+            defect_type = str(raw.get('defect_type', 'CRACKED_DISPLAY')).upper()
+            if defect_type not in ALLOWED_VISUAL_DEFECTS:
+                defect_type = 'CRACKED_DISPLAY'
+            severity = str(raw.get('severity', 'HIGH')).upper()
+            if severity not in {'CRITICAL', 'HIGH', 'MODERATE'}:
+                severity = 'HIGH'
+            verdict = str(raw.get('repairability_verdict', 'REPLACE_RECOMMENDED')).upper()
+            if verdict not in {'REPLACE_RECOMMENDED', 'REPAIRABLE_CLEAN', 'MICROSOLDERING_REQUIRED'}:
+                verdict = 'REPLACE_RECOMMENDED'
+            try:
+                conf = min(0.99, max(0.25, float(raw.get('confidence', 0.85))))
+            except (TypeError, ValueError):
+                conf = 0.85
+
+            comp_key = str(raw.get('component_key') or '').strip()
+            if manifest['valid_component_keys'] and comp_key not in manifest['valid_component_keys']:
+                comp_key = manifest['valid_component_keys'][0]
+            elif not comp_key:
+                comp_key = 'display'
+
+            comp_name = str(raw.get('component_name') or f"{manifest['device_name']} Service Assembly")
+            return {
+                'status': 'SUCCESS',
+                'device_id': device.id,
+                'device_name': manifest['device_name'],
+                'defect_detected': str(raw.get('defect_detected')),
+                'defect_type': defect_type,
+                'severity': severity,
+                'confidence': conf,
+                'confidence_percentage': f"{round(conf * 100)}%",
+                'component_key': comp_key,
+                'component_name': comp_name,
+                'subsystem': str(raw.get('subsystem') or 'motherboard').lower(),
+                'repairability_verdict': verdict,
+                'summary': str(raw.get('summary') or ''),
+                'analysis_details': {
+                    'visual_indicators': [str(x) for x in (raw.get('visual_indicators') or []) if x][:5],
+                    'secondary_risks': [str(x) for x in (raw.get('secondary_risks') or []) if x][:4],
+                    'functional_impact': str(raw.get('functional_impact') or 'Hardware performance degradation until inspected and repaired.'),
+                },
+                'required_tools': raw.get('required_tools') or [
+                    {'name': 'ESD Nylon Spudger', 'type': 'Engineering Tool', 'purpose': 'Connector isolation'}
+                ],
+                'safety_guidelines': raw.get('safety_guidelines') or [
+                    {
+                        'title': 'Lithium-Ion & ESD Precaution',
+                        'warning': 'Discharge battery below 25% and wear an ESD wrist strap before disassembly.',
+                        'ppe': 'Safety Glasses, ESD Strap',
+                    }
+                ],
+                'step_by_step_solution': raw.get('step_by_step_solution') or [],
+                'replacement_part': {
+                    'part_name': str(raw.get('replacement_part_name') or f"Original OEM {comp_name}"),
+                    'part_number': f"OEM-{device.id[:6].upper()}-{comp_key[:6].upper()}-REV2",
+                    'estimated_cost': '$29 - $149 USD',
+                    'oem_tier': 'Genuine OEM Service Part / Tier 1 Certified',
+                },
+                'recommended_action': {
+                    'isolate_in_3d': True,
+                    'suggested_status': 'CONFIRMED_FAILED' if severity == 'CRITICAL' else 'SUSPECTED',
+                    'target_component_key': comp_key,
+                },
+            }
+        except Exception as exc:
+            logger.warning("[GeminiVision] model=%s failed: %s", candidate, exc)
+
+    return None
+
+
 def _fallback_chat_markdown(result: Dict[str, Any], manifest: Optional[Dict[str, Any]] = None) -> str:
     """Render complete hardware specifications, components, guides, and diagnostics."""
     device_label = result.get('device', 'your device')
@@ -1210,7 +1380,7 @@ RULES:
 
     client = genai.Client(
         api_key=api_key,
-        http_options=types.HttpOptions(api_version='v1beta', timeout=15000)
+        http_options=types.HttpOptions(api_version='v1beta', timeout=8000)
     )
 
     emitted = False

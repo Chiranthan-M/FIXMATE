@@ -49,6 +49,7 @@ export const AIDiagnosisView: React.FC<Props> = ({
   const [selectedDevice, setSelectedDevice] = useState(deviceId || 'samsung-galaxy-m31s');
   const [activeTab, setActiveTab] = useState<'text' | 'photo'>('text');
   const [problemDescription, setProblemDescription] = useState('');
+  const [photoFocusHint, setPhotoFocusHint] = useState('');
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
   const [imageFileName, setImageFileName] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -71,11 +72,12 @@ export const AIDiagnosisView: React.FC<Props> = ({
   const handleStartDiagnosis = async () => {
     if (!problemDescription.trim() && !uploadedImage) return;
     setIsLoading(true);
+    const queryStr = [photoFocusHint, problemDescription].filter(Boolean).join(' — ') || 'Hardware failure visual inspection';
     try {
       const res = await apiService.runAIDiagnosis({
         device_id: selectedDevice,
-        query: problemDescription || 'Hardware failure visual inspection',
-        problem: problemDescription || 'Hardware failure visual inspection',
+        query: queryStr,
+        problem: queryStr,
         images: uploadedImage ? [uploadedImage] : undefined
       });
       setDiagnosisResult(res);
@@ -198,21 +200,47 @@ export const AIDiagnosisView: React.FC<Props> = ({
               </div>
             )}
 
-            {/* Tab 2 / Additional: Swish Scan uploader */}
+            {/* Tab 2 / Additional: Swish Scan uploader + Focus selector */}
             {(activeTab === 'photo' || uploadedImage) && (
-              <SwishScanUploader
-                image={uploadedImage}
-                fileName={imageFileName}
-                isAnalyzing={isLoading}
-                scanComplete={Boolean(diagnosisResult)}
-                onFile={handleFileChange}
-                onScan={handleStartDiagnosis}
-                onRemove={() => {
-                  setUploadedImage(null);
-                  setImageFileName('');
-                  setDiagnosisResult(null);
-                }}
-              />
+              <div className="space-y-3">
+                <SwishScanUploader
+                  image={uploadedImage}
+                  fileName={imageFileName}
+                  isAnalyzing={isLoading}
+                  scanComplete={Boolean(diagnosisResult)}
+                  onFile={handleFileChange}
+                  onScan={handleStartDiagnosis}
+                  onRemove={() => {
+                    setUploadedImage(null);
+                    setImageFileName('');
+                    setDiagnosisResult(null);
+                  }}
+                />
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[10px] font-mono uppercase text-studio-muted font-bold mr-1">Focus:</span>
+                  {[
+                    { label: 'Auto-Detect', value: '' },
+                    { label: 'Cracked Screen', value: 'cracked display glass' },
+                    { label: 'Swollen Battery', value: 'swollen battery bulge' },
+                    { label: 'Charging Port', value: 'usb charging port damaged' },
+                    { label: 'Liquid Damage', value: 'liquid corrosion oxidation' },
+                    { label: 'Camera Lens', value: 'camera lens damage' }
+                  ].map((item) => (
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={() => setPhotoFocusHint(item.value)}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-mono border transition-all ${
+                        photoFocusHint === item.value
+                          ? 'bg-studio-accent text-white border-studio-accent'
+                          : 'bg-studio-surfaceSecondary text-studio-muted border-studio-border hover:text-studio-text'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
             )}
 
             {/* Submit Action Button */}
@@ -306,7 +334,7 @@ export const AIDiagnosisView: React.FC<Props> = ({
 
               {diagnosisResult.relevant_component_ids && diagnosisResult.relevant_component_ids.length > 0 && onInspectIn3D && (
                 <button
-                  onClick={() => onInspectIn3D(selectedDevice, diagnosisResult.relevant_component_ids![0])}
+                  onClick={() => onInspectIn3D(diagnosisResult.device_id || selectedDevice, diagnosisResult.relevant_component_ids![0])}
                   className="px-5 py-3 rounded-2xl bg-studio-accent hover:bg-studio-accentHover text-white font-bold text-xs tracking-wide shadow-glow-blue flex items-center gap-2 transition-all transform hover:scale-[1.02] fm-variant-primary"
                 >
                   <Box className="w-4 h-4 fill-current" />
@@ -314,6 +342,48 @@ export const AIDiagnosisView: React.FC<Props> = ({
                 </button>
               )}
             </div>
+
+            {/* 1B. Multimodal Visual Observations & Required Tools */}
+            {((diagnosisResult.image_observations && diagnosisResult.image_observations.length > 0) ||
+              (diagnosisResult.required_tools && diagnosisResult.required_tools.length > 0)) && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {diagnosisResult.image_observations && diagnosisResult.image_observations.length > 0 && (
+                  <div className="p-5 rounded-3xl bg-white border border-studio-border shadow-card space-y-2.5">
+                    <span className="text-xs font-mono uppercase text-studio-muted font-bold tracking-wide flex items-center gap-2">
+                      <Eye className="w-4 h-4 text-studio-accent" />
+                      <span>Multimodal Photo Observations</span>
+                    </span>
+                    <ul className="space-y-1.5 text-xs font-mono text-studio-text">
+                      {diagnosisResult.image_observations.map((obs, idx) => (
+                        <li key={idx} className="flex items-start gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-studio-accent shrink-0 mt-1.5" />
+                          <span>{obs}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {diagnosisResult.required_tools && diagnosisResult.required_tools.length > 0 && (
+                  <div className="p-5 rounded-3xl bg-white border border-studio-border shadow-card space-y-2.5">
+                    <span className="text-xs font-mono uppercase text-studio-muted font-bold tracking-wide flex items-center gap-2">
+                      <Wrench className="w-4 h-4 text-studio-accent" />
+                      <span>Required Service Tools</span>
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {diagnosisResult.required_tools.map((tool, idx) => (
+                        <span
+                          key={idx}
+                          className="px-2.5 py-1 rounded-lg bg-studio-surfaceSecondary border border-studio-border text-xs font-mono text-studio-text"
+                        >
+                          {tool}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* 2. Possible Causes with Confidence Bars */}
             <div className="bg-white border border-studio-border rounded-3xl p-6 shadow-card space-y-4">

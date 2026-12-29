@@ -54,7 +54,7 @@ from .serializers import (
 )
 from .gemini_service import (
     resolve_device, find_device_in_query, validate_and_process_image,
-    call_gemini_diagnosis, run_deterministic_fallback_diagnosis,
+    call_gemini_diagnosis, call_gemini_visual_inspection, run_deterministic_fallback_diagnosis,
     stream_gemini_chat, ImageValidationError, get_gemini_api_key
 )
 
@@ -1019,8 +1019,33 @@ def ai_visual_hardware_inspection(request):
     """
     device_id = request.data.get('device_id', 'apple-iphone-16-pro')
     image_data = request.data.get('image', '')
-    defect_hint = request.data.get('defect_hint', '').lower().strip()
-    user_notes = request.data.get('notes', '').lower().strip()
+    defect_hint = str(request.data.get('defect_hint', '') or '').lower().strip()
+    user_notes = str(request.data.get('notes', '') or '').lower().strip()
+
+    processed_images = []
+    if request.FILES:
+        for key in ['image', 'images', 'photo']:
+            for upload in request.FILES.getlist(key):
+                try:
+                    processed_images.append(validate_and_process_image(upload))
+                except ImageValidationError:
+                    pass
+    if not processed_images and isinstance(image_data, str) and image_data.strip():
+        try:
+            processed_images.append(validate_and_process_image(image_data))
+        except ImageValidationError:
+            pass
+
+    db_device = resolve_device(str(device_id))
+    if db_device and processed_images:
+        vision_payload = call_gemini_visual_inspection(
+            device=db_device,
+            processed_images=processed_images,
+            defect_hint=defect_hint,
+            notes=user_notes,
+        )
+        if vision_payload:
+            return Response(vision_payload)
 
     # Determine defect category from hint, notes, or image metadata
     combined_query = f"{defect_hint} {user_notes}".lower()
@@ -1211,7 +1236,18 @@ def ai_visual_hardware_inspection(request):
         'hero-12-black': 'gopro-hero-12-black',
     }
     canonical_id = alias_map.get(device_id, device_id)
-    dev_info = DEVICE_COMPONENT_MAP.get(canonical_id, DEVICE_COMPONENT_MAP['apple-iphone-16-pro'])
+    dev_info = DEVICE_COMPONENT_MAP.get(canonical_id)
+    if not dev_info and db_device:
+        comp_obj = db_device.components.first()
+        comp_key_fb = comp_obj.component_key if comp_obj else f"{defect_type.lower().replace('_', '-')}"
+        comp_name_fb = comp_obj.name if comp_obj else f"{db_device.manufacturer.name} {db_device.model_name} Service Assembly"
+        comp_sub_fb = comp_obj.subsystem if comp_obj else 'display'
+        dev_info = {
+            'name': f"{db_device.manufacturer.name} {db_device.model_name}",
+            defect_type: (comp_key_fb, comp_name_fb, comp_sub_fb, 'ESD Nylon Spudger, Precision Screwdriver Kit, Thermal Pad 70C, Isopropyl Alcohol', 86),
+        }
+    elif not dev_info:
+        dev_info = DEVICE_COMPONENT_MAP['apple-iphone-16-pro']
 
     target_tuple = dev_info.get(defect_type, dev_info['CRACKED_DISPLAY'])
     comp_key, comp_name, comp_subsystem, required_tools_str, confidence_val = target_tuple
