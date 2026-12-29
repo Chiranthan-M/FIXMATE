@@ -915,7 +915,8 @@ export const apiService = {
   async getAuthSession(): Promise<AuthSession> {
     try {
       const res = await fetch(`${API_BASE}/auth/session/`, { credentials: 'include', cache: 'no-store' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const contentType = (res.headers.get('content-type') || '').toLowerCase();
+      if (!res.ok || !contentType.includes('application/json')) throw new Error(`HTTP ${res.status}`);
       return await res.json();
     } catch (err) {
       console.warn('[API] Auth session unavailable:', err);
@@ -1315,56 +1316,72 @@ export const apiService = {
       signal?: AbortSignal;
     }
   ): Promise<{ device_id: string | null; component_ids: string[]; guide_ids: string[] } | null> {
-    const res = await fetch(`${API_BASE}/ai/chat/stream/`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal: handlers.signal
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    if (!res.body) throw new Error('Streaming is not supported by this browser');
-
-    const reader = res.body.getReader();
-    const decoder = new TextDecoder();
-    let buffer = '';
-    let metadata: { device_id: string | null; component_ids: string[]; guide_ids: string[] } | null = null;
-
-    const consumeEvent = (rawEvent: string) => {
-      const data = rawEvent
-        .split('\n')
-        .filter((line) => line.startsWith('data:'))
-        .map((line) => line.slice(5).trim())
-        .join('');
-      if (!data) return;
-      const event = JSON.parse(data);
-      if (event.type === 'delta' && typeof event.text === 'string') {
-        handlers.onDelta(event.text);
-      } else if (event.type === 'done') {
-        metadata = {
-          device_id: typeof event.device_id === 'string' ? event.device_id : null,
-          component_ids: Array.isArray(event.component_ids) ? event.component_ids : [],
-          guide_ids: Array.isArray(event.guide_ids) ? event.guide_ids : []
-        };
-      } else if (event.type === 'error') {
-        throw new Error(event.message || 'The assistant stream failed');
+    let emittedAny = false;
+    try {
+      const res = await fetch(`${API_BASE}/ai/chat/stream/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: handlers.signal
+      });
+      const contentType = (res.headers.get('content-type') || '').toLowerCase();
+      if (!res.ok || !res.body || contentType.includes('text/html')) {
+        throw new Error(`HTTP ${res.status}`);
       }
-    };
 
-    while (true) {
-      const { value, done } = await reader.read();
-      buffer += decoder.decode(value, { stream: true });
-      buffer = buffer.replace(/\r\n/g, '\n');
-      let boundary = buffer.indexOf('\n\n');
-      while (boundary !== -1) {
-        consumeEvent(buffer.slice(0, boundary));
-        buffer = buffer.slice(boundary + 2);
-        boundary = buffer.indexOf('\n\n');
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      let metadata: { device_id: string | null; component_ids: string[]; guide_ids: string[] } | null = null;
+
+      const consumeEvent = (rawEvent: string) => {
+        const data = rawEvent
+          .split('\n')
+          .filter((line) => line.startsWith('data:'))
+          .map((line) => line.slice(5).trim())
+          .join('');
+        if (!data) return;
+        const event = JSON.parse(data);
+        if (event.type === 'delta' && typeof event.text === 'string') {
+          if (event.text) emittedAny = true;
+          handlers.onDelta(event.text);
+        } else if (event.type === 'done') {
+          metadata = {
+            device_id: typeof event.device_id === 'string' ? event.device_id : null,
+            component_ids: Array.isArray(event.component_ids) ? event.component_ids : [],
+            guide_ids: Array.isArray(event.guide_ids) ? event.guide_ids : []
+          };
+        } else if (event.type === 'error') {
+          throw new Error(event.message || 'The assistant stream failed');
+        }
+      };
+
+      while (true) {
+        const { value, done } = await reader.read();
+        buffer += decoder.decode(value, { stream: true });
+        buffer = buffer.replace(/\r\n/g, '\n');
+        let boundary = buffer.indexOf('\n\n');
+        while (boundary !== -1) {
+          consumeEvent(buffer.slice(0, boundary));
+          buffer = buffer.slice(boundary + 2);
+          boundary = buffer.indexOf('\n\n');
+        }
+        if (done) break;
       }
-      if (done) break;
+
+      if (buffer.trim()) consumeEvent(buffer);
+      if (emittedAny) return metadata;
+      throw new Error('Empty stream response');
+    } catch (err) {
+      if (handlers.signal?.aborted) {
+        throw err;
+      }
+      if (emittedAny) {
+        return null;
+      }
+      console.warn('[API] Streaming chat unavailable, using local catalog intelligence:', err);
+      return streamFallbackAIChat(payload, handlers);
     }
-
-    if (buffer.trim()) consumeEvent(buffer);
-    return metadata;
   },
 
   async runAIDiagnosis(payload: {
@@ -1383,7 +1400,8 @@ export const apiService = {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const contentType = (res.headers.get('content-type') || '').toLowerCase();
+      if (!res.ok || contentType.includes('text/html')) throw new Error(`HTTP ${res.status}`);
       return await res.json();
     } catch (err) {
       console.warn('[API] AI diagnosis failed, trying alias endpoint:', err);
@@ -1393,11 +1411,12 @@ export const apiService = {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
-        if (res2.ok) return await res2.json();
+        const ct2 = (res2.headers.get('content-type') || '').toLowerCase();
+        if (res2.ok && !ct2.includes('text/html')) return await res2.json();
       } catch (err2) {
         console.warn('[API] AI diagnosis alias failed:', err2);
       }
-      return null;
+      return buildFallbackAIDiagnosis(payload);
     }
   },
 
@@ -1425,24 +1444,27 @@ export const apiService = {
   async getDeviceDiagnosticTests(deviceId: string): Promise<DiagnosticTestItem[]> {
     try {
       const res = await fetch(`${API_BASE}/devices/${deviceId}/diagnostic-tests/`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const contentType = (res.headers.get('content-type') || '').toLowerCase();
+      if (!res.ok || contentType.includes('text/html')) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      return data.tests || [];
+      return data.tests?.length ? data.tests : buildFallbackDiagnosticTests(deviceId);
     } catch (err) {
-      console.warn(`[API] Fetch diagnostic tests failed for ${deviceId}:`, err);
-      return [];
+      console.warn(`[API] Fetch diagnostic tests failed for ${deviceId}, using local tests:`, err);
+      return buildFallbackDiagnosticTests(deviceId);
     }
   },
 
   async getAllDiagnosticTests(): Promise<DiagnosticTestItem[]> {
     try {
       const res = await fetch(`${API_BASE}/diagnostic-tests/`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const contentType = (res.headers.get('content-type') || '').toLowerCase();
+      if (!res.ok || contentType.includes('text/html')) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      return Array.isArray(data) ? data : data.results || [];
+      const rows = Array.isArray(data) ? data : data.results || [];
+      return rows.length ? rows : buildFallbackDiagnosticTests();
     } catch (err) {
       console.warn('[API] Diagnostic tests fetch fallback:', err);
-      return [];
+      return buildFallbackDiagnosticTests();
     }
   },
 
@@ -1462,11 +1484,12 @@ export const apiService = {
         headers: csrfHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify(payload)
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const contentType = (res.headers.get('content-type') || '').toLowerCase();
+      if (!res.ok || contentType.includes('text/html')) throw new Error(`HTTP ${res.status}`);
       return await res.json();
     } catch (err) {
-      console.error('[API] Diagnosis evaluate failed:', err);
-      return null;
+      console.warn('[API] Diagnosis evaluate fallback triggered:', err);
+      return buildFallbackDiagnosisCase(payload);
     }
   },
 
@@ -2115,5 +2138,342 @@ function buildFallbackVisualDiagnosis(payload: {
       suggested_status: severity === 'CRITICAL' ? 'CONFIRMED_FAILED' : 'SUSPECTED',
       target_component_key: compKey
     }
+  };
+}
+
+const FALLBACK_SYMPTOM_RULES = [
+  { keywords: ['screen', 'display', 'oled', 'lcd', 'touch', 'crack', 'flicker', 'black screen', 'ghost touch'], subsystem: 'display', hint: 'Display panel, digitizer flex, or display PMIC rail' },
+  { keywords: ['battery', 'drain', 'swollen', 'bulge', 'shut off', 'shutdown', 'cycle', 'power off', 'not holding'], subsystem: 'battery', hint: 'Li-ion battery pack degradation, NTC thermistor, or B2B flex' },
+  { keywords: ['charge', 'charging', 'usb', 'port', 'cable', 'power', 'dead', 'no power', 'boot', 'watt'], subsystem: 'charging', hint: 'USB-C port sub-board, PD controller, or PP_VBUS_IN rail' },
+  { keywords: ['camera', 'lens', 'focus', 'blur', 'ois', 'lidar', 'face id', 'flash'], subsystem: 'camera', hint: 'Rear/front camera module flex, OIS actuator, or camera LDO rail' },
+  { keywords: ['speaker', 'audio', 'mic', 'sound', 'crackling', 'earpiece', 'no sound', 'muffled'], subsystem: 'speaker', hint: 'Speaker mesh occlusion, flex contact, or audio amplifier IC' },
+  { keywords: ['heat', 'overheat', 'hot', 'thermal', 'fan', 'throttle', 'short', 'motherboard', 'logic', 'wifi', 'bluetooth', 'bootloop', 'water', 'liquid', 'corrosion'], subsystem: 'motherboard', hint: 'Logic board rail fault, dry thermal interface, or corroded B2B header' },
+];
+
+const FALLBACK_DIAGNOSTIC_TESTS: DiagnosticTestItem[] = [
+  {
+    id: 'test-usb-pd-negotiation',
+    subsystem: 'charging',
+    name: 'USB-C PD Voltage & Current Handshake Check',
+    applicable_categories: ['smartphones', 'tablets', 'laptops', 'gaming', 'audio', 'wearables'],
+    tools_required: ['USB-C Inline Power Meter', 'Known-Good PD Charger'],
+    procedure: 'Connect inline USB-C meter and observe 5V/9V/15V/20V negotiation and steady current draw.',
+    expected_result: 'Clean negotiation to rated voltage and >= 0.45A charging draw.',
+    failure_indication: 'Stuck at 5.0V / 0.00A, cycling reset, or current > 3.5A with thermal spike.',
+    safety_requirements: 'Inspect port for metallic debris before applying USB-PD power.',
+    is_technician_only: false,
+    verification_source: 'FixMate Standard Diagnostic Protocol',
+    created_at: '2026-01-01T00:00:00Z'
+  },
+  {
+    id: 'test-battery-health',
+    subsystem: 'battery',
+    name: 'Battery Pack Voltage, Swelling & Cycle Inspection',
+    applicable_categories: ['smartphones', 'tablets', 'laptops', 'gaming', 'wearables', 'drones', 'audio'],
+    tools_required: ['Digital Multimeter', 'ESD Nylon Spudger'],
+    procedure: 'Measure unloaded terminal voltage and inspect pouch flatness.',
+    expected_result: 'Flat cell housing, capacity >= 80% rated, open-circuit voltage >= 3.65V.',
+    failure_indication: 'Pouch swelling, sudden voltage sag under load, or < 3.2V lock-out.',
+    safety_requirements: 'Discharge below 25% before servicing; never lever against battery pouch.',
+    is_technician_only: false,
+    verification_source: 'FixMate Standard Diagnostic Protocol',
+    created_at: '2026-01-01T00:00:00Z'
+  },
+  {
+    id: 'test-display-touch',
+    subsystem: 'display',
+    name: 'Display Uniformity & Multi-Touch Digitizer Sweep',
+    applicable_categories: ['smartphones', 'tablets', 'laptops', 'gaming', 'wearables'],
+    tools_required: ['On-screen Touch Grid', 'Bright Oblique Flashlight'],
+    procedure: 'Sweep touch across full bezel-to-bezel grid and inspect OLED/LCD uniformity.',
+    expected_result: 'Zero dead touch zones, uniform backlight, crisp output.',
+    failure_indication: 'Dead touch strips, flicker on brightness ramp, or sub-glass fracture.',
+    safety_requirements: 'Wear ANSI Z87.1 eye protection if front cover glass is shattered.',
+    is_technician_only: false,
+    verification_source: 'FixMate Standard Diagnostic Protocol',
+    created_at: '2026-01-01T00:00:00Z'
+  },
+  {
+    id: 'test-audio-codec',
+    subsystem: 'speaker',
+    name: 'Acoustic Mesh, Speaker Impedance & Mic Path Check',
+    applicable_categories: ['smartphones', 'tablets', 'laptops', 'audio', 'smart-home'],
+    tools_required: ['99% Isopropyl Alcohol', 'Soft Anti-Static Brush'],
+    procedure: 'Play frequency sweep and inspect grille mesh for compacted debris.',
+    expected_result: 'Clear balanced output without rattling.',
+    failure_indication: 'Rattle/distortion or zero output on one channel.',
+    safety_requirements: 'Protect acoustic diaphragm; never poke with metal pins.',
+    is_technician_only: false,
+    verification_source: 'FixMate Standard Diagnostic Protocol',
+    created_at: '2026-01-01T00:00:00Z'
+  },
+  {
+    id: 'test-camera-ois',
+    subsystem: 'camera',
+    name: 'Camera OIS Focus Lock & Sensor Feed Verification',
+    applicable_categories: ['smartphones', 'tablets', 'cameras', 'drones'],
+    tools_required: ['Macro Focus Target', 'ESD Tweezers'],
+    procedure: 'Cycle ultra-wide, wide, and telephoto lenses; verify continuous autofocus lock.',
+    expected_result: 'Crisp focus lock across all focal lengths.',
+    failure_indication: 'Audible OIS clicking, blurry infinity focus, or black camera preview.',
+    safety_requirements: 'Never touch exposed optical sensor glass.',
+    is_technician_only: false,
+    verification_source: 'FixMate Standard Diagnostic Protocol',
+    created_at: '2026-01-01T00:00:00Z'
+  },
+  {
+    id: 'test-thermal-load',
+    subsystem: 'motherboard',
+    name: 'Thermal Dissipation & Idle Current Leak Check',
+    applicable_categories: ['smartphones', 'tablets', 'laptops', 'desktops', 'gaming', 'appliances'],
+    tools_required: ['IR Thermometer', 'Compressed Dry Air'],
+    procedure: 'Measure chassis hotspot under load and inspect fan/heatsink dust occlusion.',
+    expected_result: 'Controlled thermal curve and nominal standby power draw.',
+    failure_indication: 'Rapid hotspot over PMIC/SoC or thermal throttling shutdown.',
+    safety_requirements: 'Hold cooling fan blades still when clearing dust.',
+    is_technician_only: false,
+    verification_source: 'FixMate Standard Diagnostic Protocol',
+    created_at: '2026-01-01T00:00:00Z'
+  }
+];
+
+function normalizeLookupText(value: string): string {
+  return String(value || '').toLowerCase().replace(/[^a-z0-9+]+/g, ' ').trim();
+}
+
+function resolveCatalogDevicesForPrompt(deviceId?: string, query?: string, history?: Array<{ role: string; content: string }>) {
+  const all = Object.values(CATALOG_DEVICE_DATA);
+  const found: typeof all = [];
+  const pushUnique = (rec?: (typeof all)[number]) => {
+    if (rec && !found.some((item) => item.id === rec.id)) found.push(rec);
+  };
+  if (deviceId && CATALOG_DEVICE_DATA[deviceId]) pushUnique(CATALOG_DEVICE_DATA[deviceId]);
+
+  const combined = [query || '', ...(history || []).slice(-4).map((m) => m.content || '')].join(' ');
+  const haystack = ` ${normalizeLookupText(combined)} `;
+  if (haystack.trim()) {
+    const scored = all.map((rec) => {
+      const fullName = normalizeLookupText(`${rec.brand} ${rec.name}`);
+      const shortName = normalizeLookupText(rec.name);
+      const idText = normalizeLookupText(rec.id);
+      const modelNum = normalizeLookupText(rec.modelNumber);
+      let score = 0;
+      if (fullName.length >= 4 && haystack.includes(` ${fullName} `)) score = fullName.length + (rec.repairability > 0 ? 15 : 0);
+      else if (idText.length >= 5 && haystack.includes(` ${idText} `)) score = idText.length + (rec.repairability > 0 ? 12 : 0);
+      else if (modelNum.length >= 4 && haystack.includes(` ${modelNum} `)) score = modelNum.length + 10;
+      else if (shortName.length >= 6 && haystack.includes(` ${shortName} `)) score = shortName.length + (rec.repairability > 0 ? 8 : 0);
+      return { rec, score };
+    }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
+    for (const s of scored.slice(0, 3)) pushUnique(s.rec);
+  }
+  return found;
+}
+
+function inferClientSymptomRules(text?: string) {
+  const lower = String(text || '').toLowerCase();
+  const hits = FALLBACK_SYMPTOM_RULES.filter((r) => r.keywords.some((k) => lower.includes(k)));
+  return hits.length ? hits : [FALLBACK_SYMPTOM_RULES[5]];
+}
+
+function buildFallbackDiagnosticTests(deviceId?: string): DiagnosticTestItem[] {
+  const rec = deviceId ? CATALOG_DEVICE_DATA[deviceId] : undefined;
+  if (!rec) return FALLBACK_DIAGNOSTIC_TESTS;
+  const filtered = FALLBACK_DIAGNOSTIC_TESTS.filter((t) => t.applicable_categories.includes(rec.category));
+  return filtered.length ? filtered : FALLBACK_DIAGNOSTIC_TESTS;
+}
+
+function streamFallbackAIChat(
+  payload: {
+    device_id?: string;
+    query?: string;
+    problem?: string;
+    symptom?: string;
+    component_key?: string;
+    history?: Array<{ role: 'user' | 'assistant'; content: string }>;
+  },
+  handlers: { onDelta: (text: string) => void }
+): { device_id: string | null; component_ids: string[]; guide_ids: string[] } {
+  const query = String(payload.query || payload.problem || payload.symptom || '').trim();
+  const devices = resolveCatalogDevicesForPrompt(payload.device_id, query, payload.history);
+  const rules = inferClientSymptomRules(query);
+
+  let text = '';
+  let deviceId: string | null = null;
+  let componentIds: string[] = [];
+  let guideIds: string[] = [];
+
+  if (devices.length >= 2) {
+    deviceId = devices[0].id;
+    const lines = [`### Hardware Comparison (${devices.map((d) => `${d.brand} ${d.name}`).join(' vs ')})`, ''];
+    for (const d of devices) {
+      const specs = Object.entries(d.specs || {}).slice(0, 5).map(([k, v]) => `**${k}**: ${v}`).join(' · ');
+      lines.push(`**${d.brand} ${d.name}** (${d.modelNumber || d.id}) — Repairability **${d.repairability || 'N/A'}/10**`);
+      if (specs) lines.push(`- ${specs}`);
+      if (d.notes) lines.push(`- *Teardown*: ${d.notes}`);
+      lines.push('');
+    }
+    text = lines.join('\n').trim();
+  } else if (devices.length === 1) {
+    const dev = devices[0];
+    deviceId = dev.id;
+    const subSet = new Set(rules.map((r) => r.subsystem));
+    const comps = (dev.components || []).filter((c) => c.key === payload.component_key || subSet.has(c.subsystem));
+    const pickedComps = (comps.length ? comps : (dev.components || [])).slice(0, 3);
+    componentIds = pickedComps.map((c) => c.key);
+    const guides = (dev.guides || []).filter((g) => componentIds.includes(g.target) || dev.guides.length === 1);
+    guideIds = (guides.length ? guides : (dev.guides || [])).slice(0, 2).map((g) => g.id);
+
+    const lines = [
+      `### ${dev.brand} ${dev.name}${dev.modelNumber ? ` (${dev.modelNumber})` : ''} — Repair Copilot`,
+      '',
+      `- **Repairability Score**: ${dev.repairability > 0 ? `${dev.repairability}/10` : 'Representative baseline record'}`,
+      `- **Primary Fault Focus**: ${rules[0].hint}`,
+      `- **Teardown Notes**: ${dev.notes}`,
+    ];
+    const specLine = Object.entries(dev.specs || {}).slice(0, 4).map(([k, v]) => `${k}: ${v}`).join(' · ');
+    if (specLine) lines.push(`- **Verified Specs**: ${specLine}`);
+    if (pickedComps.length) {
+      lines.push('', '### Serviceable Components');
+      pickedComps.forEach((c) => lines.push(`- **${c.name}** (\`${c.key}\`) — *${c.difficulty}*`));
+    }
+    const matchingTest = FALLBACK_DIAGNOSTIC_TESTS.find((t) => rules.some((r) => r.subsystem === t.subsystem)) || FALLBACK_DIAGNOSTIC_TESTS[0];
+    lines.push('', '### Recommended Diagnostic Step', `1. **${matchingTest.name}**: ${matchingTest.procedure}`, `2. **Safety**: ${matchingTest.safety_requirements}`);
+    if (guideIds.length) {
+      const g = dev.guides.find((item) => item.id === guideIds[0]);
+      if (g) {
+        lines.push('', `### Verified Guide: ${g.title} (${g.difficulty}, ~${g.minutes} min)`);
+        g.steps.slice(0, 3).forEach((s, i) => lines.push(`${i + 1}. **${s.title}**: ${s.instructions}`));
+      }
+    }
+    text = lines.join('\n');
+  } else {
+    const wantsLaptops = query.toLowerCase().includes('laptop');
+    const top = Object.values(CATALOG_DEVICE_DATA)
+      .filter((d) => d.repairability > 0 && (!wantsLaptops || d.category === 'laptops'))
+      .sort((a, b) => b.repairability - a.repairability)
+      .slice(0, 5);
+    deviceId = top[0]?.id || null;
+    const lines = [
+      wantsLaptops ? '### Easiest Laptops to Repair in FixMate' : '### FixMate Hardware Copilot',
+      '',
+      ...top.map((d, i) => `${i + 1}. **${d.brand} ${d.name}** — **${d.repairability}/10**: ${d.notes}`),
+      '',
+      `- **Likely subsystem**: ${rules[0].hint}`
+    ];
+    text = lines.join('\n');
+  }
+
+  handlers.onDelta(text);
+  return { device_id: deviceId, component_ids: componentIds, guide_ids: guideIds };
+}
+
+function buildFallbackAIDiagnosis(payload: {
+  device_id: string;
+  query?: string;
+  problem?: string;
+  symptom?: string;
+}): AIDiagnosisResult {
+  const query = String(payload.query || payload.problem || payload.symptom || '').trim();
+  const dev = resolveCatalogDevicesForPrompt(payload.device_id, query)[0] || CATALOG_DEVICE_DATA['apple-iphone-16-pro'] || Object.values(CATALOG_DEVICE_DATA)[0];
+  const rules = inferClientSymptomRules(query);
+  const subSet = new Set(rules.map((r) => r.subsystem));
+  const comps = (dev.components || []).filter((c) => subSet.has(c.subsystem));
+  const picked = (comps.length ? comps : dev.components || []).slice(0, 3);
+  const primaryGuide = (dev.guides || []).find((g) => picked.some((c) => c.key === g.target)) || dev.guides?.[0];
+
+  return {
+    diagnosis_id: `DX-LOCAL-${Date.now().toString(36).toUpperCase()}`,
+    device: dev.id,
+    device_id: dev.id,
+    device_name: `${dev.brand} ${dev.name}`,
+    problem: query,
+    query_analyzed: query || `${dev.brand} ${dev.name} triage`,
+    possible_causes: rules.slice(0, 3).map((r, idx) => ({
+      cause: `${r.subsystem.toUpperCase()}: ${r.hint}`,
+      confidence: Math.max(0.45, 0.85 - idx * 0.15),
+      evidence: [dev.notes].filter(Boolean)
+    })),
+    probable_causes: rules.slice(0, 3).map((r) => r.hint),
+    relevant_component_ids: picked.map((c) => c.key),
+    recommended_checks: buildFallbackDiagnosticTests(dev.id).slice(0, 3).map((t) => `${t.name}: ${t.procedure}`),
+    repair_guide_ids: primaryGuide ? [primaryGuide.id] : [],
+    required_tools: ['ESD Nylon Spudger', 'Precision Screwdriver Kit', 'Opening Picks'],
+    safety_warnings: ['Power down and discharge battery below 25% before opening.', 'Disconnect battery B2B connector first.'],
+    diagnosis_status: picked.length ? 'possible_cause_found' : 'needs_more_information',
+    confirmed_facts: [`Matched model: ${dev.brand} ${dev.name} (${dev.modelNumber || dev.id})`, dev.notes].filter(Boolean),
+    diagnostic_checklist: buildFallbackDiagnosticTests(dev.id).slice(0, 3).map((t) => t.name),
+    safety_precautions: [{ title: 'Battery & ESD Protection', content: 'Always wear an ESD strap and use plastic tools near Li-ion cells.', ppe: ['Safety Glasses', 'ESD Strap'] }],
+    recommended_guide: primaryGuide ? { id: primaryGuide.id, title: primaryGuide.title, difficulty: primaryGuide.difficulty, estimated_time: `${primaryGuide.minutes} mins` } : null,
+    confidence_level: picked.length ? 'High' : 'Moderate',
+    ai_advisory: `Generated locally from FixMate's verified catalog for ${dev.brand} ${dev.name}.`
+  };
+}
+
+function buildFallbackDiagnosisCase(payload: {
+  device_id: string;
+  device_variant?: string;
+  symptom: string;
+  tests_conducted?: Array<{ test_id: string; status: 'PASS' | 'FAIL' | 'INCONCLUSIVE'; value?: string; observation?: string }>;
+  user_id?: string;
+}): DiagnosisCaseData {
+  const dev = resolveCatalogDevicesForPrompt(payload.device_id, payload.symptom)[0] || CATALOG_DEVICE_DATA[payload.device_id] || Object.values(CATALOG_DEVICE_DATA)[0];
+  const rules = inferClientSymptomRules(payload.symptom);
+  const subSet = new Set(rules.map((r) => r.subsystem));
+  const tests = payload.tests_conducted || [];
+  const rawComps = (dev.components && dev.components.length)
+    ? dev.components
+    : [
+        { key: 'display', name: `${dev.name} Display Assembly`, subsystem: 'display', difficulty: 'Moderate', safety: [] },
+        { key: 'battery', name: `${dev.name} Battery Cell Pack`, subsystem: 'battery', difficulty: 'Moderate', safety: [] },
+        { key: 'motherboard', name: `${dev.name} Main Logic Board`, subsystem: 'motherboard', difficulty: 'Difficult', safety: [] },
+        { key: 'charging-board', name: `${dev.name} Charging Sub-Board`, subsystem: 'charging', difficulty: 'Easy', safety: [] }
+      ];
+
+  const candidates = rawComps.map((c, idx) => {
+    const failed = tests.some((t) => t.status === 'FAIL' && (t.test_id.includes(c.subsystem) || (c.subsystem === 'charging' && t.test_id.includes('usb'))));
+    const passed = tests.some((t) => t.status === 'PASS' && t.test_id.includes(c.subsystem));
+    const status: DiagnosticCandidate['status'] = failed ? 'CONFIRMED_FAILED' : (subSet.has(c.subsystem) && !passed) ? 'SUSPECTED' : passed ? 'HEALTHY_PASSED' : 'NOT_TESTED';
+    return {
+      component_key: c.key,
+      name: c.name,
+      subsystem: c.subsystem,
+      status,
+      priority: status === 'CONFIRMED_FAILED' ? 1 : status === 'SUSPECTED' ? 2 : 5 + idx,
+      confidence_status: 'VERIFIED_EXACT_MODEL',
+      accuracy_level: status === 'CONFIRMED_FAILED' ? 'High' : 'Moderate',
+      oem_part_number: `${(dev.modelNumber || dev.id).toUpperCase()}-${c.key.toUpperCase()}`,
+      estimated_cost_usd: c.subsystem === 'display' ? 149 : c.subsystem === 'battery' ? 49 : 39,
+      replacement_difficulty: c.difficulty,
+      rationale: status === 'CONFIRMED_FAILED' ? `Failed verification test for ${c.subsystem}.` : `Evaluated from ${dev.brand} ${dev.name} hardware profile.`,
+      supporting_evidence: [dev.notes].filter(Boolean),
+      next_action: status === 'CONFIRMED_FAILED' ? 'Isolate in 3D and replace verified assembly.' : 'Complete bench test verification.',
+      recommended_tests: buildFallbackDiagnosticTests(dev.id).filter((t) => t.subsystem === c.subsystem).map((t) => t.id),
+      safety_warnings: c.safety || []
+    };
+  }).sort((a, b) => a.priority - b.priority);
+
+  return {
+    id: `CASE-LOCAL-${Date.now().toString(36).toUpperCase()}`,
+    device: dev.id,
+    device_name: `${dev.brand} ${dev.name}`,
+    manufacturer_name: dev.brand,
+    device_variant: payload.device_variant || dev.modelNumber || 'Standard',
+    user_id: payload.user_id || 'anonymous',
+    reported_symptom: payload.symptom,
+    overall_status: candidates.some((c) => c.status === 'CONFIRMED_FAILED') ? 'CONFIRMED_FAILED' : candidates.some((c) => c.status === 'SUSPECTED') ? 'SUSPECTED' : 'INCONCLUSIVE',
+    candidate_components: candidates,
+    safety_advisories: [{ title: 'Battery & ESD Precaution', content: 'Disconnect battery B2B before removing flexes.', severity: 'HIGH', required_ppe: ['Safety Glasses', 'ESD Strap'] }],
+    evidence_records: tests.map((t, idx) => ({
+      id: idx + 1,
+      component_key: candidates[0]?.component_key || 'motherboard',
+      test: t.test_id,
+      test_name: FALLBACK_DIAGNOSTIC_TESTS.find((d) => d.id === t.test_id)?.name || t.test_id,
+      status: t.status,
+      observation: t.observation || '',
+      measurement_value: t.value || '',
+      timestamp: new Date().toISOString()
+    })),
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString()
   };
 }

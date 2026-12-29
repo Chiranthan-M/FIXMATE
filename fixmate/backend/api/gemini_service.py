@@ -615,7 +615,7 @@ def call_gemini_diagnosis(
     # Start with a fast interactive model. Reasoning-heavy preview models can
     # exceed the request budget before returning a first token.
     candidate_models = []
-    for candidate in [get_gemini_fast_model(), primary_model, get_gemini_complex_model()]:
+    for candidate in ([model_override] if model_override else []) + ['gemini-2.5-flash', get_gemini_fast_model(), primary_model, get_gemini_complex_model()]:
         if candidate and candidate not in candidate_models:
             candidate_models.append(candidate)
 
@@ -1024,7 +1024,7 @@ RULES:
 
     primary_model = model_override or get_gemini_model()
     candidate_models: List[str] = []
-    for candidate in [get_gemini_fast_model(), primary_model, get_gemini_complex_model()]:
+    for candidate in ([model_override] if model_override else []) + ['gemini-2.5-flash', get_gemini_fast_model(), primary_model, get_gemini_complex_model()]:
         if candidate and candidate not in candidate_models:
             candidate_models.append(candidate)
 
