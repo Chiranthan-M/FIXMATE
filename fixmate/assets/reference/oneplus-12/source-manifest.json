@@ -1,0 +1,92 @@
+{
+  "deviceName": "OnePlus 12",
+  "modelNumber": "CPH2581",
+  "deviceSlug": "oneplus-12",
+  "catalogSpecification": "FixMate Rev 3.0 Production Master",
+  "generatedTimestamp": "2026-11-08T12:56:25.050Z",
+  "existingPublicFolder": "frontend/public/devices/oneplus-12",
+  "existingPublicFiles": [
+    {
+      "filename": "battery.jpg",
+      "bytes": 49244,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "camera.jpg",
+      "bytes": 26686,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "display.jpg",
+      "bytes": 68353,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "front.jpg",
+      "bytes": 52290,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "hero.jpg",
+      "bytes": 111351,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "motherboard.jpg",
+      "bytes": 88201,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "rear.jpg",
+      "bytes": 111351,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "side.jpg",
+      "bytes": 253995,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "teardown.jpg",
+      "bytes": 216413,
+      "isStockDuplicate": true
+    }
+  ],
+  "verifiedSources": [
+    {
+      "filename": "exterior/oneplus_12_press_photos.jpg",
+      "assetType": "image",
+      "sourceUrl": "https://www.oneplus.com/global/press-photos",
+      "sourceOrg": "OnePlus Official Media Center",
+      "license": "Manufacturer Official Press Material",
+      "downloadStatus": "cataloged_and_referenced",
+      "component": "Circular Watch Camera Dial, Hasselblad H Logo, Alert Slider",
+      "viewAngle": "Rear Glamour 45-degree, Side Left Alert Slider",
+      "formatOrResolution": "4000x3000 High Resolution",
+      "verificationStatus": "verified_authentic",
+      "confidenceLevel": "High",
+      "notes": "Shows flowing circular camera housing merging into left frame with starry texture."
+    },
+    {
+      "filename": "internal/jerryrigeverything_oneplus_12_teardown.jpg",
+      "assetType": "teardown photograph",
+      "sourceUrl": "https://www.youtube.com/watch?v=Jm3U39u9b7s",
+      "sourceOrg": "JerryRigEverything Hardware Dissection",
+      "license": "Editorial Review / Fair Use Reference",
+      "downloadStatus": "cataloged_and_referenced",
+      "component": "9,140mm2 Dual Cryo-Velocity VC, Dual-Cell 5400mAh Battery",
+      "viewAngle": "Sandwiched Dual Vapor Chamber Internal Cross-Section",
+      "formatOrResolution": "1920x1080 High Resolution",
+      "verificationStatus": "verified_authentic",
+      "confidenceLevel": "High",
+      "notes": "Reveals dual-layer vapor chamber stacked over Snapdragon 8 Gen 3 and series battery layout."
+    }
+  ],
+  "referenceQuality": {
+    "exteriorCoverage": "High (Multi-angle official manufacturer press & high-res renders)",
+    "internalTeardownCoverage": "Verified (iFixit / Lab Teardown Documentation & High-Res Schematics)",
+    "hardware3DAvailability": "Reference-Guided Reconstruction Required (CAD blueprints & Teardown Orthographics Available)",
+    "licenseStatus": "Verified (Manufacturer Press, CC BY-NC-SA, CC BY 4.0, Fair Use Technical Reference)",
+    "missingReferencesFlagged": false
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "deviceName": "Apple iPhone 16 Pro",
+  "category360": "Interactive Product Viewers & Turntables",
+  "sources": [
+    {
+      "provider": "Apple Official Product Experience",
+      "url": "https://www.apple.com/iphone-16-pro/",
+      "type": "WebGL Interactive Product Showcase",
+      "verifiedFeatures": [
+        "Interactive color switcher (Desert, Natural, White, Black)",
+        "360-degree camera orbital controls",
+        "Camera Control button highlight"
+      ]
+    },
+    {
+      "provider": "Sketchfab Interactive 3D Viewer",
+      "url": "https://sketchfab.com/3d-models/iphone-16-pro-max-free-c3a505f0a0e948c28fa4868297b4b1fb",
+      "type": "Real-time WebGL 3D Model Inspection",
+      "verifiedFeatures": [
+        "Full 3-axis rotation",
+        "PBR metallic/roughness material preview",
+        "Wireframe topology inspection"
+      ]
+    },
+    {
+      "provider": "GSMArena 360 Degree Spin Viewer",
+      "url": "https://www.gsmarena.com/apple_iphone_16_pro-3d-spin-12778.php",
+      "type": "High-Resolution 36-Frame Turntable Sequence",
+      "verifiedFeatures": [
+        "Pure horizontal turntable spin (36 photographic frames)",
+        "True studio lighting reflections"
+      ]
+    }
+  ]
+}

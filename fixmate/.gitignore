@@ -1,0 +1,19 @@
+# FixMate Git Ignore
+.env
+.env.*
+!.env.example
+*.log
+__pycache__/
+*.pyc
+node_modules/
+dist/
+*.sqlite3
+
+# Local tooling artifacts (not source)
+bin/
+chrome-temp/
+docs/puppeteer_profile/
+.DS_Store
+Thumbs.db
+
+api.env.txt

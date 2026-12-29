@@ -1,0 +1,1848 @@
+{
+ "guides": [
+  {
+   "id": "steam-deck-thumbstick-replacement",
+   "device": "valve-steam-deck-oled",
+   "title": "Steam Deck OLED Analog Thumbstick Module Replacement",
+   "difficulty": "Beginner",
+   "minutes": 20,
+   "target_component": "deck-thumbsticks",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "CRITICAL STEP: Eject MicroSD Memory Card",
+     "target": "deck-thumbsticks",
+     "sync": 0.1,
+     "camera": false,
+     "warning": true,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Extract 8x Torx T6 Rear Case Machine Screws",
+     "target": "deck-thumbsticks",
+     "sync": 0.25,
+     "camera": false,
+     "warning": true,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Unclip Rear Shell & Disconnect Battery Isolation Header",
+     "target": "deck-thumbsticks",
+     "sync": 0.45,
+     "camera": false,
+     "warning": true,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Replace Analog Thumbstick Daughterboard Assembly",
+     "target": "deck-thumbsticks",
+     "sync": 0.75,
+     "camera": false,
+     "warning": true,
+     "image": false
+    }
+   ],
+   "tools": [
+    "Ultra-Fine Curved ESD Tweezers",
+    "ESD-Safe Conductive Spudger",
+    "Torx T5 Precision Screwdriver"
+   ],
+   "parts": [],
+   "safety": [
+    "Electrostatic Discharge (ESD) Semiconductor Damage"
+   ],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "canon-eos-r6-mark-ii-battery-replacement",
+   "device": "canon-eos-r6-mark-ii",
+   "title": "EOS R6 Mark II Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "motorola-edge-50-ultra-battery-replacement",
+   "device": "motorola-edge-50-ultra",
+   "title": "Edge 50 Ultra Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "oppo-find-x7-ultra-battery-replacement",
+   "device": "oppo-find-x7-ultra",
+   "title": "Find X7 Ultra Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "samsung-galaxy-buds-2-pro-battery-replacement",
+   "device": "samsung-galaxy-buds-2-pro",
+   "title": "Galaxy Buds 2 Pro Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "samsung-galaxy-tab-s9-ultra-battery-replacement",
+   "device": "samsung-galaxy-tab-s9-ultra",
+   "title": "Galaxy Tab S9 Ultra Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "samsung-galaxy-watch-6-classic-battery-replacement",
+   "device": "samsung-galaxy-watch-6-classic",
+   "title": "Galaxy Watch 6 Classic (47mm) Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "nikon-z8-battery-replacement",
+   "device": "nikon-z8",
+   "title": "Nikon Z8 Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "nintendo-switch-oled-battery-replacement",
+   "device": "nintendo-switch-oled",
+   "title": "Nintendo Switch OLED Model Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "nokia-g22-battery-replacement",
+   "device": "nokia-g22",
+   "title": "Nokia G22 QuickFix Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "nothing-phone-2-battery-replacement",
+   "device": "nothing-phone-2",
+   "title": "Nothing Phone (2) Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "poco-f6-pro-battery-replacement",
+   "device": "poco-f6-pro",
+   "title": "POCO F6 Pro Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "google-pixel-watch-2-battery-replacement",
+   "device": "google-pixel-watch-2",
+   "title": "Pixel Watch 2 Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "bose-quietcomfort-ultra-battery-replacement",
+   "device": "bose-quietcomfort-ultra",
+   "title": "QuietComfort Ultra Headphones Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "asus-rog-ally-z1-extreme-battery-replacement",
+   "device": "asus-rog-ally-z1-extreme",
+   "title": "ROG Ally (Z1 Extreme) Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "asus-rog-phone-8-pro-battery-replacement",
+   "device": "asus-rog-phone-8-pro",
+   "title": "ROG Phone 8 Pro Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "realme-gt-5-pro-battery-replacement",
+   "device": "realme-gt-5-pro",
+   "title": "Realme GT 5 Pro Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "redmi-note-13-pro-plus-battery-replacement",
+   "device": "redmi-note-13-pro-plus",
+   "title": "Redmi Note 13 Pro+ Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "galaxy-m31s-battery-replacement",
+   "device": "samsung-galaxy-m31s",
+   "title": "Samsung Galaxy M31s 6000mAh Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "m31s-battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Eject Dual-SIM Tray & Soften Rear Cover Adhesive",
+     "target": "m31s-battery",
+     "sync": 0.15,
+     "camera": false,
+     "warning": true,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Pry Rear Cover & Disconnect Fingerprint Sensor Cable",
+     "target": "m31s-battery",
+     "sync": 0.3,
+     "camera": false,
+     "warning": true,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Remove 16x Midframe Phillips Screws",
+     "target": "m31s-battery",
+     "sync": 0.5,
+     "camera": false,
+     "warning": true,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Old 6000mAh Battery & Install Replacement",
+     "target": "m31s-battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": true,
+     "image": false
+    }
+   ],
+   "tools": [
+    "Ultra-Fine Curved ESD Tweezers",
+    "Precision Digital Heat Gun / Heat Pad",
+    "Phillips #000 Precision Screwdriver",
+    "ESD-Safe Conductive Spudger"
+   ],
+   "parts": [],
+   "safety": [
+    "Electrostatic Discharge (ESD) Semiconductor Damage",
+    "Lithium-Ion Battery Puncture & Thermal Runaway Hazard"
+   ],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "hp-spectre-x360-14-battery-replacement",
+   "device": "hp-spectre-x360-14",
+   "title": "Spectre x360 14 Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "microsoft-surface-pro-10-battery-replacement",
+   "device": "microsoft-surface-pro-10",
+   "title": "Surface Pro 10 Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "acer-swift-go-14-battery-replacement",
+   "device": "acer-swift-go-14",
+   "title": "Swift Go 14 Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "lenovo-thinkpad-x1-carbon-gen-12-battery-replacement",
+   "device": "lenovo-thinkpad-x1-carbon-gen-12",
+   "title": "ThinkPad X1 Carbon Gen 12 Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "vivo-x100-pro-battery-replacement",
+   "device": "vivo-x100-pro",
+   "title": "Vivo X100 Pro Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "dell-xps-15-9530-battery-replacement",
+   "device": "dell-xps-15-9530",
+   "title": "XPS 15 (9530) Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "microsoft-xbox-series-x-battery-replacement",
+   "device": "microsoft-xbox-series-x",
+   "title": "Xbox Series X Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "xiaomi-14-ultra-battery-replacement",
+   "device": "xiaomi-14-ultra",
+   "title": "Xiaomi 14 Ultra Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "sony-xperia-1-vi-battery-replacement",
+   "device": "sony-xperia-1-vi",
+   "title": "Xperia 1 VI Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "apple-imac-24-m3-battery-replacement",
+   "device": "apple-imac-24-m3",
+   "title": "iMac 24-inch (M3) Battery Replacement",
+   "difficulty": "Moderate",
+   "minutes": 35,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Power Down & Perimeter Fasteners",
+     "target": "frame",
+     "sync": 0.2,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond Rear / Top Enclosure",
+     "target": "frame",
+     "sync": 0.4,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "Disconnect Battery Electrical Connector",
+     "target": "battery",
+     "sync": 0.6,
+     "camera": false,
+     "warning": false,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Extract Battery & Seat Replacement",
+     "target": "battery",
+     "sync": 0.85,
+     "camera": false,
+     "warning": false,
+     "image": false
+    }
+   ],
+   "tools": [],
+   "parts": [],
+   "safety": [],
+   "target_exists": true,
+   "bad_step_targets": []
+  },
+  {
+   "id": "iphone-16-pro-battery-replacement",
+   "device": "apple-iphone-16-pro",
+   "title": "iPhone 16 Pro Battery Replacement Guide",
+   "difficulty": "Moderate",
+   "minutes": 45,
+   "target_component": "battery",
+   "published": true,
+   "steps": [
+    {
+     "n": 1,
+     "title": "Remove Exterior Chassis P2 Pentalobe Screws",
+     "target": "p2-screws",
+     "sync": 0.08,
+     "camera": false,
+     "warning": true,
+     "image": false
+    },
+    {
+     "n": 2,
+     "title": "Debond and Separate the Frosted Back Glass Panel",
+     "target": "back-glass",
+     "sync": 0.2,
+     "camera": false,
+     "warning": true,
+     "image": false
+    },
+    {
+     "n": 3,
+     "title": "MANDATORY SAFETY: Disconnect Battery Connector Cowling",
+     "target": "battery-connector",
+     "sync": 0.3,
+     "camera": false,
+     "warning": true,
+     "image": false
+    },
+    {
+     "n": 4,
+     "title": "Disconnect MagSafe Coil & Rear Graphite Thermal Sheet",
+     "target": "wireless-coil",
+     "sync": 0.38,
+     "camera": false,
+     "warning": true,
+     "image": false
+    },
+    {
+     "n": 5,
+     "title": "Release Battery Electrically Debondable Adhesive Tabs",
+     "target": "battery",
+     "sync": 0.7,
+     "camera": false,
+     "warning": true,
+     "image": false
+    },
+    {
+     "n": 6,
+     "title": "Install Replacement Battery & Perform Diagnostic Cycle",
+     "target": "battery",
+     "sync": 0.0,
+     "camera": false,
+     "warning": true,
+     "image": false
+    }
+   ],
+   "tools": [
+    "Grounded Anti-Static ESD Wrist Strap",
+    "Precision Digital Heat Gun / Heat Pad",
+    "iSclack Display Suction Separation Tool",
+    "P2 Pentalobe Precision Screwdriver",
+    "Phillips #000 Precision Screwdriver",
+    "ESD-Safe Conductive Spudger",
+    "Tri-point Y000 Precision Screwdriver"
+   ],
+   "parts": [],
+   "safety": [
+    "Electrostatic Discharge (ESD) Semiconductor Damage",
+    "Shattered Ceramic Shield & Tempered Glass Fragmentation",
+    "Lithium-Ion Battery Puncture & Thermal Runaway Hazard"
+   ],
+   "target_exists": true,
+   "bad_step_targets": [
+    "battery-connector",
+    "p2-screws"
+   ]
+  }
+ ],
+ "step_total": 122,
+ "step_with_sync": 121,
+ "tools": [
+  {
+   "id": "p2-pentalobe",
+   "name": "P2 Pentalobe Precision Screwdriver",
+   "category": "driver"
+  },
+  {
+   "id": "phillips-000",
+   "name": "Phillips #000 Precision Screwdriver",
+   "category": "driver"
+  },
+  {
+   "id": "tripoint-y000",
+   "name": "Tri-point Y000 Precision Screwdriver",
+   "category": "driver"
+  },
+  {
+   "id": "torx-t5",
+   "name": "Torx T5 Precision Screwdriver",
+   "category": "driver"
+  },
+  {
+   "id": "torx-plus-3ip",
+   "name": "Torx Plus 3IP Screwdriver",
+   "category": "driver"
+  },
+  {
+   "id": "isclack-suction",
+   "name": "iSclack Display Suction Separation Tool",
+   "category": "prying"
+  },
+  {
+   "id": "spudger",
+   "name": "ESD-Safe Conductive Spudger",
+   "category": "prying"
+  },
+  {
+   "id": "heat-gun",
+   "name": "Precision Digital Heat Gun / Heat Pad",
+   "category": "heating"
+  },
+  {
+   "id": "anti-static-wristband",
+   "name": "Grounded Anti-Static ESD Wrist Strap",
+   "category": "esd"
+  },
+  {
+   "id": "curved-tweezers",
+   "name": "Ultra-Fine Curved ESD Tweezers",
+   "category": "prying"
+  }
+ ],
+ "parts_total": 0,
+ "safety": [
+  {
+   "id": "lithium-battery-fire",
+   "severity": "danger",
+   "title": "Lithium-Ion Battery Puncture & Thermal Runaway Hazard",
+   "ppe": [
+    "Safety Glasses with Side Shields",
+    "Nitrile Chemical-Resistant Gloves",
+    "ESD Protective Mat"
+   ]
+  },
+  {
+   "id": "faceid-laser-hazard",
+   "severity": "warning",
+   "title": "TrueDepth Infrared Dot Projector / Class 1 Laser Safety",
+   "ppe": [
+    "Anti-Static Grounded Wrist Strap"
+   ]
+  },
+  {
+   "id": "glass-fracture-hazard",
+   "severity": "warning",
+   "title": "Shattered Ceramic Shield & Tempered Glass Fragmentation",
+   "ppe": [
+    "Impact Safety Glasses",
+    "Cut-Resistant Palm Gloves"
+   ]
+  },
+  {
+   "id": "mains-voltage-discharge",
+   "severity": "danger",
+   "title": "High Voltage Mains Capacitor Lethal Shock Risk",
+   "ppe": [
+    "1000V Insulated Multimeter Probes",
+    "High-Voltage Discharge Resistor Pen"
+   ]
+  },
+  {
+   "id": "esd-protection",
+   "severity": "caution",
+   "title": "Electrostatic Discharge (ESD) Semiconductor Damage",
+   "ppe": [
+    "Grounded ESD Wrist Strap",
+    "Static-Dissipative Desk Mat"
+   ]
+  }
+ ],
+ "diagnostic_tests": [
+  {
+   "id": "batt-capacity-cycle",
+   "subsystem": "battery",
+   "name": "Battery Health Capacity & Internal Impedance Analysis",
+   "pro_only": false,
+   "categories": [
+    "smartphones",
+    "tablets",
+    "laptops"
+   ]
+  },
+  {
+   "id": "batt-swelling-inspect",
+   "subsystem": "battery",
+   "name": "Battery Swelling & Mechanical Pouch Deformation Inspection",
+   "pro_only": false,
+   "categories": [
+    "smartphones",
+    "tablets",
+    "laptops",
+    "gaming",
+    "wearables"
+   ]
+  },
+  {
+   "id": "camera-ois-focus-check",
+   "subsystem": "camera",
+   "name": "Optical Image Stabilization & Voice-Coil Motor Actuator Test",
+   "pro_only": false,
+   "categories": [
+    "smartphones",
+    "cameras"
+   ]
+  },
+  {
+   "id": "usbc-port-debris-check",
+   "subsystem": "charging",
+   "name": "USB-C Receptacle Debris & Pin Oxidation Inspection",
+   "pro_only": false,
+   "categories": [
+    "smartphones",
+    "tablets",
+    "laptops"
+   ]
+  },
+  {
+   "id": "usbc-vbus-amp-draw",
+   "subsystem": "charging",
+   "name": "USB-C VBUS Charging Amperage & Power-Delivery Handshake Test",
+   "pro_only": false,
+   "categories": [
+    "smartphones",
+    "tablets",
+    "laptops",
+    "gaming"
+   ]
+  },
+  {
+   "id": "display-touch-grid",
+   "subsystem": "display",
+   "name": "120Hz Capacitive Multi-Touch Grid Linearity Test",
+   "pro_only": false,
+   "categories": [
+    "smartphones",
+    "tablets"
+   ]
+  },
+  {
+   "id": "display-mipi-continuity",
+   "subsystem": "display",
+   "name": "Display MIPI DSI FPC Interconnect Seating & Line Continuity",
+   "pro_only": true,
+   "categories": [
+    "smartphones",
+    "tablets"
+   ]
+  },
+  {
+   "id": "board-power-rail-short",
+   "subsystem": "motherboard",
+   "name": "Primary VDD_MAIN & VDD_CPU Power Rail Micro-Short Ohmic Test",
+   "pro_only": true,
+   "categories": [
+    "smartphones",
+    "tablets",
+    "laptops"
+   ]
+  },
+  {
+   "id": "audio-loudspeaker-sweep",
+   "subsystem": "speaker",
+   "name": "Acoustic Resonance Frequency Sweep & Impedance Test",
+   "pro_only": false,
+   "categories": [
+    "smartphones",
+    "tablets",
+    "laptops",
+    "audio"
+   ]
+  },
+  {
+   "id": "audio-mic-loopback",
+   "subsystem": "speaker",
+   "name": "Multi-Mic Array Beamforming & Phase Cancellation Test",
+   "pro_only": false,
+   "categories": [
+    "smartphones",
+    "tablets",
+    "wearables"
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "device": "apple-iphone-16-pro",
+   "title": "iPhone 16 Pro Battery Drains Rapidly or Device Shuts Down Below 20%",
+   "severity": "high"
+  },
+  {
+   "device": "apple-iphone-16-pro",
+   "title": "Cracked Rear Glass or Camera Bump Shatter from Drop Impact",
+   "severity": "medium"
+  },
+  {
+   "device": "samsung-galaxy-m31s",
+   "title": "Samsung Galaxy M31s Overheating & Rapid Battery Discharge",
+   "severity": "high"
+  },
+  {
+   "device": "valve-steam-deck-oled",
+   "title": "Analog Thumbstick Drift or Deadzone Failure",
+   "severity": "medium"
+  }
+ ]
+}

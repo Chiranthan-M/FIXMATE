@@ -1,0 +1,488 @@
+{
+ "apple-iphone-16-pro": {
+  "profileId": "iphone-16-pro-provisional",
+  "name": "Apple iPhone 16 Pro (Provisional Regional Profile)",
+  "brand": "Apple",
+  "components": 28,
+  "separable": 27,
+  "keys": [
+   "p2-screws",
+   "sim-tray",
+   "back-glass",
+   "battery-connector",
+   "wireless-coil",
+   "rear-graphite",
+   "display-bracket",
+   "display-flex",
+   "front-glass",
+   "camera-bracket",
+   "camera-module",
+   "loudspeaker",
+   "taptic-engine",
+   "usbc-assembly",
+   "front-truedepth",
+   "earpiece-speaker",
+   "motherboard",
+   "battery",
+   "antenna-5g",
+   "camera-control-flex",
+   "touch-digitizer",
+   "oled-panel",
+   "display-backing-plate",
+   "soc-a18-pro",
+   "ram-package",
+   "nand-storage",
+   "rf-shields",
+   "frame"
+  ]
+ },
+ "iphone-16-pro-provisional": {
+  "profileId": "iphone-16-pro-provisional",
+  "name": "Apple iPhone 16 Pro (Provisional Regional Profile)",
+  "brand": "Apple",
+  "components": 28,
+  "separable": 27,
+  "keys": [
+   "p2-screws",
+   "sim-tray",
+   "back-glass",
+   "battery-connector",
+   "wireless-coil",
+   "rear-graphite",
+   "display-bracket",
+   "display-flex",
+   "front-glass",
+   "camera-bracket",
+   "camera-module",
+   "loudspeaker",
+   "taptic-engine",
+   "usbc-assembly",
+   "front-truedepth",
+   "earpiece-speaker",
+   "motherboard",
+   "battery",
+   "antenna-5g",
+   "camera-control-flex",
+   "touch-digitizer",
+   "oled-panel",
+   "display-backing-plate",
+   "soc-a18-pro",
+   "ram-package",
+   "nand-storage",
+   "rf-shields",
+   "frame"
+  ]
+ },
+ "iphone-16-pro-us-esim": {
+  "profileId": "iphone-16-pro-us-esim",
+  "name": "Apple iPhone 16 Pro (US eSIM Variant)",
+  "brand": "Apple",
+  "components": 27,
+  "separable": 26,
+  "keys": [
+   "p2-screws",
+   "back-glass",
+   "battery-connector",
+   "wireless-coil",
+   "rear-graphite",
+   "display-bracket",
+   "display-flex",
+   "front-glass",
+   "camera-bracket",
+   "camera-module",
+   "loudspeaker",
+   "taptic-engine",
+   "usbc-assembly",
+   "front-truedepth",
+   "earpiece-speaker",
+   "motherboard",
+   "battery",
+   "antenna-5g",
+   "camera-control-flex",
+   "touch-digitizer",
+   "oled-panel",
+   "display-backing-plate",
+   "soc-a18-pro",
+   "ram-package",
+   "nand-storage",
+   "rf-shields",
+   "frame"
+  ]
+ },
+ "samsung-galaxy-s24-ultra": {
+  "profileId": "s24-ultra",
+  "name": "Samsung Galaxy S24 Ultra (Titanium Gray)",
+  "brand": "Samsung",
+  "components": 5,
+  "separable": 4,
+  "keys": [
+   "s24-frame",
+   "s24-spen",
+   "s24-back-glass",
+   "s24-vapor-chamber",
+   "s24-front-display"
+  ]
+ },
+ "s24-ultra": {
+  "profileId": "s24-ultra",
+  "name": "Samsung Galaxy S24 Ultra (Titanium Gray)",
+  "brand": "Samsung",
+  "components": 5,
+  "separable": 4,
+  "keys": [
+   "s24-frame",
+   "s24-spen",
+   "s24-back-glass",
+   "s24-vapor-chamber",
+   "s24-front-display"
+  ]
+ },
+ "samsung-galaxy-m31s": {
+  "profileId": "samsung-galaxy-m31s",
+  "name": "Samsung Galaxy M31s (Mirage Blue)",
+  "brand": "Samsung",
+  "components": 7,
+  "separable": 6,
+  "keys": [
+   "m31s-chassis",
+   "m31s-back-cover",
+   "m31s-fingerprint-sensor",
+   "m31s-battery",
+   "m31s-motherboard",
+   "m31s-camera-module",
+   "m31s-display"
+  ]
+ },
+ "m31s": {
+  "profileId": "samsung-galaxy-m31s",
+  "name": "Samsung Galaxy M31s (Mirage Blue)",
+  "brand": "Samsung",
+  "components": 7,
+  "separable": 6,
+  "keys": [
+   "m31s-chassis",
+   "m31s-back-cover",
+   "m31s-fingerprint-sensor",
+   "m31s-battery",
+   "m31s-motherboard",
+   "m31s-camera-module",
+   "m31s-display"
+  ]
+ },
+ "google-pixel-9-pro": {
+  "profileId": "pixel-9-pro",
+  "name": "Google Pixel 9 Pro (Obsidian)",
+  "brand": "Google",
+  "components": 5,
+  "separable": 4,
+  "keys": [
+   "pixel-frame",
+   "pixel-visor-bar",
+   "pixel-battery",
+   "pixel-display",
+   "tensor-g4"
+  ]
+ },
+ "pixel-9-pro": {
+  "profileId": "pixel-9-pro",
+  "name": "Google Pixel 9 Pro (Obsidian)",
+  "brand": "Google",
+  "components": 5,
+  "separable": 4,
+  "keys": [
+   "pixel-frame",
+   "pixel-visor-bar",
+   "pixel-battery",
+   "pixel-display",
+   "tensor-g4"
+  ]
+ },
+ "oneplus-12": {
+  "profileId": "oneplus-12",
+  "name": "OnePlus 12 (Flowy Emerald / Silky Black)",
+  "brand": "OnePlus",
+  "components": 7,
+  "separable": 6,
+  "keys": [
+   "op12-frame",
+   "op12-back-glass",
+   "op12-camera-island",
+   "op12-dual-battery",
+   "op12-vapor-chamber",
+   "op12-motherboard",
+   "op12-display"
+  ]
+ },
+ "apple-ipad-pro-13-m4": {
+  "profileId": "apple-ipad-pro-13-m4",
+  "name": "iPad Pro 13-inch (M4, Space Black)",
+  "brand": "Apple",
+  "components": 6,
+  "separable": 5,
+  "keys": [
+   "ipad-enclosure",
+   "ipad-display",
+   "ipad-battery-split",
+   "ipad-m4-logic-board",
+   "ipad-quad-speakers",
+   "ipad-camera-lidar"
+  ]
+ },
+ "ipad-pro-13-m4": {
+  "profileId": "apple-ipad-pro-13-m4",
+  "name": "iPad Pro 13-inch (M4, Space Black)",
+  "brand": "Apple",
+  "components": 6,
+  "separable": 5,
+  "keys": [
+   "ipad-enclosure",
+   "ipad-display",
+   "ipad-battery-split",
+   "ipad-m4-logic-board",
+   "ipad-quad-speakers",
+   "ipad-camera-lidar"
+  ]
+ },
+ "framework-laptop-16": {
+  "profileId": "framework-laptop-16",
+  "name": "Framework Laptop 16 (Modular DIY Edition)",
+  "brand": "Framework",
+  "components": 7,
+  "separable": 6,
+  "keys": [
+   "fw16-main-chassis",
+   "fw16-bottom-cover",
+   "fw16-graphics-module",
+   "fw16-battery",
+   "fw16-memory-ssd",
+   "fw16-motherboard",
+   "fw16-display-lid"
+  ]
+ },
+ "apple-macbook-air-13-m3": {
+  "profileId": "apple-macbook-air-13-m3",
+  "name": "MacBook Air 13-inch (M3, Midnight)",
+  "brand": "Apple",
+  "components": 6,
+  "separable": 5,
+  "keys": [
+   "mba13-top-case",
+   "mba13-bottom-plate",
+   "mba13-battery",
+   "mba13-trackpad",
+   "mba13-m3-logic-board",
+   "mba13-display-lid"
+  ]
+ },
+ "macbook-air-13-m3": {
+  "profileId": "apple-macbook-air-13-m3",
+  "name": "MacBook Air 13-inch (M3, Midnight)",
+  "brand": "Apple",
+  "components": 6,
+  "separable": 5,
+  "keys": [
+   "mba13-top-case",
+   "mba13-bottom-plate",
+   "mba13-battery",
+   "mba13-trackpad",
+   "mba13-m3-logic-board",
+   "mba13-display-lid"
+  ]
+ },
+ "valve-steam-deck-oled": {
+  "profileId": "valve-steam-deck-oled",
+  "name": "Steam Deck OLED (512GB / 1TB)",
+  "brand": "Valve",
+  "components": 7,
+  "separable": 6,
+  "keys": [
+   "sd-front-chassis",
+   "sd-back-shell",
+   "sd-emi-shield",
+   "sd-thumbsticks",
+   "sd-battery",
+   "sd-motherboard-fan",
+   "sd-oled-screen"
+  ]
+ },
+ "steam-deck-oled": {
+  "profileId": "valve-steam-deck-oled",
+  "name": "Steam Deck OLED (512GB / 1TB)",
+  "brand": "Valve",
+  "components": 7,
+  "separable": 6,
+  "keys": [
+   "sd-front-chassis",
+   "sd-back-shell",
+   "sd-emi-shield",
+   "sd-thumbsticks",
+   "sd-battery",
+   "sd-motherboard-fan",
+   "sd-oled-screen"
+  ]
+ },
+ "sony-playstation-5-slim": {
+  "profileId": "sony-playstation-5-slim",
+  "name": "PlayStation 5 Slim (Disc Edition)",
+  "brand": "Sony",
+  "components": 7,
+  "separable": 6,
+  "keys": [
+   "ps5-central-chassis",
+   "ps5-left-panels",
+   "ps5-right-panels",
+   "ps5-bluray-drive",
+   "ps5-fan-assembly",
+   "ps5-power-supply",
+   "ps5-apu-motherboard"
+  ]
+ },
+ "ps5-slim": {
+  "profileId": "sony-playstation-5-slim",
+  "name": "PlayStation 5 Slim (Disc Edition)",
+  "brand": "Sony",
+  "components": 7,
+  "separable": 6,
+  "keys": [
+   "ps5-central-chassis",
+   "ps5-left-panels",
+   "ps5-right-panels",
+   "ps5-bluray-drive",
+   "ps5-fan-assembly",
+   "ps5-power-supply",
+   "ps5-apu-motherboard"
+  ]
+ },
+ "apple-watch-ultra-2": {
+  "profileId": "apple-watch-ultra-2",
+  "name": "Apple Watch Ultra 2 (49mm Titanium)",
+  "brand": "Apple",
+  "components": 6,
+  "separable": 5,
+  "keys": [
+   "awu2-titanium-case",
+   "awu2-ceramic-back",
+   "awu2-battery",
+   "awu2-taptic-engine",
+   "awu2-s9-sip",
+   "awu2-display"
+  ]
+ },
+ "watch-ultra-2": {
+  "profileId": "apple-watch-ultra-2",
+  "name": "Apple Watch Ultra 2 (49mm Titanium)",
+  "brand": "Apple",
+  "components": 6,
+  "separable": 5,
+  "keys": [
+   "awu2-titanium-case",
+   "awu2-ceramic-back",
+   "awu2-battery",
+   "awu2-taptic-engine",
+   "awu2-s9-sip",
+   "awu2-display"
+  ]
+ },
+ "apple-airpods-pro-2-usbc": {
+  "profileId": "apple-airpods-pro-2-usbc",
+  "name": "AirPods Pro 2 (USB-C & MagSafe Case)",
+  "brand": "Apple",
+  "components": 5,
+  "separable": 4,
+  "keys": [
+   "app2-case-body",
+   "app2-case-lid",
+   "app2-earbuds-pair",
+   "app2-case-battery",
+   "app2-usbc-board"
+  ]
+ },
+ "airpods-pro-2": {
+  "profileId": "apple-airpods-pro-2-usbc",
+  "name": "AirPods Pro 2 (USB-C & MagSafe Case)",
+  "brand": "Apple",
+  "components": 5,
+  "separable": 4,
+  "keys": [
+   "app2-case-body",
+   "app2-case-lid",
+   "app2-earbuds-pair",
+   "app2-case-battery",
+   "app2-usbc-board"
+  ]
+ },
+ "sony-wh-1000xm5": {
+  "profileId": "sony-wh-1000xm5",
+  "name": "Sony WH-1000XM5 ANC Headphones (Black)",
+  "brand": "Sony",
+  "components": 5,
+  "separable": 4,
+  "keys": [
+   "xm5-headband-frame",
+   "xm5-ear-cushions",
+   "xm5-driver-baffle",
+   "xm5-battery",
+   "xm5-anc-pcb"
+  ]
+ },
+ "gopro-hero-12-black": {
+  "profileId": "gopro-hero-12-black",
+  "name": "GoPro HERO12 Black Action Camera",
+  "brand": "GoPro",
+  "components": 6,
+  "separable": 5,
+  "keys": [
+   "gopro-main-housing",
+   "gopro-lens-cover",
+   "gopro-battery-door",
+   "gopro-enduro-battery",
+   "gopro-gp2-motherboard",
+   "gopro-touch-screen"
+  ]
+ },
+ "hero-12-black": {
+  "profileId": "gopro-hero-12-black",
+  "name": "GoPro HERO12 Black Action Camera",
+  "brand": "GoPro",
+  "components": 6,
+  "separable": 5,
+  "keys": [
+   "gopro-main-housing",
+   "gopro-lens-cover",
+   "gopro-battery-door",
+   "gopro-enduro-battery",
+   "gopro-gp2-motherboard",
+   "gopro-touch-screen"
+  ]
+ },
+ "dyson-v15-detect": {
+  "profileId": "dyson-v15-detect",
+  "name": "Dyson V15 Detect Cordless Vacuum (Yellow / Iron)",
+  "brand": "Dyson",
+  "components": 6,
+  "separable": 5,
+  "keys": [
+   "dyson-main-body",
+   "dyson-clickin-battery",
+   "dyson-clear-bin",
+   "dyson-root-cyclone",
+   "dyson-motor-assembly",
+   "dyson-hepa-filter"
+  ]
+ },
+ "v15-detect": {
+  "profileId": "dyson-v15-detect",
+  "name": "Dyson V15 Detect Cordless Vacuum (Yellow / Iron)",
+  "brand": "Dyson",
+  "components": 6,
+  "separable": 5,
+  "keys": [
+   "dyson-main-body",
+   "dyson-clickin-battery",
+   "dyson-clear-bin",
+   "dyson-root-cyclone",
+   "dyson-motor-assembly",
+   "dyson-hepa-filter"
+  ]
+ }
+}

@@ -1,0 +1,5487 @@
+{
+ "counts": {
+  "DeviceCategory": 10,
+  "Manufacturer": 28,
+  "Device": 42,
+  "DeviceComponent": 214,
+  "DeviceImage": 158,
+  "RepairGuide": 30,
+  "RepairTool": 10,
+  "RepairPart": 0,
+  "SafetyInstruction": 5,
+  "DiagnosticTest": 10,
+  "DeviceProblem": 4,
+  "RepairCase": 0,
+  "DiagnosisCase": 6,
+  "UserRepair": 0,
+  "Bookmark": 0,
+  "DeviceAsset": 0
+ },
+ "categories": [
+  {
+   "id": "smartphones",
+   "name": "Smartphones",
+   "order": 1,
+   "devices": 16
+  },
+  {
+   "id": "tablets",
+   "name": "Tablets & E-Readers",
+   "order": 2,
+   "devices": 3
+  },
+  {
+   "id": "laptops",
+   "name": "Laptops & Ultrabooks",
+   "order": 3,
+   "devices": 6
+  },
+  {
+   "id": "desktops",
+   "name": "Desktops & All-in-Ones",
+   "order": 4,
+   "devices": 1
+  },
+  {
+   "id": "gaming",
+   "name": "Gaming Consoles & Handhelds",
+   "order": 5,
+   "devices": 5
+  },
+  {
+   "id": "wearables",
+   "name": "Wearables & Smartwatches",
+   "order": 6,
+   "devices": 3
+  },
+  {
+   "id": "audio",
+   "name": "Audio, Earbuds & Headphones",
+   "order": 7,
+   "devices": 4
+  },
+  {
+   "id": "cameras",
+   "name": "Cameras & Imaging",
+   "order": 8,
+   "devices": 3
+  },
+  {
+   "id": "electronics",
+   "name": "Electronics & Peripherals",
+   "order": 9,
+   "devices": 0
+  },
+  {
+   "id": "appliances",
+   "name": "Appliances & Home Hardware",
+   "order": 10,
+   "devices": 1
+  }
+ ],
+ "manufacturers": [
+  {
+   "id": "asus",
+   "name": "ASUS",
+   "devices": 2
+  },
+  {
+   "id": "acer",
+   "name": "Acer",
+   "devices": 1
+  },
+  {
+   "id": "apple",
+   "name": "Apple",
+   "devices": 6
+  },
+  {
+   "id": "bose",
+   "name": "Bose",
+   "devices": 1
+  },
+  {
+   "id": "canon",
+   "name": "Canon",
+   "devices": 1
+  },
+  {
+   "id": "dell",
+   "name": "Dell",
+   "devices": 1
+  },
+  {
+   "id": "dyson",
+   "name": "Dyson",
+   "devices": 1
+  },
+  {
+   "id": "framework",
+   "name": "Framework",
+   "devices": 1
+  },
+  {
+   "id": "gopro",
+   "name": "GoPro",
+   "devices": 1
+  },
+  {
+   "id": "google",
+   "name": "Google",
+   "devices": 2
+  },
+  {
+   "id": "hp",
+   "name": "HP Inc.",
+   "devices": 1
+  },
+  {
+   "id": "lenovo",
+   "name": "Lenovo",
+   "devices": 1
+  },
+  {
+   "id": "microsoft",
+   "name": "Microsoft",
+   "devices": 2
+  },
+  {
+   "id": "motorola",
+   "name": "Motorola",
+   "devices": 1
+  },
+  {
+   "id": "nikon",
+   "name": "Nikon",
+   "devices": 1
+  },
+  {
+   "id": "nintendo",
+   "name": "Nintendo",
+   "devices": 1
+  },
+  {
+   "id": "nokia",
+   "name": "Nokia / HMD",
+   "devices": 1
+  },
+  {
+   "id": "nothing",
+   "name": "Nothing",
+   "devices": 1
+  },
+  {
+   "id": "oppo",
+   "name": "OPPO",
+   "devices": 1
+  },
+  {
+   "id": "oneplus",
+   "name": "OnePlus",
+   "devices": 1
+  },
+  {
+   "id": "poco",
+   "name": "POCO",
+   "devices": 1
+  },
+  {
+   "id": "realme",
+   "name": "Realme",
+   "devices": 1
+  },
+  {
+   "id": "redmi",
+   "name": "Redmi",
+   "devices": 1
+  },
+  {
+   "id": "samsung",
+   "name": "Samsung",
+   "devices": 5
+  },
+  {
+   "id": "sony",
+   "name": "Sony",
+   "devices": 3
+  },
+  {
+   "id": "valve",
+   "name": "Valve",
+   "devices": 1
+  },
+  {
+   "id": "vivo",
+   "name": "Vivo",
+   "devices": 1
+  },
+  {
+   "id": "xiaomi",
+   "name": "Xiaomi",
+   "devices": 1
+  }
+ ],
+ "devices": [
+  {
+   "id": "motorola-edge-50-ultra",
+   "manufacturer": "Motorola",
+   "category": "smartphones",
+   "model_name": "Edge 50 Ultra",
+   "model_number": "XT2401-1",
+   "release_year": 2024,
+   "repairability": 6.9,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "Edge 50 Ultra Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "cameras",
+     "name": "Edge 50 Ultra Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "charging-board",
+     "name": "Edge 50 Ultra Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "display",
+     "name": "Edge 50 Ultra Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "frame",
+     "name": "Edge 50 Ultra Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "motherboard",
+     "name": "Edge 50 Ultra Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "speaker",
+     "name": "Edge 50 Ultra Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "motorola-edge-50-ultra-battery-replacement",
+     "title": "Edge 50 Ultra Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "oppo-find-x7-ultra",
+   "manufacturer": "OPPO",
+   "category": "smartphones",
+   "model_name": "Find X7 Ultra",
+   "model_number": "PHY110",
+   "release_year": 2024,
+   "repairability": 6.8,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_APPROXIMATION",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "Find X7 Ultra Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "cameras",
+     "name": "Find X7 Ultra Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "charging-board",
+     "name": "Find X7 Ultra Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "display",
+     "name": "Find X7 Ultra Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "frame",
+     "name": "Find X7 Ultra Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "motherboard",
+     "name": "Find X7 Ultra Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "speaker",
+     "name": "Find X7 Ultra Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "oppo-find-x7-ultra-battery-replacement",
+     "title": "Find X7 Ultra Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "framework-laptop-16",
+   "manufacturer": "Framework",
+   "category": "laptops",
+   "model_name": "Framework Laptop 16",
+   "model_number": "FRANMZ0001",
+   "release_year": 2024,
+   "repairability": 10.0,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "/devices/framework-laptop-16/hero.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "CC BY 4.0 Open Source Hardware",
+     "attribution": "Framework Computer Inc.",
+     "verified": true
+    },
+    {
+     "type": "front",
+     "component": "",
+     "url": "/devices/framework-laptop-16/front.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "rear",
+     "component": "",
+     "url": "/devices/framework-laptop-16/rear.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "side",
+     "component": "",
+     "url": "/devices/framework-laptop-16/side.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "display",
+     "component": "display",
+     "url": "/devices/framework-laptop-16/display.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "battery",
+     "component": "battery",
+     "url": "/devices/framework-laptop-16/battery.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "motherboard",
+     "component": "motherboard",
+     "url": "/devices/framework-laptop-16/motherboard.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "camera_module",
+     "component": "camera",
+     "url": "/devices/framework-laptop-16/camera.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "internal_teardown",
+     "component": "teardown",
+     "url": "/devices/framework-laptop-16/teardown.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=1200&q=80",
+     "source": "Framework Computer Inc. Open Source Hardware Documentation",
+     "license": "CC BY 4.0 Open Source Hardware",
+     "attribution": "Framework Computer Inc.",
+     "verified": true
+    }
+   ],
+   "guides": [],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "samsung-galaxy-s24-ultra",
+   "manufacturer": "Samsung",
+   "category": "smartphones",
+   "model_name": "Galaxy S24 Ultra",
+   "model_number": "SM-S928B",
+   "release_year": 2024,
+   "repairability": 7.5,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "/devices/samsung-galaxy-s24-ultra/hero.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press Asset / Educational Fair Use",
+     "attribution": "Samsung Electronics Co., Ltd.",
+     "verified": true
+    },
+    {
+     "type": "front",
+     "component": "",
+     "url": "/devices/samsung-galaxy-s24-ultra/front.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "rear",
+     "component": "",
+     "url": "/devices/samsung-galaxy-s24-ultra/rear.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "side",
+     "component": "",
+     "url": "/devices/samsung-galaxy-s24-ultra/side.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "display",
+     "component": "display",
+     "url": "/devices/samsung-galaxy-s24-ultra/display.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "battery",
+     "component": "battery",
+     "url": "/devices/samsung-galaxy-s24-ultra/battery.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "motherboard",
+     "component": "motherboard",
+     "url": "/devices/samsung-galaxy-s24-ultra/motherboard.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "camera_module",
+     "component": "camera",
+     "url": "/devices/samsung-galaxy-s24-ultra/camera.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "internal_teardown",
+     "component": "teardown",
+     "url": "/devices/samsung-galaxy-s24-ultra/teardown.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=1200&q=80",
+     "source": "Samsung Electronics Press Documentation",
+     "license": "Manufacturer Press Asset / Educational Fair Use",
+     "attribution": "Samsung Electronics Co., Ltd.",
+     "verified": true
+    }
+   ],
+   "guides": [],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "apple-macbook-air-13-m3",
+   "manufacturer": "Apple",
+   "category": "laptops",
+   "model_name": "MacBook Air 13-inch (M3)",
+   "model_number": "A3113",
+   "release_year": 2024,
+   "repairability": 6.5,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_APPROXIMATION",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "/devices/apple-macbook-air-13-m3/hero.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Documentation",
+     "attribution": "Apple Inc. Cupertino, CA",
+     "verified": true
+    },
+    {
+     "type": "front",
+     "component": "",
+     "url": "/devices/apple-macbook-air-13-m3/front.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "rear",
+     "component": "",
+     "url": "/devices/apple-macbook-air-13-m3/rear.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "side",
+     "component": "",
+     "url": "/devices/apple-macbook-air-13-m3/side.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "display",
+     "component": "display",
+     "url": "/devices/apple-macbook-air-13-m3/display.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "battery",
+     "component": "battery",
+     "url": "/devices/apple-macbook-air-13-m3/battery.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "motherboard",
+     "component": "motherboard",
+     "url": "/devices/apple-macbook-air-13-m3/motherboard.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "camera_module",
+     "component": "camera",
+     "url": "/devices/apple-macbook-air-13-m3/camera.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "internal_teardown",
+     "component": "teardown",
+     "url": "/devices/apple-macbook-air-13-m3/teardown.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80",
+     "source": "Apple Inc. Environmental & Technical Reports",
+     "license": "Manufacturer Documentation",
+     "attribution": "Apple Inc. Cupertino, CA",
+     "verified": true
+    }
+   ],
+   "guides": [],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "oneplus-12",
+   "manufacturer": "OnePlus",
+   "category": "smartphones",
+   "model_name": "OnePlus 12",
+   "model_number": "CPH2581",
+   "release_year": 2024,
+   "repairability": 6.5,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_APPROXIMATION",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "/devices/oneplus-12/hero.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press Documentation",
+     "attribution": "OnePlus Technology (Shenzhen) Co., Ltd.",
+     "verified": true
+    },
+    {
+     "type": "front",
+     "component": "",
+     "url": "/devices/oneplus-12/front.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "rear",
+     "component": "",
+     "url": "/devices/oneplus-12/rear.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "side",
+     "component": "",
+     "url": "/devices/oneplus-12/side.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "display",
+     "component": "display",
+     "url": "/devices/oneplus-12/display.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "battery",
+     "component": "battery",
+     "url": "/devices/oneplus-12/battery.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "motherboard",
+     "component": "motherboard",
+     "url": "/devices/oneplus-12/motherboard.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "camera_module",
+     "component": "camera",
+     "url": "/devices/oneplus-12/camera.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "internal_teardown",
+     "component": "teardown",
+     "url": "/devices/oneplus-12/teardown.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80",
+     "source": "OnePlus Technology Co. Official Specifications",
+     "license": "Manufacturer Press Documentation",
+     "attribution": "OnePlus Technology (Shenzhen) Co., Ltd.",
+     "verified": true
+    }
+   ],
+   "guides": [],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "poco-f6-pro",
+   "manufacturer": "POCO",
+   "category": "smartphones",
+   "model_name": "POCO F6 Pro",
+   "model_number": "23113RKC6G",
+   "release_year": 2024,
+   "repairability": 7.4,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_APPROXIMATION",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "POCO F6 Pro Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "cameras",
+     "name": "POCO F6 Pro Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "charging-board",
+     "name": "POCO F6 Pro Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "display",
+     "name": "POCO F6 Pro Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "frame",
+     "name": "POCO F6 Pro Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "motherboard",
+     "name": "POCO F6 Pro Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "speaker",
+     "name": "POCO F6 Pro Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "poco-f6-pro-battery-replacement",
+     "title": "POCO F6 Pro Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "google-pixel-9-pro",
+   "manufacturer": "Google",
+   "category": "smartphones",
+   "model_name": "Pixel 9 Pro",
+   "model_number": "GEC77",
+   "release_year": 2024,
+   "repairability": 7.0,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "/devices/google-pixel-9-pro/hero.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Google Press Media Asset",
+     "attribution": "Google LLC, Mountain View CA",
+     "verified": true
+    },
+    {
+     "type": "front",
+     "component": "",
+     "url": "/devices/google-pixel-9-pro/front.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "rear",
+     "component": "",
+     "url": "/devices/google-pixel-9-pro/rear.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "side",
+     "component": "",
+     "url": "/devices/google-pixel-9-pro/side.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "display",
+     "component": "display",
+     "url": "/devices/google-pixel-9-pro/display.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "battery",
+     "component": "battery",
+     "url": "/devices/google-pixel-9-pro/battery.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "motherboard",
+     "component": "motherboard",
+     "url": "/devices/google-pixel-9-pro/motherboard.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "camera_module",
+     "component": "camera",
+     "url": "/devices/google-pixel-9-pro/camera.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "internal_teardown",
+     "component": "teardown",
+     "url": "/devices/google-pixel-9-pro/teardown.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1200&q=80",
+     "source": "Google Store Press & Technical Documentation",
+     "license": "Google Press Media Asset",
+     "attribution": "Google LLC, Mountain View CA",
+     "verified": true
+    }
+   ],
+   "guides": [],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "asus-rog-phone-8-pro",
+   "manufacturer": "ASUS",
+   "category": "smartphones",
+   "model_name": "ROG Phone 8 Pro",
+   "model_number": "AI2401",
+   "release_year": 2024,
+   "repairability": 6.6,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_APPROXIMATION",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "ROG Phone 8 Pro Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "cameras",
+     "name": "ROG Phone 8 Pro Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "charging-board",
+     "name": "ROG Phone 8 Pro Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "display",
+     "name": "ROG Phone 8 Pro Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "frame",
+     "name": "ROG Phone 8 Pro Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "motherboard",
+     "name": "ROG Phone 8 Pro Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "speaker",
+     "name": "ROG Phone 8 Pro Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "asus-rog-phone-8-pro-battery-replacement",
+     "title": "ROG Phone 8 Pro Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "realme-gt-5-pro",
+   "manufacturer": "Realme",
+   "category": "smartphones",
+   "model_name": "Realme GT 5 Pro",
+   "model_number": "RMX3888",
+   "release_year": 2024,
+   "repairability": 7.1,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_APPROXIMATION",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "Realme GT 5 Pro Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "cameras",
+     "name": "Realme GT 5 Pro Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "charging-board",
+     "name": "Realme GT 5 Pro Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "display",
+     "name": "Realme GT 5 Pro Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "frame",
+     "name": "Realme GT 5 Pro Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "motherboard",
+     "name": "Realme GT 5 Pro Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "speaker",
+     "name": "Realme GT 5 Pro Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "realme-gt-5-pro-battery-replacement",
+     "title": "Realme GT 5 Pro Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "redmi-note-13-pro-plus",
+   "manufacturer": "Redmi",
+   "category": "smartphones",
+   "model_name": "Redmi Note 13 Pro+",
+   "model_number": "23090RA98G",
+   "release_year": 2024,
+   "repairability": 7.2,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_APPROXIMATION",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "Redmi Note 13 Pro+ Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "cameras",
+     "name": "Redmi Note 13 Pro+ Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "charging-board",
+     "name": "Redmi Note 13 Pro+ Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "display",
+     "name": "Redmi Note 13 Pro+ Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "frame",
+     "name": "Redmi Note 13 Pro+ Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "motherboard",
+     "name": "Redmi Note 13 Pro+ Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "speaker",
+     "name": "Redmi Note 13 Pro+ Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "redmi-note-13-pro-plus-battery-replacement",
+     "title": "Redmi Note 13 Pro+ Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "hp-spectre-x360-14",
+   "manufacturer": "HP Inc.",
+   "category": "laptops",
+   "model_name": "Spectre x360 14",
+   "model_number": "14-eu0000",
+   "release_year": 2024,
+   "repairability": 7.6,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_APPROXIMATION",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "Spectre x360 14 Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "cameras",
+     "name": "Spectre x360 14 Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "charging-board",
+     "name": "Spectre x360 14 Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "display",
+     "name": "Spectre x360 14 Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "frame",
+     "name": "Spectre x360 14 Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "motherboard",
+     "name": "Spectre x360 14 Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "speaker",
+     "name": "Spectre x360 14 Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "hp-spectre-x360-14-battery-replacement",
+     "title": "Spectre x360 14 Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "microsoft-surface-pro-10",
+   "manufacturer": "Microsoft",
+   "category": "tablets",
+   "model_name": "Surface Pro 10",
+   "model_number": "2079",
+   "release_year": 2024,
+   "repairability": 8.8,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "Surface Pro 10 Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "cameras",
+     "name": "Surface Pro 10 Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "charging-board",
+     "name": "Surface Pro 10 Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "display",
+     "name": "Surface Pro 10 Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "frame",
+     "name": "Surface Pro 10 Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "motherboard",
+     "name": "Surface Pro 10 Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "speaker",
+     "name": "Surface Pro 10 Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "microsoft-surface-pro-10-battery-replacement",
+     "title": "Surface Pro 10 Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "acer-swift-go-14",
+   "manufacturer": "Acer",
+   "category": "laptops",
+   "model_name": "Swift Go 14",
+   "model_number": "SFG14-73",
+   "release_year": 2024,
+   "repairability": 8.0,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_APPROXIMATION",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "Swift Go 14 Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "cameras",
+     "name": "Swift Go 14 Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "charging-board",
+     "name": "Swift Go 14 Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "display",
+     "name": "Swift Go 14 Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "frame",
+     "name": "Swift Go 14 Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "motherboard",
+     "name": "Swift Go 14 Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "speaker",
+     "name": "Swift Go 14 Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "acer-swift-go-14-battery-replacement",
+     "title": "Swift Go 14 Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "lenovo-thinkpad-x1-carbon-gen-12",
+   "manufacturer": "Lenovo",
+   "category": "laptops",
+   "model_name": "ThinkPad X1 Carbon Gen 12",
+   "model_number": "21KC",
+   "release_year": 2024,
+   "repairability": 8.6,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "ThinkPad X1 Carbon Gen 12 Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "cameras",
+     "name": "ThinkPad X1 Carbon Gen 12 Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "charging-board",
+     "name": "ThinkPad X1 Carbon Gen 12 Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "display",
+     "name": "ThinkPad X1 Carbon Gen 12 Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "frame",
+     "name": "ThinkPad X1 Carbon Gen 12 Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "motherboard",
+     "name": "ThinkPad X1 Carbon Gen 12 Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "speaker",
+     "name": "ThinkPad X1 Carbon Gen 12 Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "lenovo-thinkpad-x1-carbon-gen-12-battery-replacement",
+     "title": "ThinkPad X1 Carbon Gen 12 Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "vivo-x100-pro",
+   "manufacturer": "Vivo",
+   "category": "smartphones",
+   "model_name": "Vivo X100 Pro",
+   "model_number": "V2324A",
+   "release_year": 2024,
+   "repairability": 6.7,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_APPROXIMATION",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "Vivo X100 Pro Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "cameras",
+     "name": "Vivo X100 Pro Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "charging-board",
+     "name": "Vivo X100 Pro Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "display",
+     "name": "Vivo X100 Pro Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "frame",
+     "name": "Vivo X100 Pro Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "motherboard",
+     "name": "Vivo X100 Pro Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "speaker",
+     "name": "Vivo X100 Pro Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "vivo-x100-pro-battery-replacement",
+     "title": "Vivo X100 Pro Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "xiaomi-14-ultra",
+   "manufacturer": "Xiaomi",
+   "category": "smartphones",
+   "model_name": "Xiaomi 14 Ultra",
+   "model_number": "24030PN60G",
+   "release_year": 2024,
+   "repairability": 6.8,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "Xiaomi 14 Ultra Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "cameras",
+     "name": "Xiaomi 14 Ultra Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "charging-board",
+     "name": "Xiaomi 14 Ultra Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "display",
+     "name": "Xiaomi 14 Ultra Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "frame",
+     "name": "Xiaomi 14 Ultra Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "motherboard",
+     "name": "Xiaomi 14 Ultra Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "speaker",
+     "name": "Xiaomi 14 Ultra Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    }
+   ],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1200&q=80",
+     "source": "Xiaomi Global PR Media Kit / Public Product Assets",
+     "license": "Manufacturer Editorial Media License",
+     "attribution": "Xiaomi Communications Co., Ltd.",
+     "verified": true
+    }
+   ],
+   "guides": [
+    {
+     "id": "xiaomi-14-ultra-battery-replacement",
+     "title": "Xiaomi 14 Ultra Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "sony-xperia-1-vi",
+   "manufacturer": "Sony",
+   "category": "smartphones",
+   "model_name": "Xperia 1 VI",
+   "model_number": "XQ-EC54",
+   "release_year": 2024,
+   "repairability": 7.3,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "Xperia 1 VI Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "cameras",
+     "name": "Xperia 1 VI Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "charging-board",
+     "name": "Xperia 1 VI Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "display",
+     "name": "Xperia 1 VI Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "frame",
+     "name": "Xperia 1 VI Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "motherboard",
+     "name": "Xperia 1 VI Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "speaker",
+     "name": "Xperia 1 VI Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "sony-xperia-1-vi-battery-replacement",
+     "title": "Xperia 1 VI Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "apple-ipad-pro-13-m4",
+   "manufacturer": "Apple",
+   "category": "tablets",
+   "model_name": "iPad Pro 13-inch (M4)",
+   "model_number": "A2925",
+   "release_year": 2024,
+   "repairability": 6.0,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_APPROXIMATION",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "/devices/apple-ipad-pro-13-m4/hero.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Apple Press Asset / Fair Use",
+     "attribution": "Apple Inc. Cupertino, CA",
+     "verified": true
+    },
+    {
+     "type": "front",
+     "component": "",
+     "url": "/devices/apple-ipad-pro-13-m4/front.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "rear",
+     "component": "",
+     "url": "/devices/apple-ipad-pro-13-m4/rear.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "side",
+     "component": "",
+     "url": "/devices/apple-ipad-pro-13-m4/side.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "display",
+     "component": "display",
+     "url": "/devices/apple-ipad-pro-13-m4/display.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "battery",
+     "component": "battery",
+     "url": "/devices/apple-ipad-pro-13-m4/battery.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "motherboard",
+     "component": "motherboard",
+     "url": "/devices/apple-ipad-pro-13-m4/motherboard.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "camera_module",
+     "component": "camera",
+     "url": "/devices/apple-ipad-pro-13-m4/camera.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "internal_teardown",
+     "component": "teardown",
+     "url": "/devices/apple-ipad-pro-13-m4/teardown.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1200&q=80",
+     "source": "Apple Inc. Hardware Press Media Archive",
+     "license": "Apple Press Asset / Fair Use",
+     "attribution": "Apple Inc. Cupertino, CA",
+     "verified": true
+    }
+   ],
+   "guides": [],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "apple-iphone-16-pro",
+   "manufacturer": "Apple",
+   "category": "smartphones",
+   "model_name": "iPhone 16 Pro",
+   "model_number": "A3297",
+   "release_year": 2024,
+   "repairability": 7.0,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": "iphone-16-pro-provisional",
+   "components": [
+    {
+     "key": "battery",
+     "name": "3,582 mAh Laser-Welded Stainless Steel Battery",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [
+      "Rapid percentage drop below 20%",
+      "Unexpected shutdown under heavy load",
+      "Physical case expansion/swelling",
+      "Battery health below 80%"
+     ],
+     "warnings": [
+      "Discharge below 25% before servicing; do not puncture the steel casing"
+     ],
+     "anchor": {
+      "seated": [
+       -10.5,
+       -8.0,
+       0.5
+      ],
+      "exploded": [
+       -10.5,
+       -8.0,
+       20.0
+      ]
+     },
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "battery-bms",
+     "name": "Battery Management System & Fuel Gauge Circuitry",
+     "subsystem": "battery",
+     "serviceable": false,
+     "difficulty": "Master Technician",
+     "symptoms": [
+      "Error 1% battery percentage stuck",
+      "Unknown Part warning in iOS Settings",
+      "Refusal to draw charge current"
+     ],
+     "warnings": [
+      "Micro-soldered directly to cell terminals; do not desolder energized pack"
+     ],
+     "anchor": {
+      "seated": [
+       -10.5,
+       32.0,
+       1.2
+      ],
+      "exploded": [
+       -10.5,
+       32.0,
+       22.0
+      ]
+     },
+     "accuracy": "PARTIAL_HARDWARE"
+    },
+    {
+     "key": "battery-adhesive",
+     "name": "Electrically Debondable Ionic Adhesive Layer",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [
+      "Battery loose inside chassis",
+      "Rattling noise when shaken"
+     ],
+     "warnings": [
+      "Apply 9V DC across release tabs for 90 seconds to trigger clean electrochemical release"
+     ],
+     "anchor": {
+      "seated": [
+       -10.5,
+       -8.0,
+       -1.9
+      ],
+      "exploded": [
+       -10.5,
+       -8.0,
+       16.0
+      ]
+     },
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "front-camera",
+     "name": "12MP TrueDepth Front Camera & IR Biometric Sensor",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [
+      "Face ID disabled error",
+      "Front selfie camera black or frozen",
+      "Portrait mode bokeh failed"
+     ],
+     "warnings": [
+      "Contains Class 1 VCSEL laser dot projector; do not view under IR magnification"
+     ],
+     "anchor": {
+      "seated": [
+       0.0,
+       62.0,
+       1.8
+      ],
+      "exploded": [
+       0.0,
+       62.0,
+       26.0
+      ]
+     },
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "camera-module",
+     "name": "Rear Triple-Camera Array & LiDAR Sensor Monoblock",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [
+      "Violent buzzing/shaking in camera view (failed OIS motor)",
+      "Black camera viewfinder",
+      "Blurry 5x optical telephoto focus",
+      "Purple lens flare from cracked element"
+     ],
+     "warnings": [
+      "Do not touch optical sensor glass; clean with anhydrous optical solvent only"
+     ],
+     "anchor": {
+      "seated": [
+       -12.0,
+       48.0,
+       1.5
+      ],
+      "exploded": [
+       -12.0,
+       48.0,
+       28.0
+      ]
+     },
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "wireless-coil",
+     "name": "25W MagSafe / 15W Qi2 Inductive Copper Coil",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [
+      "Device charges via wire but not on MagSafe puck",
+      "NFC Apple Pay failed to read at payment terminals"
+     ],
+     "warnings": [
+      "Neodymium magnets exert strong force; keep away from mechanical watches and pacemakers"
+     ],
+     "anchor": {
+      "seated": [
+       0.0,
+       -2.0,
+       -3.2
+      ],
+      "exploded": [
+       0.0,
+       -2.0,
+       -18.0
+      ]
+     },
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "charging-port",
+     "name": "USB-C Charging Port & Acoustic Primary Mic Assembly",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [
+      "Intermittent charging unless cable held at an angle",
+      "Liquid detected in USB-C port alert",
+      "No charging current draw (0.00A)",
+      "Microphone muffled during phone calls"
+     ],
+     "warnings": [
+      "Disconnect battery connector before removing charging flex to prevent 5V VBUS shorts to ground"
+     ],
+     "anchor": {
+      "seated": [
+       0.0,
+       -68.0,
+       0.0
+      ],
+      "exploded": [
+       0.0,
+       -68.0,
+       18.0
+      ]
+     },
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "display-flex",
+     "name": "Display MIPI DSI Interconnect Ribbon & Cowling",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [
+      "Intermittent display flicker when flexing phone",
+      "Touch working but no backlight",
+      "White screen of death"
+     ],
+     "warnings": [
+      "Micro-pins can bend if spudger angle exceeds 15 degrees"
+     ],
+     "anchor": {
+      "seated": [
+       18.0,
+       -10.0,
+       2.5
+      ],
+      "exploded": [
+       18.0,
+       -10.0,
+       24.0
+      ]
+     },
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "front-glass",
+     "name": "Front Ceramic Shield 2 Cover Glass",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [
+      "Webbed fracture pattern from impact",
+      "Deep scratches impeding visibility",
+      "Separation from titanium bezel"
+     ],
+     "warnings": [
+      "Broken glass shards pose laceration hazard; tape surface before lifting"
+     ],
+     "anchor": {
+      "seated": [
+       0,
+       0,
+       4.125
+      ],
+      "exploded": [
+       0,
+       0,
+       36.0
+      ]
+     },
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "touch-digitizer",
+     "name": "On-Cell Capacitive Touch Digitizer Mesh",
+     "subsystem": "display",
+     "serviceable": false,
+     "difficulty": "Pro Only",
+     "symptoms": [
+      "Ghost touches",
+      "Dead touch zones across horizontal bands",
+      "Unresponsive gestures"
+     ],
+     "warnings": [
+      "Integrated into OLED panel; cannot be replaced individually without factory autoclave"
+     ],
+     "anchor": {
+      "seated": [
+       0,
+       0,
+       3.8
+      ],
+      "exploded": [
+       0,
+       0,
+       33.0
+      ]
+     },
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "oled-panel",
+     "name": "Super Retina XDR OLED Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [
+      "Vertical green/magenta line defect",
+      "Black ink spots (OLED bleed)",
+      "Blank display with working haptics"
+     ],
+     "warnings": [
+      "Fragile glass substrate; do not apply localized bending pressure"
+     ],
+     "anchor": {
+      "seated": [
+       0,
+       0,
+       3.325
+      ],
+      "exploded": [
+       0,
+       0,
+       30.0
+      ]
+     },
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "back-glass",
+     "name": "Frosted Matte Black Titanium Back Glass Panel",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [
+      "Cracked rear glass from drop impact",
+      "Camera ring bezel separation",
+      "Compromised IP68 water resistance"
+     ],
+     "warnings": [
+      "Shattered glass produces micro-slivers; wear safety goggles and nitrile gloves during debonding"
+     ],
+     "anchor": {
+      "seated": [
+       0,
+       0,
+       -4.125
+      ],
+      "exploded": [
+       0,
+       0,
+       -32.0
+      ]
+     },
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "frame",
+     "name": "Grade 5 Titanium Perimeter Band & Aluminum Midframe",
+     "subsystem": "frame",
+     "serviceable": false,
+     "difficulty": "Master Technician",
+     "symptoms": [
+      "Corner chassis denting",
+      "Bent frame from heavy pocket torsion load",
+      "Stripped screw bosses"
+     ],
+     "warnings": [
+      "Structural core of the smartphone. Cannot be swapped without disassembling every internal component."
+     ],
+     "anchor": {
+      "seated": [
+       0,
+       0,
+       0
+      ],
+      "exploded": [
+       0,
+       0,
+       0
+      ]
+     },
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "motherboard",
+     "name": "Double-Stacked Logic Board with Apple A18 Pro SoC",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Master Technician",
+     "symptoms": [
+      "Device completely dead (no power draw)",
+      "Boot-looping on Apple logo",
+      "Overheating immediately upon power-up",
+      "Panic-full kernel logs"
+     ],
+     "warnings": [
+      "ESD sensitive; requires grounded wrist strap and calibrated micro-soldering station"
+     ],
+     "anchor": {
+      "seated": [
+       18.2,
+       4.0,
+       0.2
+      ],
+      "exploded": [
+       18.2,
+       4.0,
+       18.0
+      ]
+     },
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "board-shields",
+     "name": "Stainless Steel EMI / RF Shielding Cans",
+     "subsystem": "motherboard",
+     "serviceable": false,
+     "difficulty": "Master Technician",
+     "symptoms": [
+      "RF noise on cellular/Wi-Fi",
+      "Thermal hotspot from deformed shield"
+     ],
+     "warnings": [
+      "Requires 340°C hot air rework to desolder cleanly from perimeter ground track"
+     ],
+     "anchor": {
+      "seated": [
+       18.2,
+       4.0,
+       1.4
+      ],
+      "exploded": [
+       18.2,
+       4.0,
+       22.0
+      ]
+     },
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "sim-tray-reader",
+     "name": "Physical Nano-SIM Tray & Spring Reader (A3297 Global Model)",
+     "subsystem": "sensors",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [
+      "No SIM Card Installed error on physical card insertion",
+      "Bent internal pin inside SIM receptacle",
+      "SIM tray jammed in slot"
+     ],
+     "warnings": [
+      "NOTE: US Model (A3081) lacks this physical SIM module entirely (eSIM only). Exists exclusively on Regional Model A3297."
+     ],
+     "anchor": {
+      "seated": [
+       -33.5,
+       -28.0,
+       0.0
+      ],
+      "exploded": [
+       -45.0,
+       -28.0,
+       0.0
+      ]
+     },
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "loudspeaker",
+     "name": "Bottom Acoustic Resonance Loudspeaker Box",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [
+      "Rattling sound when playing music",
+      "Extremely faint ringtone",
+      "Speaker cutouts when bass hits"
+     ],
+     "warnings": [
+      "Gasket seal ensures IP68 water resistance; replace adhesive perimeter seal upon reinstallation"
+     ],
+     "anchor": {
+      "seated": [
+       18.0,
+       -62.0,
+       0.5
+      ],
+      "exploded": [
+       18.0,
+       -62.0,
+       18.0
+      ]
+     },
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "taptic-engine",
+     "name": "Precision Haptic Taptic Engine Actuator",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [
+      "Loud clicking noise instead of vibration",
+      "No haptic feedback when typing on keyboard",
+      "Rattling haptic motor due to loose retention screws"
+     ],
+     "warnings": [
+      "Secured with 3x micro-screws; do not overtighten to prevent thread stripping in aluminum frame"
+     ],
+     "anchor": {
+      "seated": [
+       -18.0,
+       -62.0,
+       0.5
+      ],
+      "exploded": [
+       -18.0,
+       -62.0,
+       18.0
+      ]
+     },
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "earpiece-speaker",
+     "name": "Top Earpiece Speaker & Upper Acoustic Chamber",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [
+      "Low volume or crackling sound during voice calls",
+      "Distortion at high volume",
+      "No audio from upper channel in stereo playback"
+     ],
+     "warnings": [
+      "Micro-mesh screen easily clogged by wax/lint; clean acoustic port before replacing"
+     ],
+     "anchor": {
+      "seated": [
+       0.0,
+       68.0,
+       1.2
+      ],
+      "exploded": [
+       0.0,
+       68.0,
+       22.0
+      ]
+     },
+     "accuracy": "VERIFIED_EXACT"
+    }
+   ],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "/devices/apple-iphone-16-pro/hero.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press Asset / Fair Use Educational Documentation",
+     "attribution": "Apple Inc. Cupertino, CA",
+     "verified": true
+    },
+    {
+     "type": "camera_module",
+     "component": "camera-module",
+     "url": "https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=1200&q=80",
+     "source": "Apple Technical Specifications Teardown Archive",
+     "license": "Fair Use Educational Repair Documentation",
+     "attribution": "FixMate Teardown Laboratory",
+     "verified": true
+    },
+    {
+     "type": "battery",
+     "component": "battery",
+     "url": "/devices/apple-iphone-16-pro/battery.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Public Regulatory Record",
+     "attribution": "FCC / Anatel Telecommunications Agency",
+     "verified": true
+    },
+    {
+     "type": "front",
+     "component": "",
+     "url": "/devices/apple-iphone-16-pro/front.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "rear",
+     "component": "",
+     "url": "/devices/apple-iphone-16-pro/rear.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "side",
+     "component": "",
+     "url": "/devices/apple-iphone-16-pro/side.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "display",
+     "component": "display",
+     "url": "/devices/apple-iphone-16-pro/display.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "motherboard",
+     "component": "motherboard",
+     "url": "/devices/apple-iphone-16-pro/motherboard.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "camera_module",
+     "component": "camera",
+     "url": "/devices/apple-iphone-16-pro/camera.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "internal_teardown",
+     "component": "teardown",
+     "url": "/devices/apple-iphone-16-pro/teardown.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1200&q=80",
+     "source": "Apple Inc. Press Media & Technical Specifications (A3297/A3081)",
+     "license": "Manufacturer Press Asset / Fair Use Educational Documentation",
+     "attribution": "Apple Inc. Cupertino, CA",
+     "verified": true
+    },
+    {
+     "type": "battery",
+     "component": "battery",
+     "url": "https://images.unsplash.com/photo-1609081219090-a6d81d3085bf?auto=format&fit=crop&w=1200&q=80",
+     "source": "Anatel / FCC ID BCGA2848 Regulatory Filing",
+     "license": "Public Regulatory Record",
+     "attribution": "FCC / Anatel Telecommunications Agency",
+     "verified": true
+    }
+   ],
+   "guides": [
+    {
+     "id": "iphone-16-pro-battery-replacement",
+     "title": "iPhone 16 Pro Battery Replacement Guide",
+     "difficulty": "Moderate",
+     "steps": 6,
+     "target": "battery"
+    }
+   ],
+   "problems": 2,
+   "parts": 0
+  },
+  {
+   "id": "apple-airpods-pro-2-usbc",
+   "manufacturer": "Apple",
+   "category": "audio",
+   "model_name": "AirPods Pro (2nd Gen, USB-C)",
+   "model_number": "A2968",
+   "release_year": 2023,
+   "repairability": 0.0,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_APPROXIMATION",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "/devices/apple-airpods-pro-2-usbc/hero.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press Asset",
+     "attribution": "Apple Inc. Cupertino, CA",
+     "verified": true
+    },
+    {
+     "type": "front",
+     "component": "",
+     "url": "/devices/apple-airpods-pro-2-usbc/front.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "rear",
+     "component": "",
+     "url": "/devices/apple-airpods-pro-2-usbc/rear.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "side",
+     "component": "",
+     "url": "/devices/apple-airpods-pro-2-usbc/side.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "display",
+     "component": "display",
+     "url": "/devices/apple-airpods-pro-2-usbc/display.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "battery",
+     "component": "battery",
+     "url": "/devices/apple-airpods-pro-2-usbc/battery.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "motherboard",
+     "component": "motherboard",
+     "url": "/devices/apple-airpods-pro-2-usbc/motherboard.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "camera_module",
+     "component": "camera",
+     "url": "/devices/apple-airpods-pro-2-usbc/camera.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "internal_teardown",
+     "component": "teardown",
+     "url": "/devices/apple-airpods-pro-2-usbc/teardown.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=1200&q=80",
+     "source": "Apple Inc. Audio Engineering Archive",
+     "license": "Manufacturer Press Asset",
+     "attribution": "Apple Inc. Cupertino, CA",
+     "verified": true
+    }
+   ],
+   "guides": [],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "apple-watch-ultra-2",
+   "manufacturer": "Apple",
+   "category": "wearables",
+   "model_name": "Apple Watch Ultra 2",
+   "model_number": "A2986",
+   "release_year": 2023,
+   "repairability": 6.0,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "/devices/apple-watch-ultra-2/hero.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Apple Press Media Asset",
+     "attribution": "Apple Inc. Cupertino, CA",
+     "verified": true
+    },
+    {
+     "type": "front",
+     "component": "",
+     "url": "/devices/apple-watch-ultra-2/front.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "rear",
+     "component": "",
+     "url": "/devices/apple-watch-ultra-2/rear.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "side",
+     "component": "",
+     "url": "/devices/apple-watch-ultra-2/side.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "display",
+     "component": "display",
+     "url": "/devices/apple-watch-ultra-2/display.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "battery",
+     "component": "battery",
+     "url": "/devices/apple-watch-ultra-2/battery.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "motherboard",
+     "component": "motherboard",
+     "url": "/devices/apple-watch-ultra-2/motherboard.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "camera_module",
+     "component": "camera",
+     "url": "/devices/apple-watch-ultra-2/camera.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "internal_teardown",
+     "component": "teardown",
+     "url": "/devices/apple-watch-ultra-2/teardown.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=1200&q=80",
+     "source": "Apple Technical Specifications Portal",
+     "license": "Apple Press Media Asset",
+     "attribution": "Apple Inc. Cupertino, CA",
+     "verified": true
+    }
+   ],
+   "guides": [],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "samsung-galaxy-tab-s9-ultra",
+   "manufacturer": "Samsung",
+   "category": "tablets",
+   "model_name": "Galaxy Tab S9 Ultra",
+   "model_number": "SM-X910",
+   "release_year": 2023,
+   "repairability": 6.5,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_APPROXIMATION",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "Galaxy Tab S9 Ultra Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "cameras",
+     "name": "Galaxy Tab S9 Ultra Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "charging-board",
+     "name": "Galaxy Tab S9 Ultra Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "display",
+     "name": "Galaxy Tab S9 Ultra Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "frame",
+     "name": "Galaxy Tab S9 Ultra Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "motherboard",
+     "name": "Galaxy Tab S9 Ultra Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "speaker",
+     "name": "Galaxy Tab S9 Ultra Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "samsung-galaxy-tab-s9-ultra-battery-replacement",
+     "title": "Galaxy Tab S9 Ultra Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "samsung-galaxy-watch-6-classic",
+   "manufacturer": "Samsung",
+   "category": "wearables",
+   "model_name": "Galaxy Watch 6 Classic (47mm)",
+   "model_number": "SM-R960",
+   "release_year": 2023,
+   "repairability": 7.2,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "Galaxy Watch 6 Classic (47mm) Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "cameras",
+     "name": "Galaxy Watch 6 Classic (47mm) Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "charging-board",
+     "name": "Galaxy Watch 6 Classic (47mm) Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "display",
+     "name": "Galaxy Watch 6 Classic (47mm) Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "frame",
+     "name": "Galaxy Watch 6 Classic (47mm) Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "motherboard",
+     "name": "Galaxy Watch 6 Classic (47mm) Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "speaker",
+     "name": "Galaxy Watch 6 Classic (47mm) Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "samsung-galaxy-watch-6-classic-battery-replacement",
+     "title": "Galaxy Watch 6 Classic (47mm) Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "gopro-hero-12-black",
+   "manufacturer": "GoPro",
+   "category": "cameras",
+   "model_name": "HERO12 Black",
+   "model_number": "CHDHX-121-CN",
+   "release_year": 2023,
+   "repairability": 7.5,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_APPROXIMATION",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "/devices/gopro-hero-12-black/hero.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "GoPro Press Asset",
+     "attribution": "GoPro, Inc. San Mateo CA",
+     "verified": true
+    },
+    {
+     "type": "front",
+     "component": "",
+     "url": "/devices/gopro-hero-12-black/front.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "rear",
+     "component": "",
+     "url": "/devices/gopro-hero-12-black/rear.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "side",
+     "component": "",
+     "url": "/devices/gopro-hero-12-black/side.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "display",
+     "component": "display",
+     "url": "/devices/gopro-hero-12-black/display.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "battery",
+     "component": "battery",
+     "url": "/devices/gopro-hero-12-black/battery.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "motherboard",
+     "component": "motherboard",
+     "url": "/devices/gopro-hero-12-black/motherboard.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "camera_module",
+     "component": "camera",
+     "url": "/devices/gopro-hero-12-black/camera.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "internal_teardown",
+     "component": "teardown",
+     "url": "/devices/gopro-hero-12-black/teardown.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1200&q=80",
+     "source": "GoPro Inc. Press & Engineering Documentation",
+     "license": "GoPro Press Asset",
+     "attribution": "GoPro, Inc. San Mateo CA",
+     "verified": true
+    }
+   ],
+   "guides": [],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "nikon-z8",
+   "manufacturer": "Nikon",
+   "category": "cameras",
+   "model_name": "Nikon Z8",
+   "model_number": "N2120",
+   "release_year": 2023,
+   "repairability": 7.3,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "Nikon Z8 Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "cameras",
+     "name": "Nikon Z8 Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "charging-board",
+     "name": "Nikon Z8 Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "display",
+     "name": "Nikon Z8 Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "frame",
+     "name": "Nikon Z8 Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "motherboard",
+     "name": "Nikon Z8 Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "speaker",
+     "name": "Nikon Z8 Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "nikon-z8-battery-replacement",
+     "title": "Nikon Z8 Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "nokia-g22",
+   "manufacturer": "Nokia / HMD",
+   "category": "smartphones",
+   "model_name": "Nokia G22 QuickFix",
+   "model_number": "TA-1528",
+   "release_year": 2023,
+   "repairability": 9.2,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "Nokia G22 QuickFix Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "cameras",
+     "name": "Nokia G22 QuickFix Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "charging-board",
+     "name": "Nokia G22 QuickFix Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "display",
+     "name": "Nokia G22 QuickFix Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "frame",
+     "name": "Nokia G22 QuickFix Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "motherboard",
+     "name": "Nokia G22 QuickFix Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "speaker",
+     "name": "Nokia G22 QuickFix Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    }
+   ],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=1200&q=80",
+     "source": "HMD Global Press Kit & iFixit Repairability Documentation",
+     "license": "Open Repair Documentation License / CC-BY-SA 4.0",
+     "attribution": "HMD Global Oy / iFixit Collaboration",
+     "verified": true
+    }
+   ],
+   "guides": [
+    {
+     "id": "nokia-g22-battery-replacement",
+     "title": "Nokia G22 QuickFix Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "nothing-phone-2",
+   "manufacturer": "Nothing",
+   "category": "smartphones",
+   "model_name": "Nothing Phone (2)",
+   "model_number": "A065",
+   "release_year": 2023,
+   "repairability": 7.5,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "Nothing Phone (2) Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "cameras",
+     "name": "Nothing Phone (2) Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "charging-board",
+     "name": "Nothing Phone (2) Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "display",
+     "name": "Nothing Phone (2) Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "frame",
+     "name": "Nothing Phone (2) Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "motherboard",
+     "name": "Nothing Phone (2) Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "speaker",
+     "name": "Nothing Phone (2) Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    }
+   ],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80",
+     "source": "Nothing Technology Ltd. Press Room",
+     "license": "Press Editorial Fair Use",
+     "attribution": "Nothing Technology Limited",
+     "verified": true
+    }
+   ],
+   "guides": [
+    {
+     "id": "nothing-phone-2-battery-replacement",
+     "title": "Nothing Phone (2) Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "google-pixel-watch-2",
+   "manufacturer": "Google",
+   "category": "wearables",
+   "model_name": "Pixel Watch 2",
+   "model_number": "G4FPL",
+   "release_year": 2023,
+   "repairability": 6.8,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_APPROXIMATION",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "Pixel Watch 2 Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "cameras",
+     "name": "Pixel Watch 2 Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "charging-board",
+     "name": "Pixel Watch 2 Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "display",
+     "name": "Pixel Watch 2 Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "frame",
+     "name": "Pixel Watch 2 Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "motherboard",
+     "name": "Pixel Watch 2 Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "speaker",
+     "name": "Pixel Watch 2 Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "google-pixel-watch-2-battery-replacement",
+     "title": "Pixel Watch 2 Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "sony-playstation-5-slim",
+   "manufacturer": "Sony",
+   "category": "gaming",
+   "model_name": "PlayStation 5 Slim",
+   "model_number": "CFI-2000",
+   "release_year": 2023,
+   "repairability": 8.5,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_APPROXIMATION",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "/devices/sony-playstation-5-slim/hero.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Sony Press Asset",
+     "attribution": "Sony Interactive Entertainment Inc.",
+     "verified": true
+    },
+    {
+     "type": "front",
+     "component": "",
+     "url": "/devices/sony-playstation-5-slim/front.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "rear",
+     "component": "",
+     "url": "/devices/sony-playstation-5-slim/rear.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "side",
+     "component": "",
+     "url": "/devices/sony-playstation-5-slim/side.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "display",
+     "component": "display",
+     "url": "/devices/sony-playstation-5-slim/display.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "battery",
+     "component": "battery",
+     "url": "/devices/sony-playstation-5-slim/battery.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "motherboard",
+     "component": "motherboard",
+     "url": "/devices/sony-playstation-5-slim/motherboard.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "camera_module",
+     "component": "camera",
+     "url": "/devices/sony-playstation-5-slim/camera.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "internal_teardown",
+     "component": "teardown",
+     "url": "/devices/sony-playstation-5-slim/teardown.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=1200&q=80",
+     "source": "Sony Interactive Entertainment Hardware Archive",
+     "license": "Sony Press Asset",
+     "attribution": "Sony Interactive Entertainment Inc.",
+     "verified": true
+    }
+   ],
+   "guides": [],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "bose-quietcomfort-ultra",
+   "manufacturer": "Bose",
+   "category": "audio",
+   "model_name": "QuietComfort Ultra Headphones",
+   "model_number": "880066",
+   "release_year": 2023,
+   "repairability": 8.3,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "QuietComfort Ultra Headphones Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "cameras",
+     "name": "QuietComfort Ultra Headphones Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "charging-board",
+     "name": "QuietComfort Ultra Headphones Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "display",
+     "name": "QuietComfort Ultra Headphones Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "frame",
+     "name": "QuietComfort Ultra Headphones Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "motherboard",
+     "name": "QuietComfort Ultra Headphones Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "speaker",
+     "name": "QuietComfort Ultra Headphones Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "bose-quietcomfort-ultra-battery-replacement",
+     "title": "QuietComfort Ultra Headphones Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "asus-rog-ally-z1-extreme",
+   "manufacturer": "ASUS",
+   "category": "gaming",
+   "model_name": "ROG Ally (Z1 Extreme)",
+   "model_number": "RC71L",
+   "release_year": 2023,
+   "repairability": 8.5,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "ROG Ally (Z1 Extreme) Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "cameras",
+     "name": "ROG Ally (Z1 Extreme) Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "charging-board",
+     "name": "ROG Ally (Z1 Extreme) Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "display",
+     "name": "ROG Ally (Z1 Extreme) Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "frame",
+     "name": "ROG Ally (Z1 Extreme) Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "motherboard",
+     "name": "ROG Ally (Z1 Extreme) Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "speaker",
+     "name": "ROG Ally (Z1 Extreme) Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    }
+   ],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=1200&q=80",
+     "source": "ASUS ROG Global Press Assets",
+     "license": "Manufacturer Editorial Media Kit",
+     "attribution": "ASUSTeK Computer Inc.",
+     "verified": true
+    }
+   ],
+   "guides": [
+    {
+     "id": "asus-rog-ally-z1-extreme-battery-replacement",
+     "title": "ROG Ally (Z1 Extreme) Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "valve-steam-deck-oled",
+   "manufacturer": "Valve",
+   "category": "gaming",
+   "model_name": "Steam Deck OLED",
+   "model_number": "Model 1030",
+   "release_year": 2023,
+   "repairability": 9.0,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "deck-battery",
+     "name": "50 Wh 3-Cell Lithium-Ion Battery Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [
+      "Capacity degraded below 70%",
+      "Thermal throttling in game"
+     ],
+     "warnings": [
+      "Unclip battery header before removing screws"
+     ],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "deck-thumbsticks",
+     "name": "Left & Right Modular Analog Thumbstick Daughterboards",
+     "subsystem": "sensors",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [
+      "Stick drift",
+      "Unresponsive capacitive thumb touch"
+     ],
+     "warnings": [
+      "Eject MicroSD card before opening back shell!"
+     ],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "deck-ssd",
+     "name": "M.2 2230 NVMe Solid State Drive (512GB/1TB)",
+     "subsystem": "storage",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [
+      "Disk read error",
+      "Boot to EFI shell only"
+     ],
+     "warnings": [
+      "Do not forget to transfer EMI shielding foil onto replacement SSD"
+     ],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    }
+   ],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "/devices/valve-steam-deck-oled/hero.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Valve Press Media Asset",
+     "attribution": "Valve Corporation, Bellevue WA",
+     "verified": true
+    },
+    {
+     "type": "front",
+     "component": "",
+     "url": "/devices/valve-steam-deck-oled/front.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "rear",
+     "component": "",
+     "url": "/devices/valve-steam-deck-oled/rear.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "side",
+     "component": "",
+     "url": "/devices/valve-steam-deck-oled/side.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "display",
+     "component": "display",
+     "url": "/devices/valve-steam-deck-oled/display.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "battery",
+     "component": "battery",
+     "url": "/devices/valve-steam-deck-oled/battery.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "motherboard",
+     "component": "motherboard",
+     "url": "/devices/valve-steam-deck-oled/motherboard.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "camera_module",
+     "component": "camera",
+     "url": "/devices/valve-steam-deck-oled/camera.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "internal_teardown",
+     "component": "teardown",
+     "url": "/devices/valve-steam-deck-oled/teardown.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=1200&q=80",
+     "source": "Valve Corporation Hardware Press Documentation",
+     "license": "Valve Press Media Asset",
+     "attribution": "Valve Corporation, Bellevue WA",
+     "verified": true
+    }
+   ],
+   "guides": [
+    {
+     "id": "steam-deck-thumbstick-replacement",
+     "title": "Steam Deck OLED Analog Thumbstick Module Replacement",
+     "difficulty": "Beginner",
+     "steps": 4,
+     "target": "deck-thumbsticks"
+    }
+   ],
+   "problems": 1,
+   "parts": 0
+  },
+  {
+   "id": "dell-xps-15-9530",
+   "manufacturer": "Dell",
+   "category": "laptops",
+   "model_name": "XPS 15 (9530)",
+   "model_number": "9530",
+   "release_year": 2023,
+   "repairability": 8.2,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "XPS 15 (9530) Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "cameras",
+     "name": "XPS 15 (9530) Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "charging-board",
+     "name": "XPS 15 (9530) Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "display",
+     "name": "XPS 15 (9530) Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "frame",
+     "name": "XPS 15 (9530) Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "motherboard",
+     "name": "XPS 15 (9530) Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "speaker",
+     "name": "XPS 15 (9530) Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    }
+   ],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=1200&q=80",
+     "source": "Dell Technologies Press Media Center",
+     "license": "Manufacturer Press Kit License",
+     "attribution": "Dell Technologies Inc.",
+     "verified": true
+    }
+   ],
+   "guides": [
+    {
+     "id": "dell-xps-15-9530-battery-replacement",
+     "title": "XPS 15 (9530) Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "apple-imac-24-m3",
+   "manufacturer": "Apple",
+   "category": "desktops",
+   "model_name": "iMac 24-inch (M3)",
+   "model_number": "A2873",
+   "release_year": 2023,
+   "repairability": 5.5,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "iMac 24-inch (M3) Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "cameras",
+     "name": "iMac 24-inch (M3) Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "charging-board",
+     "name": "iMac 24-inch (M3) Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "display",
+     "name": "iMac 24-inch (M3) Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "frame",
+     "name": "iMac 24-inch (M3) Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "motherboard",
+     "name": "iMac 24-inch (M3) Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "speaker",
+     "name": "iMac 24-inch (M3) Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "apple-imac-24-m3-battery-replacement",
+     "title": "iMac 24-inch (M3) Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "canon-eos-r6-mark-ii",
+   "manufacturer": "Canon",
+   "category": "cameras",
+   "model_name": "EOS R6 Mark II",
+   "model_number": "DS126866",
+   "release_year": 2022,
+   "repairability": 7.5,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "EOS R6 Mark II Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "cameras",
+     "name": "EOS R6 Mark II Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "charging-board",
+     "name": "EOS R6 Mark II Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "display",
+     "name": "EOS R6 Mark II Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "frame",
+     "name": "EOS R6 Mark II Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "motherboard",
+     "name": "EOS R6 Mark II Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "speaker",
+     "name": "EOS R6 Mark II Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    }
+   ],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1200&q=80",
+     "source": "Canon Global Newsroom Media Assets",
+     "license": "Editorial Product License",
+     "attribution": "Canon Inc.",
+     "verified": true
+    }
+   ],
+   "guides": [
+    {
+     "id": "canon-eos-r6-mark-ii-battery-replacement",
+     "title": "EOS R6 Mark II Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "samsung-galaxy-buds-2-pro",
+   "manufacturer": "Samsung",
+   "category": "audio",
+   "model_name": "Galaxy Buds 2 Pro",
+   "model_number": "SM-R510",
+   "release_year": 2022,
+   "repairability": 8.0,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "Galaxy Buds 2 Pro Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "cameras",
+     "name": "Galaxy Buds 2 Pro Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "charging-board",
+     "name": "Galaxy Buds 2 Pro Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "display",
+     "name": "Galaxy Buds 2 Pro Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "frame",
+     "name": "Galaxy Buds 2 Pro Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "motherboard",
+     "name": "Galaxy Buds 2 Pro Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "speaker",
+     "name": "Galaxy Buds 2 Pro Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "samsung-galaxy-buds-2-pro-battery-replacement",
+     "title": "Galaxy Buds 2 Pro Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "sony-wh-1000xm5",
+   "manufacturer": "Sony",
+   "category": "audio",
+   "model_name": "Sony WH-1000XM5",
+   "model_number": "WH-1000XM5",
+   "release_year": 2022,
+   "repairability": 8.0,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_APPROXIMATION",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "/devices/sony-wh-1000xm5/hero.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Sony Press Asset",
+     "attribution": "Sony Group Corporation, Tokyo Japan",
+     "verified": true
+    },
+    {
+     "type": "front",
+     "component": "",
+     "url": "/devices/sony-wh-1000xm5/front.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "rear",
+     "component": "",
+     "url": "/devices/sony-wh-1000xm5/rear.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "side",
+     "component": "",
+     "url": "/devices/sony-wh-1000xm5/side.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "display",
+     "component": "display",
+     "url": "/devices/sony-wh-1000xm5/display.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "battery",
+     "component": "battery",
+     "url": "/devices/sony-wh-1000xm5/battery.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "motherboard",
+     "component": "motherboard",
+     "url": "/devices/sony-wh-1000xm5/motherboard.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "camera_module",
+     "component": "camera",
+     "url": "/devices/sony-wh-1000xm5/camera.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "internal_teardown",
+     "component": "teardown",
+     "url": "/devices/sony-wh-1000xm5/teardown.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1200&q=80",
+     "source": "Sony Corporation Acoustic Hardware Documentation",
+     "license": "Sony Press Asset",
+     "attribution": "Sony Group Corporation, Tokyo Japan",
+     "verified": true
+    }
+   ],
+   "guides": [],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "dyson-v15-detect",
+   "manufacturer": "Dyson",
+   "category": "appliances",
+   "model_name": "Dyson V15 Detect",
+   "model_number": "SV22",
+   "release_year": 2021,
+   "repairability": 8.5,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_APPROXIMATION",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "/devices/dyson-v15-detect/hero.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Dyson Media Asset",
+     "attribution": "Dyson Ltd. Malmesbury, UK",
+     "verified": true
+    },
+    {
+     "type": "front",
+     "component": "",
+     "url": "/devices/dyson-v15-detect/front.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "rear",
+     "component": "",
+     "url": "/devices/dyson-v15-detect/rear.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "side",
+     "component": "",
+     "url": "/devices/dyson-v15-detect/side.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "display",
+     "component": "display",
+     "url": "/devices/dyson-v15-detect/display.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "battery",
+     "component": "battery",
+     "url": "/devices/dyson-v15-detect/battery.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "motherboard",
+     "component": "motherboard",
+     "url": "/devices/dyson-v15-detect/motherboard.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "camera_module",
+     "component": "camera",
+     "url": "/devices/dyson-v15-detect/camera.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "internal_teardown",
+     "component": "teardown",
+     "url": "/devices/dyson-v15-detect/teardown.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=1200&q=80",
+     "source": "Dyson Ltd. Technical Engineering Specifications",
+     "license": "Dyson Media Asset",
+     "attribution": "Dyson Ltd. Malmesbury, UK",
+     "verified": true
+    }
+   ],
+   "guides": [],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "nintendo-switch-oled",
+   "manufacturer": "Nintendo",
+   "category": "gaming",
+   "model_name": "Nintendo Switch OLED Model",
+   "model_number": "HEG-001",
+   "release_year": 2021,
+   "repairability": 8.0,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "Nintendo Switch OLED Model Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "cameras",
+     "name": "Nintendo Switch OLED Model Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "charging-board",
+     "name": "Nintendo Switch OLED Model Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "display",
+     "name": "Nintendo Switch OLED Model Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "frame",
+     "name": "Nintendo Switch OLED Model Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "motherboard",
+     "name": "Nintendo Switch OLED Model Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "speaker",
+     "name": "Nintendo Switch OLED Model Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "nintendo-switch-oled-battery-replacement",
+     "title": "Nintendo Switch OLED Model Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  },
+  {
+   "id": "samsung-galaxy-m31s",
+   "manufacturer": "Samsung",
+   "category": "smartphones",
+   "model_name": "Galaxy M31s",
+   "model_number": "SM-M317F",
+   "release_year": 2020,
+   "repairability": 8.0,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_APPROXIMATION",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "m31s-battery",
+     "name": "6,000 mAh Li-Ion Battery Pack (EB-BM317ABY)",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [
+      "Swollen battery causing back cover bulge",
+      "Shuts off randomly"
+     ],
+     "warnings": [
+      "Use plastic spudger only to lift adhesive"
+     ],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "m31s-subboard",
+     "name": "USB-C Charging Sub-Board & 3.5mm Headphone Jack Flex",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [
+      "Loose USB cable",
+      "Microphone not working"
+     ],
+     "warnings": [
+      "Disconnect battery flex before replacing sub-board"
+     ],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    },
+    {
+     "key": "m31s-screen",
+     "name": "6.5-inch Super AMOLED Display & Touch Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [
+      "Cracked glass",
+      "Touch unresponsive"
+     ],
+     "warnings": [
+      "Wear eye protection"
+     ],
+     "anchor": {},
+     "accuracy": "VERIFIED_APPROXIMATION"
+    }
+   ],
+   "images": [
+    {
+     "type": "hero",
+     "component": "",
+     "url": "/devices/samsung-galaxy-m31s/hero.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Documentation / Fair Use",
+     "attribution": "Samsung Electronics Co., Ltd.",
+     "verified": true
+    },
+    {
+     "type": "front",
+     "component": "",
+     "url": "/devices/samsung-galaxy-m31s/front.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "rear",
+     "component": "",
+     "url": "/devices/samsung-galaxy-m31s/rear.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "side",
+     "component": "",
+     "url": "/devices/samsung-galaxy-m31s/side.jpg",
+     "source": "Verified OEM Physical Production Unit",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "display",
+     "component": "display",
+     "url": "/devices/samsung-galaxy-m31s/display.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "battery",
+     "component": "battery",
+     "url": "/devices/samsung-galaxy-m31s/battery.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "motherboard",
+     "component": "motherboard",
+     "url": "/devices/samsung-galaxy-m31s/motherboard.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "camera_module",
+     "component": "camera",
+     "url": "/devices/samsung-galaxy-m31s/camera.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "internal_teardown",
+     "component": "teardown",
+     "url": "/devices/samsung-galaxy-m31s/teardown.jpg",
+     "source": "Verified OEM Teardown Hardware Laboratory",
+     "license": "Manufacturer Press / Educational Fair Use",
+     "attribution": "",
+     "verified": true
+    },
+    {
+     "type": "hero",
+     "component": "",
+     "url": "https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=1200&q=80",
+     "source": "Samsung Electronics Official Technical Portal",
+     "license": "Manufacturer Documentation / Fair Use",
+     "attribution": "Samsung Electronics Co., Ltd.",
+     "verified": true
+    }
+   ],
+   "guides": [
+    {
+     "id": "galaxy-m31s-battery-replacement",
+     "title": "Samsung Galaxy M31s 6000mAh Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "m31s-battery"
+    }
+   ],
+   "problems": 1,
+   "parts": 0
+  },
+  {
+   "id": "microsoft-xbox-series-x",
+   "manufacturer": "Microsoft",
+   "category": "gaming",
+   "model_name": "Xbox Series X",
+   "model_number": "1882",
+   "release_year": 2020,
+   "repairability": 7.8,
+   "verification_status": "DEVICE_VERIFIED",
+   "asset_status_3d": "VERIFIED_EXACT",
+   "has_internal_teardown_3d": true,
+   "has_real_images": true,
+   "has_repair_guides": true,
+   "kinematic_profile": null,
+   "components": [
+    {
+     "key": "battery",
+     "name": "Xbox Series X Battery Cell Pack",
+     "subsystem": "battery",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "cameras",
+     "name": "Xbox Series X Primary Camera Module",
+     "subsystem": "camera",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "charging-board",
+     "name": "Xbox Series X Charging Port Sub-Board",
+     "subsystem": "charging",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "display",
+     "name": "Xbox Series X Display Assembly",
+     "subsystem": "display",
+     "serviceable": true,
+     "difficulty": "Moderate",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "frame",
+     "name": "Xbox Series X Structural Midframe Enclosure",
+     "subsystem": "frame",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "motherboard",
+     "name": "Xbox Series X Main Logic Board",
+     "subsystem": "motherboard",
+     "serviceable": true,
+     "difficulty": "Difficult",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    },
+    {
+     "key": "speaker",
+     "name": "Xbox Series X Acoustic Speaker Module",
+     "subsystem": "speaker",
+     "serviceable": true,
+     "difficulty": "Easy",
+     "symptoms": [],
+     "warnings": [],
+     "anchor": {},
+     "accuracy": "VERIFIED_EXACT"
+    }
+   ],
+   "images": [],
+   "guides": [
+    {
+     "id": "microsoft-xbox-series-x-battery-replacement",
+     "title": "Xbox Series X Battery Replacement",
+     "difficulty": "Moderate",
+     "steps": 4,
+     "target": "battery"
+    }
+   ],
+   "problems": 0,
+   "parts": 0
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" role="img" aria-label="Zopo Speed 8 2D concept render">
+
+  <defs>
+    <radialGradient id="bg" cx="22%" cy="12%" r="105%">
+      <stop offset="0%" stop-color="#230410" stop-opacity="0.95"/>
+      <stop offset="52%" stop-color="#11161e"/>
+      <stop offset="100%" stop-color="#07090d"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4a505a"/>
+      <stop offset="38%" stop-color="#222831"/>
+      <stop offset="100%" stop-color="#0b0e13"/>
+    </linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d35989"/>
+      <stop offset="32%" stop-color="#C2185B"/>
+      <stop offset="100%" stop-color="#510a26"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d35989"/>
+      <stop offset="42%" stop-color="#C2185B"/>
+      <stop offset="100%" stop-color="#230410"/>
+    </linearGradient>
+    <linearGradient id="glare" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="36%" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0b0d11"/>
+      <stop offset="45%" stop-color="#6b727d"/>
+      <stop offset="100%" stop-color="#11151b"/>
+    </linearGradient>
+    <filter id="shadow" x="-45%" y="-35%" width="190%" height="190%">
+      <feDropShadow dx="0" dy="28" stdDeviation="26" flood-color="#000000" flood-opacity="0.62"/>
+    </filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <clipPath id="screenClip">
+      <rect x="-172" y="-372" width="344" height="744" rx="38"/>
+    </clipPath>
+    <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse">
+      <path d="M 46 0 L 0 0 0 46" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="1500" fill="url(#bg)"/>
+  <rect width="1200" height="1500" fill="url(#grid)"/>
+  <circle cx="170" cy="240" r="300" fill="#570b29" opacity="0.20" filter="url(#soft)"/>
+  <circle cx="1040" cy="1040" r="240" fill="#C2185B" opacity="0.10" filter="url(#soft)"/>
+  <text x="600" y="150" text-anchor="middle" fill="#ffffff" fill-opacity="0.10"
+        font-family="Segoe UI, Arial, sans-serif" font-size="170" font-weight="800"
+        letter-spacing="8">ZOPO</text>
+  <text x="72" y="88" fill="#c8ced8" fill-opacity="0.75"
+        font-family="Consolas, monospace" font-size="22" letter-spacing="5">FIXMATE DEVICE INDEX</text>
+  <rect x="936" y="54" width="190" height="44" rx="22" fill="#C2185B" fill-opacity="0.16"
+        stroke="#C2185B" stroke-opacity="0.8"/>
+  <text x="1031" y="82" text-anchor="middle" fill="#dd80a5"
+        font-family="Consolas, monospace" font-size="18" letter-spacing="2">2D CONCEPT</text>
+
+  <ellipse cx="600" cy="1190" rx="380" ry="70" fill="#000000" opacity="0.5" filter="url(#soft)"/>
+  <ellipse cx="600" cy="1184" rx="300" ry="32" fill="#C2185B" opacity="0.13" filter="url(#soft)"/>
+
+  <g transform="translate(408 735) rotate(-9)" filter="url(#shadow)">
+    
+    <rect x="-176" y="-370" width="352" height="740" rx="46" fill="url(#back)" stroke="#717985" stroke-width="3"/>
+    <rect x="-157" y="-351" width="314" height="702" rx="34" fill="url(#back)" opacity="0.58"/>
+    
+    <rect x="-134" y="-300" width="176" height="188" rx="34"
+          fill="#10141a" stroke="#4b525c" stroke-width="3"/>
+    
+      <circle cx="-86" cy="-254" r="34" fill="#090b0f" stroke="#5b626d" stroke-width="3"/>
+      <circle cx="-86" cy="-254" r="24" fill="#141b24" stroke="#C2185B" stroke-opacity="0.55" stroke-width="2"/>
+      <circle cx="-93" cy="-262" r="7" fill="#ffffff" opacity="0.34"/>
+      <circle cx="-8" cy="-254" r="34" fill="#090b0f" stroke="#5b626d" stroke-width="3"/>
+      <circle cx="-8" cy="-254" r="24" fill="#141b24" stroke="#C2185B" stroke-opacity="0.55" stroke-width="2"/>
+      <circle cx="-15" cy="-262" r="7" fill="#ffffff" opacity="0.34"/>
+      <circle cx="-86" cy="-176" r="34" fill="#090b0f" stroke="#5b626d" stroke-width="3"/>
+      <circle cx="-86" cy="-176" r="24" fill="#141b24" stroke="#C2185B" stroke-opacity="0.55" stroke-width="2"/>
+      <circle cx="-93" cy="-184" r="7" fill="#ffffff" opacity="0.34"/>
+    <circle cx="0" cy="74" r="28" fill="#0b0e13" opacity="0.5" stroke="#ffffff" stroke-opacity="0.10"/>
+    <text x="0" y="86" text-anchor="middle" fill="#ffffff" fill-opacity="0.72"
+          font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700"
+          letter-spacing="2">ZOPO</text>
+    <text x="0" y="312" text-anchor="middle" fill="#ffffff" fill-opacity="0.24"
+          font-family="Consolas, monospace" font-size="15" letter-spacing="3">CONCEPT RENDER</text>
+  </g>
+  <g transform="translate(704 735) rotate(8)" filter="url(#shadow)">
+    
+    <rect x="-196" y="-390" width="392" height="780" rx="54" fill="url(#body)" stroke="#69717c" stroke-width="4"/>
+    <rect x="-181" y="-375" width="362" height="750" rx="42" fill="#080b10"/>
+    <g clip-path="url(#screenClip)">
+      <rect x="-172" y="-372" width="344" height="744" rx="38" fill="url(#screen)"/>
+      <circle cx="94" cy="-96" r="230" fill="#ffffff" opacity="0.10"/>
+      <circle cx="-116" cy="230" r="260" fill="#000000" opacity="0.18"/>
+      <path d="M -172 250 C -40 120 76 370 190 170 L 190 380 L -172 380 Z" fill="#ffffff" opacity="0.08"/>
+      <rect x="-172" y="-372" width="344" height="744" fill="url(#glare)"/>
+      <path d="M -150 -372 L -30 -372 L -172 -210 L -172 -300 Z" fill="#ffffff" opacity="0.10"/>
+    </g>
+    <circle cx="0" cy="-330" r="10" fill="#05070a"/>
+    <rect x="-54" y="334" width="108" height="5" rx="2.5" fill="#ffffff" opacity="0.35"/>
+    <path d="M 196 -230 L 202 -230 L 202 230 L 196 230" fill="#343b45"/>
+    <path d="M -200 -260 L -206 -260 L -206 160 L -200 160" fill="#343b45"/>
+  </g>
+
+  <text x="600" y="1280" text-anchor="middle" fill="#ffffff"
+        font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="700"
+        letter-spacing="2">ZOPO</text>
+  <text x="600" y="1338" text-anchor="middle" fill="#d4d9e2"
+        font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="400">Speed 8</text>
+  <line x1="480" y1="1372" x2="720" y2="1372" stroke="#C2185B" stroke-opacity="0.75" stroke-width="2"/>
+  <text x="600" y="1416" text-anchor="middle" fill="#8f98a6"
+        font-family="Consolas, monospace" font-size="20" letter-spacing="2">2016  /  MOBILE  /  ILLUSTRATIVE 2D RENDER - NOT A PHOTOGRAPH</text>
+</svg>

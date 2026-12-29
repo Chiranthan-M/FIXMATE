@@ -1,0 +1,83 @@
+{
+  "device": "apple-iphone-15",
+  "source": "Apple Support — iPhone 15 service documentation",
+  "publisher": "Apple Inc.",
+  "manual": "https://support.apple.com/en-us/104900",
+  "internal_view": {
+    "file": "internal_view.jpg",
+    "page": "https://support.apple.com/en-us/104901",
+    "asset": "https://cdsassets.apple.com/live/SZLF0YNV/service-documentation/ssr/iphone-15-d37/104901-internal-view/TP2226_Internal_View_V2_1X.jpg"
+  },
+  "battery_service": {
+    "page": "https://support.apple.com/en-us/104907",
+    "base": "https://cdsassets.apple.com/live/SZLF0YNV/service-documentation/ssr/iphone-15-d37/104907-battery/",
+    "files": [
+      "battery.jpg",
+      "battery_removal.jpg",
+      "battery_install.jpg"
+    ],
+    "assets": {
+      "battery.jpg": "TP1961_15_V1_1X.jpg",
+      "battery_removal.jpg": "REM_001_RP2038_Tabs_Remove_V1_1X.jpg",
+      "battery_install.jpg": "RPL_003_RP2038_Battery_Align_V1_1X.jpg"
+    }
+  },
+  "camera_service": {
+    "page": "https://support.apple.com/en-us/104906",
+    "base": "https://cdsassets.apple.com/live/SZLF0YNV/service-documentation/ssr/iphone-15-d37/104906-camera/",
+    "files": [
+      "camera.jpg",
+      "camera_removal.jpg",
+      "camera_install.jpg"
+    ],
+    "assets": {
+      "camera.jpg": "000_RP2034_Camera_Locator_V1_1X.jpg",
+      "camera_removal.jpg": "REM_006_RP2034_Camera_Remove_2_V1_1X.jpg",
+      "camera_install.jpg": "RPL_003_RP2034_Camera_Replace_1_V1_1X.jpg"
+    }
+  },
+  "taptic_service": {
+    "page": "https://support.apple.com/en-us/104910",
+    "base": "https://cdsassets.apple.com/live/SZLF0YNV/service-documentation/ssr/iphone-15-d37/104910-taptic-engine/",
+    "files": [
+      "taptic_engine.jpg",
+      "taptic_removal.jpg"
+    ],
+    "assets": {
+      "taptic_engine.jpg": "000_RP2036_Taptic_Locator_V1_1X.jpg",
+      "taptic_removal.jpg": "REM_004_RP2036_Taptic_Remove_V1_1X.jpg"
+    }
+  },
+  "usbc_service": {
+    "page": "https://support.apple.com/en-us/122386",
+    "base": "https://cdsassets.apple.com/live/SZLF0YNV/service-documentation/iphone/122386/",
+    "files": [
+      "charging_port.jpg",
+      "usbc_install.jpg"
+    ],
+    "assets": {
+      "charging_port.jpg": "122386_Dock_Remove.png",
+      "usbc_install.jpg": "122386_USB-C_Align.png"
+    }
+  },
+  "display_service": {
+    "page": "https://support.apple.com/en-us/104913",
+    "base": "https://cdsassets.apple.com/live/SZLF0YNV/service-documentation/ssr/iphone-15-d37/104913-display/",
+    "files": [
+      "display.jpg",
+      "display_fastener_map.jpg",
+      "display_flex_disconnect.jpg",
+      "display_flex_connect.jpg",
+      "display_adhesive_cut.jpg",
+      "display_adhesive_pick.jpg",
+      "display_adhesive_pull.jpg",
+      "display_adhesive_align.jpg",
+      "display_press_fixture.jpg",
+      "display_locator.jpg"
+    ]
+  },
+  "exploded_view": {
+    "file": "exploded_view.jpg",
+    "asset": "https://cdsassets.apple.com/live/SZLF0YNV/service-documentation/ssr/iphone-15-and-15-plus-exploded-view/104901_Exploded_View.jpg"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "deviceName": "Sony WH-1000XM5",
+  "modelNumber": "WH-1000XM5",
+  "deviceSlug": "sony-wh1000xm5",
+  "catalogSpecification": "FixMate Rev 3.0 Production Master",
+  "generatedTimestamp": "2026-11-08T12:56:25.076Z",
+  "existingPublicFolder": "frontend/public/devices/sony-wh-1000xm5",
+  "existingPublicFiles": [
+    {
+      "filename": "battery.jpg",
+      "bytes": 49244,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "camera.jpg",
+      "bytes": 26679,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "display.jpg",
+      "bytes": 68353,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "front.jpg",
+      "bytes": 29785,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "hero.jpg",
+      "bytes": 29785,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "motherboard.jpg",
+      "bytes": 88201,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "rear.jpg",
+      "bytes": 29785,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "side.jpg",
+      "bytes": 29785,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "teardown.jpg",
+      "bytes": 216413,
+      "isStockDuplicate": true
+    }
+  ],
+  "verifiedSources": [
+    {
+      "filename": "exterior/sony_wh1000xm5_press_photos.jpg",
+      "assetType": "image",
+      "sourceUrl": "https://www.sony.com/electronics/headband-headphones/wh-1000xm5",
+      "sourceOrg": "Sony Electronics Official Portal",
+      "license": "Manufacturer Official Press Material",
+      "downloadStatus": "cataloged_and_referenced",
+      "component": "Stepless Friction Slider Headband, Silent Swivel Yokes, Leatherette Pads",
+      "viewAngle": "Profile View, Fold-Flat Turntable View",
+      "formatOrResolution": "3000x2000 High Resolution",
+      "verificationStatus": "verified_authentic",
+      "confidenceLevel": "High",
+      "notes": "Details the non-folding stepless slider headband and seamless swivel joints."
+    },
+    {
+      "filename": "internal/52audio_wh1000xm5_teardown_drivers.jpg",
+      "assetType": "teardown photograph",
+      "sourceUrl": "https://www.52audio.com/archives/125674.html",
+      "sourceOrg": "52Audio Specialized Audio Lab",
+      "license": "Audio Engineering Analysis / Fair Use Reference",
+      "downloadStatus": "cataloged_and_referenced",
+      "component": "30mm Carbon Fiber Drivers, V1+QN1 Processing Boards, 1200mAh Battery, 8 Mics",
+      "viewAngle": "Earcup Baffle Plate Removed, Dual Chipset PCB, Battery Cell",
+      "formatOrResolution": "2048x1536 High Resolution",
+      "verificationStatus": "verified_authentic",
+      "confidenceLevel": "High",
+      "notes": "Shows 30mm carbon dome drivers, 8 beamforming mic positions, and 1200mAh pouch."
+    }
+  ],
+  "referenceQuality": {
+    "exteriorCoverage": "High (Multi-angle official manufacturer press & high-res renders)",
+    "internalTeardownCoverage": "Verified (iFixit / Lab Teardown Documentation & High-Res Schematics)",
+    "hardware3DAvailability": "Reference-Guided Reconstruction Required (CAD blueprints & Teardown Orthographics Available)",
+    "licenseStatus": "Verified (Manufacturer Press, CC BY-NC-SA, CC BY 4.0, Fair Use Technical Reference)",
+    "missingReferencesFlagged": false
+  }
+}

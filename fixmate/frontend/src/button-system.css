@@ -1,0 +1,634 @@
+/* ==========================================================================
+   FixMate button system
+   App-surface only. The landing page lives behind data-fm-surface="landing",
+   so none of these selectors reach its buttons, layout or animations.
+   ========================================================================== */
+
+.fm-ui-btn {
+  --fm-ui-btn-height: 40px;
+  --fm-ui-btn-pad-x: 16px;
+  --fm-ui-btn-radius: 10px;
+  --fm-ui-btn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fm-scale: 1;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--fm-ui-btn-height);
+  padding: 0 var(--fm-ui-btn-pad-x);
+  border: 1px solid transparent;
+  border-radius: var(--fm-ui-btn-radius);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translate3d(var(--fm-magnet-x, 0px), var(--fm-magnet-y, 0px), 0);
+  scale: var(--fm-scale);
+  transition:
+    transform 150ms var(--fm-ui-btn-ease),
+    scale 120ms var(--fm-ui-btn-ease),
+    background-color 180ms ease,
+    background-position 420ms var(--fm-ui-btn-ease),
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    opacity 160ms ease;
+}
+
+.fm-ui-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.fm-ui-btn svg {
+  flex-shrink: 0;
+}
+
+.fm-ui-btn-sm {
+  --fm-ui-btn-height: 32px;
+  --fm-ui-btn-pad-x: 10px;
+  --fm-ui-btn-radius: 8px;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.fm-ui-btn-lg {
+  --fm-ui-btn-height: 44px;
+  --fm-ui-btn-pad-x: 20px;
+  --fm-ui-btn-radius: 12px;
+  gap: 9px;
+  font-size: 13px;
+}
+
+.fm-ui-btn-icon {
+  --fm-ui-btn-height: 36px;
+  --fm-ui-btn-pad-x: 0px;
+  width: 36px;
+  min-width: 36px;
+  padding: 0;
+  border-radius: 10px;
+}
+
+.fm-ui-btn-block {
+  width: 100%;
+}
+
+/* Primary ------------------------------------------------------------------ */
+
+.fm-ui-btn-primary {
+  color: #fff;
+  border-color: transparent;
+  background-color: rgb(var(--studio-accent));
+  background-image: linear-gradient(135deg, rgb(var(--studio-accent)) 0%, rgb(var(--studio-accent-hover)) 100%);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 8px 20px -14px rgb(var(--studio-accent) / 0.85);
+}
+
+.fm-ui-btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: -40% -55%;
+  z-index: 0;
+  background: linear-gradient(105deg, transparent 34%, rgb(255 255 255 / 0.24) 49%, transparent 64%);
+  transform: translate3d(-125%, 0, 0) rotate(8deg);
+  transition: transform 620ms var(--fm-ui-btn-ease);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fm-ui-btn-primary:hover {
+    --fm-scale: 1.015;
+    background-position: 100% 50%;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 12px 26px -14px rgb(var(--studio-accent) / 0.95);
+  }
+
+  .fm-ui-btn-primary:hover::before {
+    transform: translate3d(125%, 0, 0) rotate(8deg);
+  }
+}
+
+.fm-ui-btn-primary:active {
+  --fm-scale: 0.97;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 4px 12px -10px rgb(var(--studio-accent) / 0.8);
+}
+
+.fm-ui-btn-primary .fm-ui-btn-arrow {
+  transition: transform 180ms var(--fm-ui-btn-ease);
+}
+
+.fm-ui-btn-primary:hover .fm-ui-btn-arrow {
+  transform: translateX(3px);
+}
+
+/* Secondary ---------------------------------------------------------------- */
+
+.fm-ui-btn-secondary {
+  color: rgb(var(--studio-text));
+  border-color: rgb(var(--studio-border));
+  background-color: rgb(var(--studio-surface));
+  background-image: linear-gradient(
+    to top,
+    rgb(var(--studio-accent) / 0.07) 0%,
+    rgb(var(--studio-accent) / 0.07) 100%
+  );
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: 100% 0%;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fm-ui-btn-secondary:hover {
+    --fm-scale: 1.01;
+    border-color: rgb(var(--studio-accent) / 0.38);
+    background-size: 100% 100%;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.3),
+      0 10px 22px -18px rgb(var(--studio-text) / 0.5);
+  }
+}
+
+.fm-ui-btn-secondary:active {
+  --fm-scale: 0.97;
+}
+
+[data-theme='dark'] .fm-ui-btn-secondary {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.045);
+}
+
+/* Outline ------------------------------------------------------------------ */
+
+.fm-ui-btn-outline {
+  color: rgb(var(--studio-text));
+  border-color: rgb(var(--studio-border));
+  background-color: transparent;
+}
+
+.fm-ui-btn-outline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: rgb(var(--studio-accent) / 0.08);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 220ms var(--fm-ui-btn-ease);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fm-ui-btn-outline:hover {
+    --fm-scale: 1.01;
+    border-color: rgb(var(--studio-accent) / 0.42);
+  }
+
+  .fm-ui-btn-outline:hover::before {
+    transform: scaleY(1);
+  }
+}
+
+.fm-ui-btn-outline:active {
+  --fm-scale: 0.97;
+}
+
+/* Ghost -------------------------------------------------------------------- */
+
+.fm-ui-btn-ghost {
+  color: rgb(var(--studio-muted));
+  border-color: transparent;
+  background-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fm-ui-btn-ghost:hover {
+    color: rgb(var(--studio-text));
+    background-color: rgb(var(--studio-surface-secondary));
+  }
+}
+
+.fm-ui-btn-ghost:active {
+  --fm-scale: 0.97;
+}
+
+.fm-ui-btn-ghost svg {
+  transition: transform 160ms var(--fm-ui-btn-ease);
+}
+
+.fm-ui-btn-ghost:hover svg {
+  transform: translateX(1.5px);
+}
+
+/* Destructive -------------------------------------------------------------- */
+
+.fm-ui-btn-destructive {
+  color: rgb(var(--studio-danger));
+  border-color: rgb(var(--studio-danger) / 0.28);
+  background-color: rgb(var(--studio-danger) / 0.07);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fm-ui-btn-destructive:hover {
+    border-color: rgb(var(--studio-danger) / 0.48);
+    background-color: rgb(var(--studio-danger) / 0.13);
+    box-shadow: 0 8px 18px -16px rgb(var(--studio-danger) / 0.8);
+  }
+}
+
+.fm-ui-btn-destructive:active {
+  --fm-scale: 0.97;
+  background-color: rgb(var(--studio-danger) / 0.18);
+}
+
+/* Icon --------------------------------------------------------------------- */
+
+.fm-ui-btn-icon {
+  color: rgb(var(--studio-muted));
+  border-color: transparent;
+  background-color: transparent;
+}
+
+.fm-ui-btn-icon svg {
+  transition: transform 170ms var(--fm-ui-btn-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fm-ui-btn-icon:hover {
+    color: rgb(var(--studio-text));
+    border-color: rgb(var(--studio-border));
+    background-color: rgb(var(--studio-surface-secondary));
+  }
+
+  .fm-ui-btn-icon:hover svg {
+    transform: rotate(-6deg) scale(1.06);
+  }
+}
+
+.fm-ui-btn-icon:active {
+  --fm-scale: 0.94;
+  background-color: rgb(var(--studio-surface-secondary));
+}
+
+/* Floating ----------------------------------------------------------------- */
+
+.fm-ui-btn-floating {
+  --fm-ui-btn-height: 46px;
+  width: 46px;
+  min-width: 46px;
+  padding: 0;
+  border-radius: 999px;
+  color: #fff;
+  background-image: linear-gradient(135deg, rgb(var(--studio-accent)) 0%, rgb(var(--studio-accent-hover)) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 16px 30px -16px rgb(var(--studio-accent) / 0.9);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fm-ui-btn-floating:hover {
+    --fm-scale: 1.05;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.24),
+      0 20px 36px -16px rgb(var(--studio-accent) / 1);
+  }
+}
+
+.fm-ui-btn-floating:active {
+  --fm-scale: 0.95;
+}
+
+/* States ------------------------------------------------------------------- */
+
+.fm-ui-btn.is-loading {
+  cursor: progress;
+}
+
+.fm-ui-btn.is-success {
+  color: #fff;
+  border-color: transparent;
+  background-color: rgb(var(--studio-success-solid));
+  background-image: linear-gradient(135deg, rgb(var(--studio-success-solid)) 0%, rgb(var(--studio-success)) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 8px 20px -14px rgb(var(--studio-success) / 0.8);
+}
+
+.fm-ui-btn.is-success::before {
+  display: none;
+}
+
+.fm-ui-btn:disabled,
+.fm-ui-btn[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+  transform: none;
+  scale: 1;
+}
+
+.fm-ui-btn:focus-visible {
+  outline: 2px solid rgb(var(--studio-text));
+  outline-offset: 3px;
+}
+
+.fm-ui-btn-spinner {
+  animation: fm-ui-btn-spin 780ms linear infinite;
+}
+
+.fm-ui-btn-success-mark {
+  animation: fm-ui-btn-check-in 260ms var(--fm-ui-btn-ease) both;
+}
+
+.fm-ui-btn-ripple {
+  position: absolute;
+  z-index: 0;
+  width: var(--fm-ripple-size, 120px);
+  height: var(--fm-ripple-size, 120px);
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.18;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  animation: fm-ui-btn-ripple 520ms ease-out forwards;
+}
+
+@keyframes fm-ui-btn-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fm-ui-btn-check-in {
+  from { opacity: 0; transform: scale(0.65); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fm-ui-btn-ripple {
+  to { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* ==========================================================================
+   Additive variants for existing app controls
+   These carry purpose-specific motion without changing height, padding or
+   layout, so the broad rollout does not redesign any screen.
+   ========================================================================== */
+
+.fm-variant-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Disabled CTAs stay completely still even when a hover utility is present. */
+.fm-variant-primary:disabled,
+.fm-variant-primary[aria-disabled='true'] {
+  transform: none !important;
+  scale: 1 !important;
+}
+
+.fm-variant-primary::after {
+  content: '';
+  position: absolute;
+  inset: -40% -55%;
+  z-index: 0;
+  background: linear-gradient(105deg, transparent 34%, rgb(255 255 255 / 0.18) 49%, transparent 64%);
+  transform: translate3d(-125%, 0, 0) rotate(8deg);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fm-variant-primary:not(:disabled):not([aria-disabled='true']):hover::after {
+    transform: translate3d(125%, 0, 0) rotate(8deg);
+  }
+}
+
+.fm-variant-secondary {
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fm-variant-secondary:hover {
+    border-color: rgb(var(--studio-accent) / 0.38);
+    box-shadow: 0 10px 22px -20px rgb(var(--studio-text) / 0.55);
+  }
+}
+
+.fm-variant-outline {
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fm-variant-outline:hover {
+    border-color: rgb(var(--studio-accent) / 0.42);
+    background-color: rgb(var(--studio-accent) / 0.07);
+  }
+}
+
+.fm-variant-ghost {
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fm-variant-ghost:hover {
+    background-color: rgb(var(--studio-surface-secondary));
+  }
+}
+
+.fm-variant-destructive {
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fm-variant-destructive:hover {
+    border-color: rgb(var(--studio-danger) / 0.45);
+    background-color: rgb(var(--studio-danger) / 0.1);
+  }
+}
+
+.fm-variant-icon > svg {
+  transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fm-variant-icon:not(:disabled):hover > svg {
+    transform: rotate(-6deg) scale(1.06);
+  }
+}
+
+/* ==========================================================================
+   Legacy app buttons
+   Existing JSX keeps its handlers, classes and layout. This layer only adds
+   press, focus, ripple-adjacent and icon feedback on the app surface.
+   ========================================================================== */
+
+:where([data-fm-surface='app']) :where(button:not(.fm-ui-btn)) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition-property: scale, transform, background-color, border-color, color, box-shadow, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where([data-fm-surface='app']) :where(button:not(.fm-ui-btn):not(:disabled):not([aria-disabled='true'])):active {
+    scale: 0.97;
+  }
+}
+
+:where([data-fm-surface='app']) :where(button:not(.fm-ui-btn)):disabled,
+:where([data-fm-surface='app']) :where(button[aria-disabled='true']) {
+  cursor: not-allowed;
+}
+
+[data-fm-surface='app'] button:not(.fm-ui-btn):focus-visible {
+  outline: 2px solid rgb(var(--studio-text));
+  outline-offset: 3px;
+}
+
+/* Primary CTAs get the same subtle light sweep, crisp inner edge, and darkened hover as .fm-ui-btn. */
+:where([data-fm-surface='app']) button.bg-studio-accent:not(.fm-ui-btn):not(:disabled) {
+  cursor: pointer;
+  background-image: linear-gradient(110deg, transparent 32%, rgb(255 255 255 / 0.18) 50%, transparent 68%);
+  background-repeat: no-repeat;
+  background-size: 220% 100%;
+  background-position: 120% 0;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 8px 18px -10px rgb(var(--studio-accent) / 0.55);
+  transition: background-position 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    transform 150ms ease, scale 120ms ease, opacity 160ms ease, box-shadow 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where([data-fm-surface='app']) button.bg-studio-accent:not(.fm-ui-btn):not(:disabled):hover {
+    background-position: -20% 0;
+    background-color: rgb(var(--studio-accent-hover));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.26), 0 12px 24px -12px rgb(var(--studio-accent) / 0.72);
+  }
+}
+
+/* Icon-only legacy controls get a restrained rotate-and-settle. */
+@media (hover: hover) and (pointer: fine) {
+  :where([data-fm-surface='app']) :where(button:not(.fm-ui-btn):not(:disabled):has(> svg:only-child)) > svg {
+    transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :where([data-fm-surface='app']) :where(button:not(.fm-ui-btn):not(:disabled):has(> svg:only-child)):hover > svg {
+    transform: rotate(-6deg) scale(1.06);
+  }
+}
+
+[data-fm-surface='app'] button[data-fm-magnetic='true']:not(.fm-ui-btn):not(:disabled):not([aria-disabled='true']),
+[data-fm-surface='app'] button.fm-variant-primary:not(.fm-ui-btn):not(:disabled):not([aria-disabled='true']) {
+  transform: translate3d(var(--fm-magnet-x, 0px), var(--fm-magnet-y, 0px), 0);
+  will-change: transform;
+}
+
+/* Fixed-position ripple is appended to <body>, so no button layout or
+   overflow rules change and transformed buttons cannot clip it. */
+.fm-ripple-orb {
+  position: fixed;
+  z-index: 9999;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--fm-ripple-color, currentColor);
+  opacity: 0.2;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  animation: fm-ripple-orb 560ms ease-out forwards;
+}
+
+@keyframes fm-ripple-orb {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fm-ui-btn,
+  .fm-ui-btn::before,
+  .fm-ui-btn::after,
+  .fm-ui-btn > svg,
+  .fm-ui-btn .fm-ui-btn-arrow {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .fm-ui-btn {
+    transform: none !important;
+    scale: 1 !important;
+  }
+
+  .fm-ui-btn-primary::before {
+    display: none;
+  }
+
+  .fm-ui-btn-icon:hover svg,
+  .fm-ui-btn-ghost:hover svg,
+  .fm-ui-btn-primary:hover .fm-ui-btn-arrow {
+    transform: none !important;
+  }
+
+  :where([data-fm-surface='app']) button:not(.fm-ui-btn) > svg {
+    transform: none !important;
+  }
+
+  .fm-ripple-orb {
+    display: none;
+  }
+
+  :where([data-fm-surface='app']) :where(button:not(.fm-ui-btn)) {
+    transition: none !important;
+    scale: 1 !important;
+  }
+
+  [data-fm-surface='app'] button[data-fm-magnetic='true']:not(.fm-ui-btn):not(:disabled):not([aria-disabled='true']),
+  [data-fm-surface='app'] button.fm-variant-primary:not(.fm-ui-btn):not(:disabled):not([aria-disabled='true']) {
+    transform: none !important;
+  }
+
+  .fm-variant-primary::after {
+    display: none;
+  }
+
+  .fm-variant-icon:hover > svg {
+    transform: none !important;
+  }
+
+  .fm-variant-secondary,
+  .fm-variant-outline,
+  .fm-variant-ghost,
+  .fm-variant-destructive {
+    transition: none !important;
+  }
+
+  :where([data-fm-surface='app']) button.bg-studio-accent:not(.fm-ui-btn):not(:disabled) {
+    background-image: none;
+  }
+}
+
+@media (hover: none) {
+  .fm-ui-btn:hover {
+    --fm-scale: 1;
+  }
+
+  .fm-ui-btn-primary:hover::before {
+    transform: translate3d(-125%, 0, 0) rotate(8deg);
+  }
+}

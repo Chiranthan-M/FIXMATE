@@ -1,0 +1,91 @@
+{
+  "deviceName": "Apple iPhone 16 Pro",
+  "modelCode": "A3297",
+  "totalCatalogedComponents": 14,
+  "components": [
+    {
+      "name": "Grade 5 Titanium Perimeter Band",
+      "category": "Chassis / Frame",
+      "material": "Ti-6Al-4V",
+      "verified": true
+    },
+    {
+      "name": "Super Retina XDR OLED Display",
+      "category": "Display",
+      "material": "Ceramic Shield 2 / OLED",
+      "verified": true
+    },
+    {
+      "name": "Rear Textured Matte Glass Panel",
+      "category": "Chassis / Exterior",
+      "material": "Dual-ion exchange glass",
+      "verified": true
+    },
+    {
+      "name": "A18 Pro Multi-Layer Logic Board",
+      "category": "Electronics",
+      "material": "FR-4 / Nickel-plated EMI cans",
+      "verified": true
+    },
+    {
+      "name": "Steel-Cased Lithium-Ion Battery (3,582 mAh)",
+      "category": "Power",
+      "material": "Stainless steel jacket / Li-ion",
+      "verified": true
+    },
+    {
+      "name": "Triangular Triple Camera Module (48MP Fusion / 48MP UW / 12MP 5x Tetraprism)",
+      "category": "Optics",
+      "material": "Optical glass / Brass / Titanium",
+      "verified": true
+    },
+    {
+      "name": "LiDAR Scanner & True Tone Flash",
+      "category": "Sensors / Optics",
+      "material": "Optical VCSEL / Sapphire",
+      "verified": true
+    },
+    {
+      "name": "Camera Control Capacitive Sensor Assembly",
+      "category": "Controls / Input",
+      "material": "Sapphire crystal / Stainless steel",
+      "verified": true
+    },
+    {
+      "name": "Action Button Mechanical Switch",
+      "category": "Controls / Input",
+      "material": "Titanium cap / Tactile dome",
+      "verified": true
+    },
+    {
+      "name": "MagSafe Wireless Charging Coil & Magnets",
+      "category": "Power / Induction",
+      "material": "Litz copper wire / Neodymium",
+      "verified": true
+    },
+    {
+      "name": "Taptic Engine Haptic Actuator",
+      "category": "Haptics",
+      "material": "Neodymium / Copper coil",
+      "verified": true
+    },
+    {
+      "name": "Modular USB-C Charging Port Board",
+      "category": "Connectors",
+      "material": "Stainless steel / Gold contacts",
+      "verified": true
+    },
+    {
+      "name": "Upper Ear Speaker & Acoustic Chamber",
+      "category": "Acoustics",
+      "material": "Molded polymer / Fine mesh",
+      "verified": true
+    },
+    {
+      "name": "Lower Main Loudspeaker Box",
+      "category": "Acoustics",
+      "material": "Acoustic polymer / Brass contacts",
+      "verified": true
+    }
+  ]
+}

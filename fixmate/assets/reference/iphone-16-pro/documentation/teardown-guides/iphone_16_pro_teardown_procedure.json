@@ -1,0 +1,77 @@
+{
+  "deviceName": "Apple iPhone 16 Pro",
+  "modelNumber": "A3297",
+  "primaryReference": "iFixit iPhone 16 Pro Teardown (Score: 7/10)",
+  "primaryReferenceUrl": "https://www.ifixit.com/News/100452/iphone-16-teardown",
+  "secondaryReference": "TechInsights Electronics Analysis",
+  "secondaryReferenceUrl": "https://www.techinsights.com/blog/apple-iphone-16-pro-teardown-analysis",
+  "disassemblySequence": [
+    {
+      "step": 1,
+      "title": "Bottom Fastener Removal",
+      "tools": [
+        "Pentalobe P2 screwdriver (0.8mm)",
+        "Screw storage tray"
+      ],
+      "procedure": "Remove two 3.8mm Pentalobe P2 screws flanking the USB-C charging port. Store in Tray Slot A1-A2."
+    },
+    {
+      "step": 2,
+      "title": "Thermal Adhesive Softening",
+      "tools": [
+        "Precision heating bed or hot plate",
+        "Thermal sensor"
+      ],
+      "targetTemperature": "75°C (167°F)",
+      "durationSeconds": 120,
+      "procedure": "Place phone face-up on heating plate for 120 seconds to soften perimeter structural PU seal. Ensure temperature does not exceed 80°C to protect OLED."
+    },
+    {
+      "step": 3,
+      "title": "Dual-Entry Front Screen / Rear Glass Lift",
+      "tools": [
+        "Suction handle",
+        "Plastic opening pick (0.15mm)",
+        "ESD spudger"
+      ],
+      "procedure": "Affix suction cup to lower glass edge. Insert plastic pick less than 2mm into gap to sever adhesive. Open display assembly from right to left like a book."
+    },
+    {
+      "step": 4,
+      "title": "Battery Disconnection (Mandatory Safety Gate)",
+      "tools": [
+        "Tri-point Y000 screwdriver",
+        "Precision tweezers",
+        "Plastic spudger"
+      ],
+      "procedure": "Remove lower logic board retaining bracket (2x Y000 screws). Immediately disconnect main battery B2B press-fit connector before touching other boards."
+    },
+    {
+      "step": 5,
+      "title": "Steel-Encased Battery Extraction",
+      "tools": [
+        "ESD tweezers",
+        "Optional 9V-12V electrical debonding clip"
+      ],
+      "procedure": "The iPhone 16 Pro features a laser-welded stainless steel jacketed battery. Pull the 2 stretch-release pull tabs horizontally from under the battery cell. If using electrical debonding on standard base models, apply 9V current for 90 seconds."
+    },
+    {
+      "step": 6,
+      "title": "A18 Pro Logic Board Removal",
+      "tools": [
+        "Tri-point Y000",
+        "Standoff screwdriver",
+        "ESD spudger"
+      ],
+      "procedure": "Disconnect 7 board-to-board flex connectors (Display, Front Camera/FaceID, Taptic Engine, USB-C, MagSafe, Cameras, Antenna). Unscrew 4 standoff screws. Lift mainboard assembly."
+    },
+    {
+      "step": 7,
+      "title": "Tetraprism Triple Camera Cluster Extraction",
+      "tools": [
+        "Phillips #000 screwdriver"
+      ],
+      "procedure": "Remove upper camera retaining bracket (3x Phillips #000 screws). Disconnect 3 camera headers. Lift out integrated triple camera module."
+    }
+  ]
+}

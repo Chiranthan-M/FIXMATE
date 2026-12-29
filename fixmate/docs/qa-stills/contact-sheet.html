@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FixMate Visual QA Contact Sheet</title>
+  <style>
+    body { background: #0c0e14; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 0; padding: 32px; }
+    h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+    p { color: #94a3b8; font-size: 13px; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 24px; }
+    .card { background: #131720; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    img { width: 100%; height: auto; display: block; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .info { padding: 14px 18px; }
+    .title { font-weight: bold; font-size: 14px; margin-bottom: 4px; color: #38bdf8; }
+    .query { font-family: monospace; font-size: 11px; color: #64748b; }
+  </style>
+</head>
+<body>
+  <h1>FixMate Teardown Lab — Key-Moment Contact Sheet & Visual QA</h1>
+  <p>Deterministic capture at 1920×1080 across all mandated disassembly stages, subsystem focus cutaways, and camera views.</p>
+  <div class="grid">
+    
+      <div class="card">
+        <img src="01-assembled-hero.png" alt="Assembled Hero 3/4 View (0% Disassembly)" loading="lazy" />
+        <div class="info">
+          <div class="title">Assembled Hero 3/4 View (0% Disassembly)</div>
+          <div class="query">/?progress=0.0&preset=hero</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="02-first-rear-cover-removal.png" alt="First Rear-Cover Removal (Frosted Glass Debond)" loading="lazy" />
+        <div class="info">
+          <div class="title">First Rear-Cover Removal (Frosted Glass Debond)</div>
+          <div class="query">/?progress=0.15&preset=hero</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="03-battery-safety-disconnect.png" alt="Safety Protocol: Battery Connector Cowling Release" loading="lazy" />
+        <div class="info">
+          <div class="title">Safety Protocol: Battery Connector Cowling Release</div>
+          <div class="query">/?progress=0.28&preset=hero</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="04-camera-module-stage.png" alt="Triple Camera Array & LiDAR Monoblock Removal" loading="lazy" />
+        <div class="info">
+          <div class="title">Triple Camera Array & LiDAR Monoblock Removal</div>
+          <div class="query">/?progress=0.45&preset=hero</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="05-motherboard-removal-stage.png" alt="A18 Pro Double-Stacked Logic Board Removal" loading="lazy" />
+        <div class="info">
+          <div class="title">A18 Pro Double-Stacked Logic Board Removal</div>
+          <div class="query">/?progress=0.65&preset=hero</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="06-full-explode.png" alt="Full Exploded Studio View (100% Teardown)" loading="lazy" />
+        <div class="info">
+          <div class="title">Full Exploded Studio View (100% Teardown)</div>
+          <div class="query">/?progress=1.0&preset=hero</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="07-mid-reassembly-stage.png" alt="Mid-Reassembly Stage (Reverse Kinematics)" loading="lazy" />
+        <div class="info">
+          <div class="title">Mid-Reassembly Stage (Reverse Kinematics)</div>
+          <div class="query">/?progress=0.35&preset=hero</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="08-final-assembly.png" alt="Final Assembly Complete (Deterministic Return Home)" loading="lazy" />
+        <div class="info">
+          <div class="title">Final Assembly Complete (Deterministic Return Home)</div>
+          <div class="query">/?progress=0.0&preset=hero</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="09-focus-display-cutaway.png" alt="Display Subsystem Focus & Shell Cutaway" loading="lazy" />
+        <div class="info">
+          <div class="title">Display Subsystem Focus & Shell Cutaway</div>
+          <div class="query">/?subsystem=display&cutaway=true&preset=front</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="10-focus-battery-cutaway.png" alt="Battery Subsystem Focus & Shell Cutaway" loading="lazy" />
+        <div class="info">
+          <div class="title">Battery Subsystem Focus & Shell Cutaway</div>
+          <div class="query">/?subsystem=battery&cutaway=true&preset=hero</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="11-focus-camera-cutaway.png" alt="Camera Subsystem Focus & Shell Cutaway" loading="lazy" />
+        <div class="info">
+          <div class="title">Camera Subsystem Focus & Shell Cutaway</div>
+          <div class="query">/?subsystem=camera&cutaway=true&preset=hero</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="12-focus-motherboard-cutaway.png" alt="Motherboard Subsystem Focus & Soldered Dies" loading="lazy" />
+        <div class="info">
+          <div class="title">Motherboard Subsystem Focus & Soldered Dies</div>
+          <div class="query">/?subsystem=motherboard&cutaway=true&preset=hero</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="13-focus-charging-cutaway.png" alt="USB-C Charging Port & Acoustic Flex Focus" loading="lazy" />
+        <div class="info">
+          <div class="title">USB-C Charging Port & Acoustic Flex Focus</div>
+          <div class="query">/?subsystem=charging&cutaway=true&preset=hero</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="14-focus-speaker-cutaway.png" alt="Bottom & Top Receiver Speaker Acoustics" loading="lazy" />
+        <div class="info">
+          <div class="title">Bottom & Top Receiver Speaker Acoustics</div>
+          <div class="query">/?subsystem=speaker&cutaway=true&preset=hero</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="15-focus-sensors-cutaway.png" alt="TrueDepth & Taptic Engine Sensor Focus" loading="lazy" />
+        <div class="info">
+          <div class="title">TrueDepth & Taptic Engine Sensor Focus</div>
+          <div class="query">/?subsystem=sensors&cutaway=true&preset=hero</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="16-focus-frame-cutaway.png" alt="Titanium Grade 5 Chassis Frame Anchor" loading="lazy" />
+        <div class="info">
+          <div class="title">Titanium Grade 5 Chassis Frame Anchor</div>
+          <div class="query">/?subsystem=frame&cutaway=true&preset=hero</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="17-preset-front-view.png" alt="Camera Preset: Orthographic Front Elevation" loading="lazy" />
+        <div class="info">
+          <div class="title">Camera Preset: Orthographic Front Elevation</div>
+          <div class="query">/?preset=front&progress=0.2</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="18-preset-side-view.png" alt="Camera Preset: Orthographic Side Lateral" loading="lazy" />
+        <div class="info">
+          <div class="title">Camera Preset: Orthographic Side Lateral</div>
+          <div class="query">/?preset=side&progress=0.4</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="19-preset-top-view.png" alt="Camera Preset: Orthographic Top Plan" loading="lazy" />
+        <div class="info">
+          <div class="title">Camera Preset: Orthographic Top Plan</div>
+          <div class="query">/?preset=top&progress=0.3</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="20-stress-test-critical-failure.png" alt="Stress Demo: 420N Bending Load & Glass Fracture Diagnostic" loading="lazy" />
+        <div class="info">
+          <div class="title">Stress Demo: 420N Bending Load & Glass Fracture Diagnostic</div>
+          <div class="query">/?load=420&progress=0.0&preset=hero</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="21-diagnostic-workspace.png" alt="Component-Level Hardware Diagnostic Workspace (Evidence-Based)" loading="lazy" />
+        <div class="info">
+          <div class="title">Component-Level Hardware Diagnostic Workspace (Evidence-Based)</div>
+          <div class="query">/?view=diagnostics</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="22-technician-workbench.png" alt="Technician Workbench: Case Management & QA Sign-Off" loading="lazy" />
+        <div class="info">
+          <div class="title">Technician Workbench: Case Management & QA Sign-Off</div>
+          <div class="query">/?workbench=true</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="23-admin-control-center.png" alt="Admin Control Center: Diagnostic Tests & Asset Ingestion" loading="lazy" />
+        <div class="info">
+          <div class="title">Admin Control Center: Diagnostic Tests & Asset Ingestion</div>
+          <div class="query">/?admin=true</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="24-device-catalog-browser.png" alt="Universal Device Catalog & Discovery System" loading="lazy" />
+        <div class="info">
+          <div class="title">Universal Device Catalog & Discovery System</div>
+          <div class="query">/?view=device-catalog</div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <img src="25-repair-hub-viewer.png" alt="Interactive Repair Hub & 3D Step-by-Step Viewer" loading="lazy" />
+        <div class="info">
+          <div class="title">Interactive Repair Hub & 3D Step-by-Step Viewer</div>
+          <div class="query">/?view=repair-hub</div>
+        </div>
+      </div>
+    
+  </div>
+</body>
+</html>

@@ -1,0 +1,5722 @@
+[
+  {
+    "id": "apple-iphone-18-pro",
+    "model": "iPhone 18 Pro",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2026,
+    "kind": "VERIFIED",
+    "modelText": "iphone 18 pro",
+    "candidates": []
+  },
+  {
+    "id": "motorola-edge-60-pro",
+    "model": "Edge 60 Pro",
+    "manufacturer": "Motorola",
+    "category": "Smartphones",
+    "year": 2025,
+    "kind": "CONCEPT",
+    "modelText": "edge 60 pro",
+    "candidates": [
+      {
+        "slug": "motorola_edge_60_pro-13815",
+        "name": "motorola edge 60 pro",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "oppo-find-x9",
+    "model": "Find X9",
+    "manufacturer": "OPPO",
+    "category": "Smartphones",
+    "year": 2025,
+    "kind": "CONCEPT",
+    "modelText": "find x9",
+    "candidates": []
+  },
+  {
+    "id": "samsung-galaxy-s25",
+    "model": "Galaxy S25",
+    "manufacturer": "Samsung",
+    "category": "Smartphones",
+    "year": 2025,
+    "kind": "CONCEPT",
+    "modelText": "galaxy s25",
+    "candidates": [
+      {
+        "slug": "samsung_galaxy_s25-13610",
+        "name": "samsung galaxy s25",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "honor-magic8-pro",
+    "model": "Magic8 Pro",
+    "manufacturer": "Honor",
+    "category": "Smartphones",
+    "year": 2025,
+    "kind": "CONCEPT",
+    "modelText": "magic8 pro",
+    "candidates": []
+  },
+  {
+    "id": "oneplus-15",
+    "model": "OnePlus 15",
+    "manufacturer": "OnePlus",
+    "category": "Smartphones",
+    "year": 2025,
+    "kind": "CONCEPT",
+    "modelText": "15",
+    "candidates": []
+  },
+  {
+    "id": "poco-f7",
+    "model": "POCO F7",
+    "manufacturer": "POCO",
+    "category": "Smartphones",
+    "year": 2025,
+    "kind": "CONCEPT",
+    "modelText": "f7",
+    "candidates": []
+  },
+  {
+    "id": "nothing-phone-3",
+    "model": "Phone (3)",
+    "manufacturer": "Nothing",
+    "category": "Smartphones",
+    "year": 2025,
+    "kind": "CONCEPT",
+    "modelText": "phone 3",
+    "candidates": []
+  },
+  {
+    "id": "google-pixel-10",
+    "model": "Pixel 10",
+    "manufacturer": "Google",
+    "category": "Smartphones",
+    "year": 2025,
+    "kind": "CONCEPT",
+    "modelText": "pixel 10",
+    "candidates": []
+  },
+  {
+    "id": "huawei-pura-80-ultra",
+    "model": "Pura 80 Ultra",
+    "manufacturer": "Huawei",
+    "category": "Smartphones",
+    "year": 2025,
+    "kind": "CONCEPT",
+    "modelText": "pura 80 ultra",
+    "candidates": [
+      {
+        "slug": "huawei_pura_80_ultra_5g-13944",
+        "name": "huawei pura 80 ultra 5g",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "realme-gt-8-pro",
+    "model": "Realme GT 8 Pro",
+    "manufacturer": "Realme",
+    "category": "Smartphones",
+    "year": 2025,
+    "kind": "CONCEPT",
+    "modelText": "gt 8 pro",
+    "candidates": []
+  },
+  {
+    "id": "vivo-x300",
+    "model": "X300",
+    "manufacturer": "Vivo",
+    "category": "Smartphones",
+    "year": 2025,
+    "kind": "CONCEPT",
+    "modelText": "x300",
+    "candidates": []
+  },
+  {
+    "id": "sony-xperia-1-vii",
+    "model": "Xperia 1 VII",
+    "manufacturer": "Sony",
+    "category": "Smartphones",
+    "year": 2025,
+    "kind": "CONCEPT",
+    "modelText": "xperia 1 vii",
+    "candidates": [
+      {
+        "slug": "sony_xperia_1_vii_5g-13843",
+        "name": "sony xperia 1 vii 5g",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-17",
+    "model": "iPhone 17",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2025,
+    "kind": "VERIFIED",
+    "modelText": "iphone 17",
+    "candidates": []
+  },
+  {
+    "id": "iqoo-15",
+    "model": "iQOO 15",
+    "manufacturer": "iQOO",
+    "category": "Smartphones",
+    "year": 2025,
+    "kind": "CONCEPT",
+    "modelText": "15",
+    "candidates": []
+  },
+  {
+    "id": "dji-air-3s",
+    "model": "Air 3S",
+    "manufacturer": "DJI",
+    "category": "Drones & Aerial Imaging",
+    "year": 2024,
+    "kind": "VERIFIED",
+    "modelText": "air 3s",
+    "candidates": []
+  },
+  {
+    "id": "cmf-phone-1",
+    "model": "CMF Phone 1",
+    "manufacturer": "CMF",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "phone 1",
+    "candidates": [
+      {
+        "slug": "nothing_cmf_phone_1-13122",
+        "name": "nothing cmf phone 1",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "motorola-edge-50-ultra",
+    "model": "Edge 50 Ultra",
+    "manufacturer": "Motorola",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "edge 50 ultra",
+    "candidates": [
+      {
+        "slug": "motorola_edge_50_ultra-12919",
+        "name": "motorola edge 50 ultra",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "oppo-find-x7",
+    "model": "Find X7",
+    "manufacturer": "OPPO",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "find x7",
+    "candidates": [
+      {
+        "slug": "oppo_find_x7-12778",
+        "name": "oppo find x7",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "oppo-find-x7-ultra",
+    "model": "Find X7 Ultra",
+    "manufacturer": "OPPO",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "find x7 ultra",
+    "candidates": [
+      {
+        "slug": "oppo_find_x7_ultra-12752",
+        "name": "oppo find x7 ultra",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "oppo-find-x8",
+    "model": "Find X8",
+    "manufacturer": "OPPO",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "find x8",
+    "candidates": [
+      {
+        "slug": "oppo_find_x8-13407",
+        "name": "oppo find x8",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "framework-laptop-16",
+    "model": "Framework Laptop 16",
+    "manufacturer": "Framework",
+    "category": "Laptops & Ultrabooks",
+    "year": 2024,
+    "kind": "UNAVAILABLE",
+    "modelText": "laptop 16",
+    "candidates": []
+  },
+  {
+    "id": "samsung-galaxy-s24",
+    "model": "Galaxy S24",
+    "manufacturer": "Samsung",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "galaxy s24",
+    "candidates": [
+      {
+        "slug": "samsung_galaxy_s24-12773",
+        "name": "samsung galaxy s24",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-s24-ultra",
+    "model": "Galaxy S24 Ultra",
+    "manufacturer": "Samsung",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "VERIFIED",
+    "modelText": "galaxy s24 ultra",
+    "candidates": [
+      {
+        "slug": "samsung_galaxy_s24_ultra-12771",
+        "name": "samsung galaxy s24 ultra",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "energizer-hard-case-p28k",
+    "model": "Hard Case P28K",
+    "manufacturer": "Energizer",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "hard case p28k",
+    "candidates": [
+      {
+        "slug": "energizer_hard_case_p28k-12825",
+        "name": "energizer hard case p28k",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "apple-macbook-air-13-m3",
+    "model": "MacBook Air 13-inch (M3)",
+    "manufacturer": "Apple",
+    "category": "Laptops & Ultrabooks",
+    "year": 2024,
+    "kind": "UNAVAILABLE",
+    "modelText": "macbook air 13 inch m3",
+    "candidates": []
+  },
+  {
+    "id": "honor-magic6-pro",
+    "model": "Magic6 Pro",
+    "manufacturer": "Honor",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "magic6 pro",
+    "candidates": [
+      {
+        "slug": "honor_magic6_pro-12786",
+        "name": "honor magic6 pro",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "huawei-mate-xt-ultimate",
+    "model": "Mate XT Ultimate Design",
+    "manufacturer": "Huawei",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "mate xt ultimate design",
+    "candidates": []
+  },
+  {
+    "id": "infinix-note-40-pro",
+    "model": "Note 40 Pro",
+    "manufacturer": "Infinix",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "note 40 pro",
+    "candidates": [
+      {
+        "slug": "infinix_note_40_pro-12875",
+        "name": "infinix note 40 pro",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "infinix_note_40_pro_4g-12876",
+        "name": "infinix note 40 pro 4g",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "oneplus-12",
+    "model": "OnePlus 12",
+    "manufacturer": "OnePlus",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "12",
+    "candidates": [
+      {
+        "slug": "oneplus_12-12725",
+        "name": "oneplus 12",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "oneplus-13",
+    "model": "OnePlus 13",
+    "manufacturer": "OnePlus",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "13",
+    "candidates": [
+      {
+        "slug": "oneplus_13-13477",
+        "name": "oneplus 13",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "poco-f6-pro",
+    "model": "POCO F6 Pro",
+    "manufacturer": "POCO",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "f6 pro",
+    "candidates": []
+  },
+  {
+    "id": "poco-x6-pro",
+    "model": "POCO X6 Pro",
+    "manufacturer": "POCO",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "x6 pro",
+    "candidates": []
+  },
+  {
+    "id": "nothing-phone-2a",
+    "model": "Phone (2a)",
+    "manufacturer": "Nothing",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "phone 2a",
+    "candidates": [
+      {
+        "slug": "nothing_phone_(2a)-12760",
+        "name": "nothing phone (2a)",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "nothing-phone-2a-plus",
+    "model": "Phone (2a) Plus",
+    "manufacturer": "Nothing",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "phone 2a plus",
+    "candidates": [
+      {
+        "slug": "nothing_phone_(2a)_plus-13243",
+        "name": "nothing phone (2a) plus",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "asus-rog-phone-8-pro",
+    "model": "Phone 8 Pro",
+    "manufacturer": "ASUS ROG",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "VERIFIED",
+    "modelText": "phone 8 pro",
+    "candidates": [
+      {
+        "slug": "asus_rog_phone_8_pro-12746",
+        "name": "asus rog phone 8 pro",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "google-pixel-9",
+    "model": "Pixel 9",
+    "manufacturer": "Google",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "pixel 9",
+    "candidates": [
+      {
+        "slug": "google_pixel_9-13219",
+        "name": "google pixel 9",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "google-pixel-9-pro",
+    "model": "Pixel 9 Pro",
+    "manufacturer": "Google",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "pixel 9 pro",
+    "candidates": [
+      {
+        "slug": "google_pixel_9_pro-13218",
+        "name": "google pixel 9 pro",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "google_pixel_9_pro_xl-13217",
+        "name": "google pixel 9 pro xl",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "realme-12-pro-plus",
+    "model": "Realme 12 Pro+",
+    "manufacturer": "Realme",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "12 pro plus",
+    "candidates": [
+      {
+        "slug": "realme_12_pro+-12804",
+        "name": "realme 12 pro+",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "realme-gt-5-pro",
+    "model": "Realme GT 5 Pro",
+    "manufacturer": "Realme",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "gt 5 pro",
+    "candidates": []
+  },
+  {
+    "id": "realme-gt-7-pro",
+    "model": "Realme GT 7 Pro",
+    "manufacturer": "Realme",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "gt 7 pro",
+    "candidates": [
+      {
+        "slug": "realme_gt_7_pro-13470",
+        "name": "realme gt 7 pro",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "redmi-note-13-pro-plus",
+    "model": "Redmi Note 13 Pro+",
+    "manufacturer": "Redmi",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "VERIFIED",
+    "modelText": "note 13 pro plus",
+    "candidates": [
+      {
+        "slug": "xiaomi_redmi_note_13_pro+-12572",
+        "name": "xiaomi redmi note 13 pro+",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "redmi-note-14-5g",
+    "model": "Redmi Note 14 5G",
+    "manufacturer": "Redmi",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "note 14",
+    "candidates": [
+      {
+        "slug": "xiaomi_redmi_note_14-13559",
+        "name": "xiaomi redmi note 14",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_redmi_note_14_(china)-13366",
+        "name": "xiaomi redmi note 14 (china)",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_redmi_note_14_5g_(global)-13615",
+        "name": "xiaomi redmi note 14 5g (global)",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_redmi_note_14_4g_(global)-13616",
+        "name": "xiaomi redmi note 14 4g (global)",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "oppo-reno-12",
+    "model": "Reno 12",
+    "manufacturer": "OPPO",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "reno 12",
+    "candidates": []
+  },
+  {
+    "id": "hmd-skyline",
+    "model": "Skyline",
+    "manufacturer": "HMD",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "skyline",
+    "candidates": [
+      {
+        "slug": "hmd_skyline-13153",
+        "name": "hmd skyline",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "hp-spectre-x360-14",
+    "model": "Spectre x360 14",
+    "manufacturer": "HP Inc.",
+    "category": "Laptops & Ultrabooks",
+    "year": 2024,
+    "kind": "UNAVAILABLE",
+    "modelText": "spectre x360 14",
+    "candidates": []
+  },
+  {
+    "id": "microsoft-surface-pro-10",
+    "model": "Surface Pro 10",
+    "manufacturer": "Microsoft",
+    "category": "Tablets & E-Readers",
+    "year": 2024,
+    "kind": "UNAVAILABLE",
+    "modelText": "surface pro 10",
+    "candidates": []
+  },
+  {
+    "id": "acer-swift-go-14",
+    "model": "Swift Go 14",
+    "manufacturer": "Acer",
+    "category": "Laptops & Ultrabooks",
+    "year": 2024,
+    "kind": "UNAVAILABLE",
+    "modelText": "swift go 14",
+    "candidates": []
+  },
+  {
+    "id": "lenovo-thinkpad-x1-carbon-gen-12",
+    "model": "ThinkPad X1 Carbon Gen 12",
+    "manufacturer": "Lenovo",
+    "category": "Laptops & Ultrabooks",
+    "year": 2024,
+    "kind": "UNAVAILABLE",
+    "modelText": "thinkpad x1 carbon gen 12",
+    "candidates": []
+  },
+  {
+    "id": "apple-vision-pro",
+    "model": "Vision Pro",
+    "manufacturer": "Apple",
+    "category": "XR & Spatial Computing",
+    "year": 2024,
+    "kind": "VERIFIED",
+    "modelText": "vision pro",
+    "candidates": []
+  },
+  {
+    "id": "vivo-x100-pro",
+    "model": "Vivo X100 Pro",
+    "manufacturer": "Vivo",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "x100 pro",
+    "candidates": [
+      {
+        "slug": "vivo_x100_pro-12694",
+        "name": "vivo x100 pro",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "vivo-x200",
+    "model": "X200",
+    "manufacturer": "Vivo",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "x200",
+    "candidates": [
+      {
+        "slug": "vivo_x200-13433",
+        "name": "vivo x200",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "xiaomi-14-ultra",
+    "model": "Xiaomi 14 Ultra",
+    "manufacturer": "Xiaomi",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "VERIFIED",
+    "modelText": "14 ultra",
+    "candidates": [
+      {
+        "slug": "xiaomi_14_ultra-12827",
+        "name": "xiaomi 14 ultra",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "xiaomi-15",
+    "model": "Xiaomi 15",
+    "manufacturer": "Xiaomi",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "15",
+    "candidates": [
+      {
+        "slug": "xiaomi_15-13472",
+        "name": "xiaomi 15",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "sony-xperia-1-vi",
+    "model": "Xperia 1 VI",
+    "manufacturer": "Sony",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "xperia 1 vi",
+    "candidates": [
+      {
+        "slug": "sony_xperia_1_vi-13003",
+        "name": "sony xperia 1 vi",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "asus-zenfone-11-ultra",
+    "model": "Zenfone 11 Ultra",
+    "manufacturer": "ASUS",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "zenfone 11 ultra",
+    "candidates": [
+      {
+        "slug": "asus_zenfone_11_ultra-12820",
+        "name": "asus zenfone 11 ultra",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "apple-ipad-pro-13-m4",
+    "model": "iPad Pro 13-inch (M4)",
+    "manufacturer": "Apple",
+    "category": "Tablets & E-Readers",
+    "year": 2024,
+    "kind": "VERIFIED",
+    "modelText": "ipad pro 13 inch m4",
+    "candidates": []
+  },
+  {
+    "id": "apple-iphone-16",
+    "model": "iPhone 16",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "VERIFIED",
+    "modelText": "iphone 16",
+    "candidates": [
+      {
+        "slug": "apple_iphone_16-13317",
+        "name": "apple iphone 16",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-16-pro",
+    "model": "iPhone 16 Pro",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "VERIFIED",
+    "modelText": "iphone 16 pro",
+    "candidates": [
+      {
+        "slug": "apple_iphone_16_pro-13315",
+        "name": "apple iphone 16 pro",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "iqoo-13",
+    "model": "iQOO 13",
+    "manufacturer": "iQOO",
+    "category": "Smartphones",
+    "year": 2024,
+    "kind": "CONCEPT",
+    "modelText": "13",
+    "candidates": [
+      {
+        "slug": "vivo_iqoo_13-13462",
+        "name": "vivo iqoo 13",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "iqoo-12",
+    "model": "12",
+    "manufacturer": "iQOO",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "12",
+    "candidates": [
+      {
+        "slug": "vivo_iqoo_12-12691",
+        "name": "vivo iqoo 12",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "meizu-21",
+    "model": "21",
+    "manufacturer": "Meizu",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "21",
+    "candidates": [
+      {
+        "slug": "meizu_21-12719",
+        "name": "meizu 21",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "meizu_21_note-13007",
+        "name": "meizu 21 note",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "meizu_note_21-13342",
+        "name": "meizu note 21",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "meizu_mblu_21-13530",
+        "name": "meizu mblu 21",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "tcl-40-se",
+    "model": "40 SE",
+    "manufacturer": "TCL",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "40 se",
+    "candidates": [
+      {
+        "slug": "tcl_40_se-12058",
+        "name": "tcl 40 se",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "redmagic-9-pro",
+    "model": "9 Pro",
+    "manufacturer": "REDMAGIC",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "9 pro",
+    "candidates": []
+  },
+  {
+    "id": "lava-agni-2",
+    "model": "Agni 2 5G",
+    "manufacturer": "Lava",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "agni 2",
+    "candidates": [
+      {
+        "slug": "lava_agni_2-12271",
+        "name": "lava agni 2",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "apple-airpods-pro-2-usbc",
+    "model": "AirPods Pro (2nd Gen, USB-C)",
+    "manufacturer": "Apple",
+    "category": "Audio, Earbuds & Headphones",
+    "year": 2023,
+    "kind": "UNAVAILABLE",
+    "modelText": "airpods pro 2nd gen usb c",
+    "candidates": []
+  },
+  {
+    "id": "apple-watch-ultra-2",
+    "model": "Apple Watch Ultra 2",
+    "manufacturer": "Apple",
+    "category": "Wearables & Smartwatches",
+    "year": 2023,
+    "kind": "UNAVAILABLE",
+    "modelText": "watch ultra 2",
+    "candidates": [
+      {
+        "slug": "apple_watch_ultra_2-12560",
+        "name": "apple watch ultra 2",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "sharp-aquos-r8-pro",
+    "model": "Aquos R8 Pro",
+    "manufacturer": "Sharp",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "aquos r8 pro",
+    "candidates": []
+  },
+  {
+    "id": "ulefone-armor-24",
+    "model": "Armor 24",
+    "manufacturer": "Ulefone",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "armor 24",
+    "candidates": [
+      {
+        "slug": "ulefone_armor_24-12602",
+        "name": "ulefone armor 24",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "zte-axon-50-ultra",
+    "model": "Axon 50 Ultra",
+    "manufacturer": "ZTE",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "axon 50 ultra",
+    "candidates": [
+      {
+        "slug": "zte_axon_50_ultra-12228",
+        "name": "zte axon 50 ultra",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "blackview-bv9300",
+    "model": "BV9300",
+    "manufacturer": "Blackview",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "bv9300",
+    "candidates": [
+      {
+        "slug": "blackview_bv9300-12266",
+        "name": "blackview bv9300",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "oppo-find-x6",
+    "model": "Find X6",
+    "manufacturer": "OPPO",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "find x6",
+    "candidates": [
+      {
+        "slug": "oppo_find_x6-12106",
+        "name": "oppo find x6",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-s23",
+    "model": "Galaxy S23",
+    "manufacturer": "Samsung",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "galaxy s23",
+    "candidates": [
+      {
+        "slug": "samsung_galaxy_s23-12082",
+        "name": "samsung galaxy s23",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-tab-s9-ultra",
+    "model": "Galaxy Tab S9 Ultra",
+    "manufacturer": "Samsung",
+    "category": "Tablets & E-Readers",
+    "year": 2023,
+    "kind": "UNAVAILABLE",
+    "modelText": "galaxy tab s9 ultra",
+    "candidates": [
+      {
+        "slug": "samsung_galaxy_tab_s9_ultra-12217",
+        "name": "samsung galaxy tab s9 ultra",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-watch-6-classic",
+    "model": "Galaxy Watch 6 Classic (47mm)",
+    "manufacturer": "Samsung",
+    "category": "Wearables & Smartwatches",
+    "year": 2023,
+    "kind": "UNAVAILABLE",
+    "modelText": "galaxy watch 6 classic 47mm",
+    "candidates": []
+  },
+  {
+    "id": "gopro-hero-12-black",
+    "model": "HERO12 Black",
+    "manufacturer": "GoPro",
+    "category": "Cameras & Imaging",
+    "year": 2023,
+    "kind": "UNAVAILABLE",
+    "modelText": "hero12 black",
+    "candidates": []
+  },
+  {
+    "id": "honor-magic5-pro",
+    "model": "Magic5 Pro",
+    "manufacturer": "Honor",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "magic5 pro",
+    "candidates": [
+      {
+        "slug": "honor_magic5_pro-12148",
+        "name": "honor magic5 pro",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "huawei-mate-60-pro",
+    "model": "Mate 60 Pro",
+    "manufacturer": "Huawei",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "mate 60 pro",
+    "candidates": [
+      {
+        "slug": "huawei_mate_60_pro-12530",
+        "name": "huawei mate 60 pro",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "dji-mini-4-pro",
+    "model": "Mini 4 Pro",
+    "manufacturer": "DJI",
+    "category": "Drones & Aerial Imaging",
+    "year": 2023,
+    "kind": "VERIFIED",
+    "modelText": "mini 4 pro",
+    "candidates": []
+  },
+  {
+    "id": "nikon-z8",
+    "model": "Nikon Z8",
+    "manufacturer": "Nikon",
+    "category": "Cameras & Imaging",
+    "year": 2023,
+    "kind": "VERIFIED",
+    "modelText": "z8",
+    "candidates": []
+  },
+  {
+    "id": "nokia-g22",
+    "model": "Nokia G22 QuickFix",
+    "manufacturer": "Nokia",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "g22 quickfix",
+    "candidates": []
+  },
+  {
+    "id": "nothing-phone-2",
+    "model": "Nothing Phone (2)",
+    "manufacturer": "Nothing",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "VERIFIED",
+    "modelText": "phone 2",
+    "candidates": [
+      {
+        "slug": "nothing_phone_(2)-12386",
+        "name": "nothing phone (2)",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "oneplus-11",
+    "model": "OnePlus 11",
+    "manufacturer": "OnePlus",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "11",
+    "candidates": [
+      {
+        "slug": "oneplus_11-11893",
+        "name": "oneplus 11",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "oneplus-open",
+    "model": "OnePlus Open",
+    "manufacturer": "OnePlus",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "open",
+    "candidates": [
+      {
+        "slug": "oneplus_open-12619",
+        "name": "oneplus open",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "oneplus_open_2-13597",
+        "name": "oneplus open 2",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "huawei-p60-pro",
+    "model": "P60 Pro",
+    "manufacturer": "Huawei",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "p60 pro",
+    "candidates": [
+      {
+        "slug": "huawei_p60_pro-12172",
+        "name": "huawei p60 pro",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "poco-f5",
+    "model": "POCO F5",
+    "manufacturer": "POCO",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "f5",
+    "candidates": []
+  },
+  {
+    "id": "poco-x5-pro",
+    "model": "POCO X5 Pro",
+    "manufacturer": "POCO",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "x5 pro",
+    "candidates": []
+  },
+  {
+    "id": "tecno-phantom-x2-pro",
+    "model": "Phantom X2 Pro",
+    "manufacturer": "Tecno",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "phantom x2 pro",
+    "candidates": [
+      {
+        "slug": "tecno_phantom_x2_pro-12010",
+        "name": "tecno phantom x2 pro",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "google-pixel-8",
+    "model": "Pixel 8",
+    "manufacturer": "Google",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "pixel 8",
+    "candidates": [
+      {
+        "slug": "google_pixel_8-12546",
+        "name": "google pixel 8",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "google-pixel-watch-2",
+    "model": "Pixel Watch 2",
+    "manufacturer": "Google",
+    "category": "Wearables & Smartwatches",
+    "year": 2023,
+    "kind": "UNAVAILABLE",
+    "modelText": "pixel watch 2",
+    "candidates": [
+      {
+        "slug": "google_pixel_watch_2-12547",
+        "name": "google pixel watch 2",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "sony-playstation-5-slim",
+    "model": "PlayStation 5 Slim",
+    "manufacturer": "Sony",
+    "category": "Gaming Consoles & Handhelds",
+    "year": 2023,
+    "kind": "UNAVAILABLE",
+    "modelText": "playstation 5 slim",
+    "candidates": []
+  },
+  {
+    "id": "meta-quest-3",
+    "model": "Quest 3",
+    "manufacturer": "Meta",
+    "category": "XR & Spatial Computing",
+    "year": 2023,
+    "kind": "VERIFIED",
+    "modelText": "quest 3",
+    "candidates": []
+  },
+  {
+    "id": "bose-quietcomfort-ultra",
+    "model": "QuietComfort Ultra Headphones",
+    "manufacturer": "Bose",
+    "category": "Audio, Earbuds & Headphones",
+    "year": 2023,
+    "kind": "UNAVAILABLE",
+    "modelText": "quietcomfort ultra headphones",
+    "candidates": []
+  },
+  {
+    "id": "asus-rog-ally-z1-extreme",
+    "model": "ROG Ally (Z1 Extreme)",
+    "manufacturer": "ASUS",
+    "category": "Gaming Consoles & Handhelds",
+    "year": 2023,
+    "kind": "UNAVAILABLE",
+    "modelText": "rog ally z1 extreme",
+    "candidates": []
+  },
+  {
+    "id": "motorola-razr-40-ultra",
+    "model": "Razr 40 Ultra",
+    "manufacturer": "Motorola",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "razr 40 ultra",
+    "candidates": [
+      {
+        "slug": "motorola_razr_40_ultra-12169",
+        "name": "motorola razr 40 ultra",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "realme-gt3",
+    "model": "Realme GT3",
+    "manufacturer": "Realme",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "gt3",
+    "candidates": [
+      {
+        "slug": "realme_gt3-12120",
+        "name": "realme gt3",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "oppo-reno-10",
+    "model": "Reno 10",
+    "manufacturer": "OPPO",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "reno 10",
+    "candidates": []
+  },
+  {
+    "id": "benco-s1",
+    "model": "S1",
+    "manufacturer": "Benco",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "s1",
+    "candidates": []
+  },
+  {
+    "id": "doogee-s110",
+    "model": "S110",
+    "manufacturer": "Doogee",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "s110",
+    "candidates": [
+      {
+        "slug": "doogee_s110-12509",
+        "name": "doogee s110",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "itel-s23-plus",
+    "model": "S23+",
+    "manufacturer": "itel",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "s23 plus",
+    "candidates": [
+      {
+        "slug": "itel_s23+-12571",
+        "name": "itel s23+",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "valve-steam-deck-oled",
+    "model": "Steam Deck OLED",
+    "manufacturer": "Valve",
+    "category": "Gaming Consoles & Handhelds",
+    "year": 2023,
+    "kind": "UNAVAILABLE",
+    "modelText": "steam deck oled",
+    "candidates": []
+  },
+  {
+    "id": "htc-u23-pro",
+    "model": "U23 Pro",
+    "manufacturer": "HTC",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "u23 pro",
+    "candidates": [
+      {
+        "slug": "htc_u23_pro-12269",
+        "name": "htc u23 pro",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "vivo-x100",
+    "model": "X100",
+    "manufacturer": "Vivo",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "x100",
+    "candidates": [
+      {
+        "slug": "vivo_x100-12695",
+        "name": "vivo x100",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "dell-xps-15-9530",
+    "model": "XPS 15 (9530)",
+    "manufacturer": "Dell",
+    "category": "Laptops & Ultrabooks",
+    "year": 2023,
+    "kind": "UNAVAILABLE",
+    "modelText": "xps 15 9530",
+    "candidates": []
+  },
+  {
+    "id": "nokia-xr21",
+    "model": "XR21",
+    "manufacturer": "Nokia",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "xr21",
+    "candidates": [
+      {
+        "slug": "nokia_xr21-12244",
+        "name": "nokia xr21",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "sony-xperia-1-v",
+    "model": "Xperia 1 V",
+    "manufacturer": "Sony",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "xperia 1 v",
+    "candidates": [
+      {
+        "slug": "sony_xperia_1_v-12263",
+        "name": "sony xperia 1 v",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "nubia-z60-ultra",
+    "model": "Z60 Ultra",
+    "manufacturer": "Nubia",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "z60 ultra",
+    "candidates": []
+  },
+  {
+    "id": "asus-zenfone-10",
+    "model": "Zenfone 10",
+    "manufacturer": "ASUS",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "zenfone 10",
+    "candidates": [
+      {
+        "slug": "asus_zenfone_10-12380",
+        "name": "asus zenfone 10",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "apple-imac-24-m3",
+    "model": "iMac 24-inch (M3)",
+    "manufacturer": "Apple",
+    "category": "Desktops & All-in-Ones",
+    "year": 2023,
+    "kind": "UNAVAILABLE",
+    "modelText": "imac 24 inch m3",
+    "candidates": []
+  },
+  {
+    "id": "apple-iphone-15",
+    "model": "iPhone 15",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "VERIFIED",
+    "modelText": "iphone 15",
+    "candidates": [
+      {
+        "slug": "apple_iphone_15-12559",
+        "name": "apple iphone 15",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "iqoo-11",
+    "model": "iQOO 11",
+    "manufacturer": "iQOO",
+    "category": "Smartphones",
+    "year": 2023,
+    "kind": "CONCEPT",
+    "modelText": "11",
+    "candidates": [
+      {
+        "slug": "vivo_iqoo_11-11960",
+        "name": "vivo iqoo 11",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "black-shark-5-pro",
+    "model": "5 Pro",
+    "manufacturer": "Black Shark",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "CONCEPT",
+    "modelText": "5 pro",
+    "candidates": []
+  },
+  {
+    "id": "cellecor-e2",
+    "model": "E2",
+    "manufacturer": "Cellecor",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "CONCEPT",
+    "modelText": "e2",
+    "candidates": []
+  },
+  {
+    "id": "canon-eos-r6-mark-ii",
+    "model": "EOS R6 Mark II",
+    "manufacturer": "Canon",
+    "category": "Cameras & Imaging",
+    "year": 2022,
+    "kind": "VERIFIED",
+    "modelText": "eos r6 mark ii",
+    "candidates": []
+  },
+  {
+    "id": "amazon-echo-dot-5",
+    "model": "Echo Dot (5th Gen)",
+    "manufacturer": "Amazon",
+    "category": "Smart Home & IoT",
+    "year": 2022,
+    "kind": "VERIFIED",
+    "modelText": "echo dot 5th gen",
+    "candidates": []
+  },
+  {
+    "id": "oppo-find-x5",
+    "model": "Find X5",
+    "manufacturer": "OPPO",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "CONCEPT",
+    "modelText": "find x5",
+    "candidates": [
+      {
+        "slug": "oppo_find_x5-11378",
+        "name": "oppo find x5",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-buds-2-pro",
+    "model": "Galaxy Buds 2 Pro",
+    "manufacturer": "Samsung",
+    "category": "Audio, Earbuds & Headphones",
+    "year": 2022,
+    "kind": "UNAVAILABLE",
+    "modelText": "galaxy buds 2 pro",
+    "candidates": []
+  },
+  {
+    "id": "samsung-galaxy-s22",
+    "model": "Galaxy S22",
+    "manufacturer": "Samsung",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "CONCEPT",
+    "modelText": "galaxy s22",
+    "candidates": [
+      {
+        "slug": "samsung_galaxy_s22_5g-11253",
+        "name": "samsung galaxy s22 5g",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "micromax-in-note-2",
+    "model": "In Note 2",
+    "manufacturer": "Micromax",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "CONCEPT",
+    "modelText": "in note 2",
+    "candidates": [
+      {
+        "slug": "micromax_in_note_2-11332",
+        "name": "micromax in note 2",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "honor-magic4-pro",
+    "model": "Magic4 Pro",
+    "manufacturer": "Honor",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "CONCEPT",
+    "modelText": "magic4 pro",
+    "candidates": [
+      {
+        "slug": "honor_magic4_pro-11390",
+        "name": "honor magic4 pro",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "oneplus-10-pro",
+    "model": "OnePlus 10 Pro",
+    "manufacturer": "OnePlus",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "CONCEPT",
+    "modelText": "10 pro",
+    "candidates": [
+      {
+        "slug": "oneplus_10_pro-11234",
+        "name": "oneplus 10 pro",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "poco-f4-gt",
+    "model": "POCO F4 GT",
+    "manufacturer": "POCO",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "CONCEPT",
+    "modelText": "f4 gt",
+    "candidates": []
+  },
+  {
+    "id": "nothing-phone-1",
+    "model": "Phone (1)",
+    "manufacturer": "Nothing",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "CONCEPT",
+    "modelText": "phone 1",
+    "candidates": [
+      {
+        "slug": "nothing_phone_(1)-11636",
+        "name": "nothing phone (1)",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "nothing_cmf_phone_1-13122",
+        "name": "nothing cmf phone 1",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "google-pixel-7",
+    "model": "Pixel 7",
+    "manufacturer": "Google",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "CONCEPT",
+    "modelText": "pixel 7",
+    "candidates": [
+      {
+        "slug": "google_pixel_7-11903",
+        "name": "google pixel 7",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "realme-gt-2-pro",
+    "model": "Realme GT 2 Pro",
+    "manufacturer": "Realme",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "CONCEPT",
+    "modelText": "gt 2 pro",
+    "candidates": []
+  },
+  {
+    "id": "redmi-note-12-5g",
+    "model": "Redmi Note 12 5G",
+    "manufacturer": "Redmi",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "CONCEPT",
+    "modelText": "note 12",
+    "candidates": [
+      {
+        "slug": "xiaomi_redmi_note_12-12063",
+        "name": "xiaomi redmi note 12",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_redmi_note_12_4g-12188",
+        "name": "xiaomi redmi note 12 4g",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_redmi_note_12_turbo-12181",
+        "name": "xiaomi redmi note 12 turbo",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_redmi_note_12_(china)-11956",
+        "name": "xiaomi redmi note 12 (china)",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_redmi_note_12_discovery-11953",
+        "name": "xiaomi redmi note 12 discovery",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "sony-wh-1000xm5",
+    "model": "Sony WH-1000XM5",
+    "manufacturer": "Sony",
+    "category": "Audio, Earbuds & Headphones",
+    "year": 2022,
+    "kind": "UNAVAILABLE",
+    "modelText": "wh 1000xm5",
+    "candidates": []
+  },
+  {
+    "id": "oukitel-wp19",
+    "model": "WP19",
+    "manufacturer": "Oukitel",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "CONCEPT",
+    "modelText": "wp19",
+    "candidates": [
+      {
+        "slug": "oukitel_wp19-12665",
+        "name": "oukitel wp19",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "bambu-lab-x1-carbon",
+    "model": "X1 Carbon",
+    "manufacturer": "Bambu Lab",
+    "category": "3D Printing & Fabrication",
+    "year": 2022,
+    "kind": "VERIFIED",
+    "modelText": "x1 carbon",
+    "candidates": []
+  },
+  {
+    "id": "vivo-x80",
+    "model": "X80",
+    "manufacturer": "Vivo",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "CONCEPT",
+    "modelText": "x80",
+    "candidates": [
+      {
+        "slug": "vivo_x80-11492",
+        "name": "vivo x80",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "vivo-x90",
+    "model": "X90",
+    "manufacturer": "Vivo",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "CONCEPT",
+    "modelText": "x90",
+    "candidates": [
+      {
+        "slug": "vivo_x90-11990",
+        "name": "vivo x90",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "xiaomi-13",
+    "model": "Xiaomi 13",
+    "manufacturer": "Xiaomi",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "CONCEPT",
+    "modelText": "13",
+    "candidates": [
+      {
+        "slug": "xiaomi_13-12013",
+        "name": "xiaomi 13",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_redmi_13-13102",
+        "name": "xiaomi redmi 13",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_redmi_13_5g-13157",
+        "name": "xiaomi redmi 13 5g",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "sony-xperia-1-iv",
+    "model": "Xperia 1 IV",
+    "manufacturer": "Sony",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "CONCEPT",
+    "modelText": "xperia 1 iv",
+    "candidates": [
+      {
+        "slug": "sony_xperia_1_iv-11521",
+        "name": "sony xperia 1 iv",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "lenovo-legion-y90",
+    "model": "Y90",
+    "manufacturer": "Lenovo Legion",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "CONCEPT",
+    "modelText": "y90",
+    "candidates": [
+      {
+        "slug": "lenovo_legion_y90-11331",
+        "name": "lenovo legion y90",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "asus-zenfone-9",
+    "model": "Zenfone 9",
+    "manufacturer": "ASUS",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "CONCEPT",
+    "modelText": "zenfone 9",
+    "candidates": [
+      {
+        "slug": "asus_zenfone_9-11656",
+        "name": "asus zenfone 9",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-14",
+    "model": "iPhone 14",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "VERIFIED",
+    "modelText": "iphone 14",
+    "candidates": [
+      {
+        "slug": "apple_iphone_14-11861",
+        "name": "apple iphone 14",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "iqoo-9",
+    "model": "iQOO 9",
+    "manufacturer": "iQOO",
+    "category": "Smartphones",
+    "year": 2022,
+    "kind": "CONCEPT",
+    "modelText": "9",
+    "candidates": [
+      {
+        "slug": "vivo_iqoo_9-11375",
+        "name": "vivo iqoo 9",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "vivo_iqoo_9_(china)-11310",
+        "name": "vivo iqoo 9 (china)",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "coolpad-cool-20-pro",
+    "model": "Cool 20 Pro",
+    "manufacturer": "Coolpad",
+    "category": "Smartphones",
+    "year": 2021,
+    "kind": "CONCEPT",
+    "modelText": "cool 20 pro",
+    "candidates": [
+      {
+        "slug": "coolpad_cool_20_pro-11256",
+        "name": "coolpad cool 20 pro",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "dyson-v15-detect",
+    "model": "Dyson V15 Detect",
+    "manufacturer": "Dyson",
+    "category": "Appliances & Home Hardware",
+    "year": 2021,
+    "kind": "UNAVAILABLE",
+    "modelText": "v15 detect",
+    "candidates": []
+  },
+  {
+    "id": "oppo-find-x3",
+    "model": "Find X3",
+    "manufacturer": "OPPO",
+    "category": "Smartphones",
+    "year": 2021,
+    "kind": "CONCEPT",
+    "modelText": "find x3",
+    "candidates": [
+      {
+        "slug": "oppo_find_x3-10786",
+        "name": "oppo find x3",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-s21",
+    "model": "Galaxy S21",
+    "manufacturer": "Samsung",
+    "category": "Smartphones",
+    "year": 2021,
+    "kind": "CONCEPT",
+    "modelText": "galaxy s21",
+    "candidates": [
+      {
+        "slug": "samsung_galaxy_s21-10693",
+        "name": "samsung galaxy s21",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s21_5g-10626",
+        "name": "samsung galaxy s21 5g",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "honor-50",
+    "model": "Honor 50",
+    "manufacturer": "Honor",
+    "category": "Smartphones",
+    "year": 2021,
+    "kind": "CONCEPT",
+    "modelText": "50",
+    "candidates": [
+      {
+        "slug": "honor_50-10962",
+        "name": "honor 50",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "jio-jiophone-next",
+    "model": "JioPhone Next",
+    "manufacturer": "Jio",
+    "category": "Smartphones",
+    "year": 2021,
+    "kind": "CONCEPT",
+    "modelText": "jiophone next",
+    "candidates": []
+  },
+  {
+    "id": "nintendo-switch-oled",
+    "model": "Nintendo Switch OLED Model",
+    "manufacturer": "Nintendo",
+    "category": "Gaming Consoles & Handhelds",
+    "year": 2021,
+    "kind": "UNAVAILABLE",
+    "modelText": "switch oled model",
+    "candidates": []
+  },
+  {
+    "id": "oneplus-9-pro",
+    "model": "OnePlus 9 Pro",
+    "manufacturer": "OnePlus",
+    "category": "Smartphones",
+    "year": 2021,
+    "kind": "CONCEPT",
+    "modelText": "9 pro",
+    "candidates": [
+      {
+        "slug": "oneplus_9_pro-10806",
+        "name": "oneplus 9 pro",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "poco-f3",
+    "model": "POCO F3",
+    "manufacturer": "POCO",
+    "category": "Smartphones",
+    "year": 2021,
+    "kind": "CONCEPT",
+    "modelText": "f3",
+    "candidates": []
+  },
+  {
+    "id": "google-pixel-6",
+    "model": "Pixel 6",
+    "manufacturer": "Google",
+    "category": "Smartphones",
+    "year": 2021,
+    "kind": "CONCEPT",
+    "modelText": "pixel 6",
+    "candidates": [
+      {
+        "slug": "google_pixel_6-11037",
+        "name": "google pixel 6",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "realme-gt",
+    "model": "Realme GT",
+    "manufacturer": "Realme",
+    "category": "Smartphones",
+    "year": 2021,
+    "kind": "CONCEPT",
+    "modelText": "gt",
+    "candidates": [
+      {
+        "slug": "realme_gt_5g-10689",
+        "name": "realme gt 5g",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "realme_gt_6-13103",
+        "name": "realme gt 6",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "realme_gt_6t-13010",
+        "name": "realme gt 6t",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "realme_gt_neo2-11074",
+        "name": "realme gt neo2",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "realme_gt_neo6-12991",
+        "name": "realme gt neo6",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "redmi-note-10",
+    "model": "Redmi Note 10",
+    "manufacturer": "Redmi",
+    "category": "Smartphones",
+    "year": 2021,
+    "kind": "CONCEPT",
+    "modelText": "note 10",
+    "candidates": [
+      {
+        "slug": "xiaomi_redmi_note_10-10247",
+        "name": "xiaomi redmi note 10",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_redmi_note_10_5g-10768",
+        "name": "xiaomi redmi note 10 5g",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "nokia-x20",
+    "model": "X20",
+    "manufacturer": "Nokia",
+    "category": "Smartphones",
+    "year": 2021,
+    "kind": "CONCEPT",
+    "modelText": "x20",
+    "candidates": [
+      {
+        "slug": "nokia_x20-10838",
+        "name": "nokia x20",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "vivo-x60",
+    "model": "X60",
+    "manufacturer": "Vivo",
+    "category": "Smartphones",
+    "year": 2021,
+    "kind": "CONCEPT",
+    "modelText": "x60",
+    "candidates": [
+      {
+        "slug": "vivo_x60-10796",
+        "name": "vivo x60",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "vivo_x60_(china)-10657",
+        "name": "vivo x60 (china)",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "vivo-x70",
+    "model": "X70",
+    "manufacturer": "Vivo",
+    "category": "Smartphones",
+    "year": 2021,
+    "kind": "CONCEPT",
+    "modelText": "x70",
+    "candidates": [
+      {
+        "slug": "vivo_x70-11086",
+        "name": "vivo x70",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "asus-zenfone-8",
+    "model": "ZenFone 8",
+    "manufacturer": "ASUS",
+    "category": "Smartphones",
+    "year": 2021,
+    "kind": "CONCEPT",
+    "modelText": "zenfone 8",
+    "candidates": [
+      {
+        "slug": "asus_zenfone_8-10893",
+        "name": "asus zenfone 8",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-13",
+    "model": "iPhone 13",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2021,
+    "kind": "VERIFIED",
+    "modelText": "iphone 13",
+    "candidates": [
+      {
+        "slug": "apple_iphone_13-11103",
+        "name": "apple iphone 13",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "iqoo-7",
+    "model": "iQOO 7",
+    "manufacturer": "iQOO",
+    "category": "Smartphones",
+    "year": 2021,
+    "kind": "CONCEPT",
+    "modelText": "7",
+    "candidates": [
+      {
+        "slug": "vivo_iqoo_7-10674",
+        "name": "vivo iqoo 7",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "vivo_iqoo_7_(india)-10859",
+        "name": "vivo iqoo 7 (india)",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "iqoo-8",
+    "model": "iQOO 8",
+    "manufacturer": "iQOO",
+    "category": "Smartphones",
+    "year": 2021,
+    "kind": "CONCEPT",
+    "modelText": "8",
+    "candidates": [
+      {
+        "slug": "vivo_iqoo_8-11058",
+        "name": "vivo iqoo 8",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "motorola-edge-plus",
+    "model": "Edge+",
+    "manufacturer": "Motorola",
+    "category": "Smartphones",
+    "year": 2020,
+    "kind": "CONCEPT",
+    "modelText": "edge plus",
+    "candidates": [
+      {
+        "slug": "motorola_edge+_(2020)-10119",
+        "name": "motorola edge+ (2020)",
+        "score": 91,
+        "year": 2020
+      }
+    ]
+  },
+  {
+    "id": "oppo-find-x2",
+    "model": "Find X2",
+    "manufacturer": "OPPO",
+    "category": "Smartphones",
+    "year": 2020,
+    "kind": "CONCEPT",
+    "modelText": "find x2",
+    "candidates": [
+      {
+        "slug": "oppo_find_x2-10048",
+        "name": "oppo find x2",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-m31s",
+    "model": "Galaxy M31s",
+    "manufacturer": "Samsung",
+    "category": "Smartphones",
+    "year": 2020,
+    "kind": "CONCEPT",
+    "modelText": "galaxy m31s",
+    "candidates": [
+      {
+        "slug": "samsung_galaxy_m31s-10333",
+        "name": "samsung galaxy m31s",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-s20",
+    "model": "Galaxy S20",
+    "manufacturer": "Samsung",
+    "category": "Smartphones",
+    "year": 2020,
+    "kind": "CONCEPT",
+    "modelText": "galaxy s20",
+    "candidates": [
+      {
+        "slug": "samsung_galaxy_s20-10081",
+        "name": "samsung galaxy s20",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s20_5g-10044",
+        "name": "samsung galaxy s20 5g",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s20_5g_uw-10254",
+        "name": "samsung galaxy s20 5g uw",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "honor-30",
+    "model": "Honor 30",
+    "manufacturer": "Honor",
+    "category": "Smartphones",
+    "year": 2020,
+    "kind": "CONCEPT",
+    "modelText": "30",
+    "candidates": [
+      {
+        "slug": "honor_30-10188",
+        "name": "honor 30",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "honor_30_youth-10304",
+        "name": "honor 30 youth",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "honor_play_30-11520",
+        "name": "honor play 30",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "gionee-m12",
+    "model": "M12",
+    "manufacturer": "Gionee",
+    "category": "Smartphones",
+    "year": 2020,
+    "kind": "CONCEPT",
+    "modelText": "m12",
+    "candidates": [
+      {
+        "slug": "gionee_m12-10600",
+        "name": "gionee m12",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "huawei-mate-40-pro",
+    "model": "Mate 40 Pro",
+    "manufacturer": "Huawei",
+    "category": "Smartphones",
+    "year": 2020,
+    "kind": "CONCEPT",
+    "modelText": "mate 40 pro",
+    "candidates": [
+      {
+        "slug": "huawei_mate_40_pro-10528",
+        "name": "huawei mate 40 pro",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "huawei_mate_40_pro_4g-10985",
+        "name": "huawei mate 40 pro 4g",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "xiaomi-mi-10",
+    "model": "Mi 10",
+    "manufacturer": "Xiaomi",
+    "category": "Smartphones",
+    "year": 2020,
+    "kind": "CONCEPT",
+    "modelText": "mi 10",
+    "candidates": [
+      {
+        "slug": "xiaomi_mi_10_5g-10082",
+        "name": "xiaomi mi 10 5g",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_mi_10_youth_5g-10207",
+        "name": "xiaomi mi 10 youth 5g",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_mi_note_10-9936",
+        "name": "xiaomi mi note 10",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "oneplus-nord",
+    "model": "OnePlus Nord",
+    "manufacturer": "OnePlus",
+    "category": "Smartphones",
+    "year": 2020,
+    "kind": "CONCEPT",
+    "modelText": "nord",
+    "candidates": [
+      {
+        "slug": "oneplus_nord-10289",
+        "name": "oneplus nord",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "oneplus_nord_3-12135",
+        "name": "oneplus nord 3",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "oneplus_nord_4-13200",
+        "name": "oneplus nord 4",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "oneplus_nord_2t-11517",
+        "name": "oneplus nord 2t",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "oneplus_nord_ce3-11977",
+        "name": "oneplus nord ce3",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "poco-f2-pro",
+    "model": "POCO F2 Pro",
+    "manufacturer": "POCO",
+    "category": "Smartphones",
+    "year": 2020,
+    "kind": "CONCEPT",
+    "modelText": "f2 pro",
+    "candidates": []
+  },
+  {
+    "id": "poco-x2",
+    "model": "POCO X2",
+    "manufacturer": "POCO",
+    "category": "Smartphones",
+    "year": 2020,
+    "kind": "CONCEPT",
+    "modelText": "x2",
+    "candidates": []
+  },
+  {
+    "id": "google-pixel-5",
+    "model": "Pixel 5",
+    "manufacturer": "Google",
+    "category": "Smartphones",
+    "year": 2020,
+    "kind": "CONCEPT",
+    "modelText": "pixel 5",
+    "candidates": [
+      {
+        "slug": "google_pixel_5-10386",
+        "name": "google pixel 5",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "realme-x50-pro-5g",
+    "model": "Realme X50 Pro 5G",
+    "manufacturer": "Realme",
+    "category": "Smartphones",
+    "year": 2020,
+    "kind": "CONCEPT",
+    "modelText": "x50 pro",
+    "candidates": [
+      {
+        "slug": "realme_x50_pro_5g-10097",
+        "name": "realme x50 pro 5g",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "realme_x50_pro_player-10248",
+        "name": "realme x50 pro player",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "lg-wing-5g",
+    "model": "Wing 5G",
+    "manufacturer": "LG",
+    "category": "Smartphones",
+    "year": 2020,
+    "kind": "CONCEPT",
+    "modelText": "wing",
+    "candidates": [
+      {
+        "slug": "lg_wing_5g-10442",
+        "name": "lg wing 5g",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "vivo-x50",
+    "model": "X50",
+    "manufacturer": "Vivo",
+    "category": "Smartphones",
+    "year": 2020,
+    "kind": "CONCEPT",
+    "modelText": "x50",
+    "candidates": [
+      {
+        "slug": "vivo_x50-10356",
+        "name": "vivo x50",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "vivo_x50_5g-10271",
+        "name": "vivo x50 5g",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "microsoft-xbox-series-x",
+    "model": "Xbox Series X",
+    "manufacturer": "Microsoft",
+    "category": "Gaming Consoles & Handhelds",
+    "year": 2020,
+    "kind": "UNAVAILABLE",
+    "modelText": "xbox series x",
+    "candidates": []
+  },
+  {
+    "id": "sony-xperia-1-ii",
+    "model": "Xperia 1 II",
+    "manufacturer": "Sony",
+    "category": "Smartphones",
+    "year": 2020,
+    "kind": "CONCEPT",
+    "modelText": "xperia 1 ii",
+    "candidates": [
+      {
+        "slug": "sony_xperia_1_ii-10096",
+        "name": "sony xperia 1 ii",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-12",
+    "model": "iPhone 12",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2020,
+    "kind": "VERIFIED",
+    "modelText": "iphone 12",
+    "candidates": [
+      {
+        "slug": "apple_iphone_12-10509",
+        "name": "apple iphone 12",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "iqoo-3",
+    "model": "iQOO 3",
+    "manufacturer": "iQOO",
+    "category": "Smartphones",
+    "year": 2020,
+    "kind": "CONCEPT",
+    "modelText": "3",
+    "candidates": [
+      {
+        "slug": "vivo_iqoo_3_5g-10075",
+        "name": "vivo iqoo 3 5g",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "iqoo-5",
+    "model": "iQOO 5",
+    "manufacturer": "iQOO",
+    "category": "Smartphones",
+    "year": 2020,
+    "kind": "CONCEPT",
+    "modelText": "5",
+    "candidates": [
+      {
+        "slug": "vivo_iqoo_5_5g-10373",
+        "name": "vivo iqoo 5 5g",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "alcatel-1s",
+    "model": "1S",
+    "manufacturer": "Alcatel",
+    "category": "Smartphones",
+    "year": 2019,
+    "kind": "CONCEPT",
+    "modelText": "1s",
+    "candidates": [
+      {
+        "slug": "alcatel_1s-9598",
+        "name": "alcatel 1s",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "alcatel_1s_(2020)-10017",
+        "name": "alcatel 1s (2020)",
+        "score": 91,
+        "year": 2020
+      }
+    ]
+  },
+  {
+    "id": "panasonic-eluga-ray-810",
+    "model": "Eluga Ray 810",
+    "manufacturer": "Panasonic",
+    "category": "Smartphones",
+    "year": 2019,
+    "kind": "CONCEPT",
+    "modelText": "eluga ray 810",
+    "candidates": []
+  },
+  {
+    "id": "xolo-era-4x",
+    "model": "Era 4X",
+    "manufacturer": "XOLO",
+    "category": "Smartphones",
+    "year": 2019,
+    "kind": "CONCEPT",
+    "modelText": "era 4x",
+    "candidates": []
+  },
+  {
+    "id": "samsung-galaxy-s10",
+    "model": "Galaxy S10",
+    "manufacturer": "Samsung",
+    "category": "Smartphones",
+    "year": 2019,
+    "kind": "CONCEPT",
+    "modelText": "galaxy s10",
+    "candidates": [
+      {
+        "slug": "samsung_galaxy_s10-9536",
+        "name": "samsung galaxy s10",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s10_5g-9588",
+        "name": "samsung galaxy s10 5g",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "honor-20",
+    "model": "Honor 20",
+    "manufacturer": "Honor",
+    "category": "Smartphones",
+    "year": 2019,
+    "kind": "CONCEPT",
+    "modelText": "20",
+    "candidates": [
+      {
+        "slug": "honor_20-9615",
+        "name": "honor 20",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "honor_view_20-9468",
+        "name": "honor view 20",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "honor_play_20-10876",
+        "name": "honor play 20",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "i-kall-k400",
+    "model": "K400",
+    "manufacturer": "I KALL",
+    "category": "Smartphones",
+    "year": 2019,
+    "kind": "CONCEPT",
+    "modelText": "k400",
+    "candidates": []
+  },
+  {
+    "id": "xiaomi-mi-9",
+    "model": "Mi 9",
+    "manufacturer": "Xiaomi",
+    "category": "Smartphones",
+    "year": 2019,
+    "kind": "CONCEPT",
+    "modelText": "mi 9",
+    "candidates": [
+      {
+        "slug": "xiaomi_mi_9-9507",
+        "name": "xiaomi mi 9",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_mi_9_explorer-9584",
+        "name": "xiaomi mi 9 explorer",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_mi_pad_7_9-6365",
+        "name": "xiaomi mi pad 7 9",
+        "score": 85,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "nokia-9-pureview",
+    "model": "Nokia 9 PureView",
+    "manufacturer": "Nokia",
+    "category": "Smartphones",
+    "year": 2019,
+    "kind": "CONCEPT",
+    "modelText": "9 pureview",
+    "candidates": []
+  },
+  {
+    "id": "oneplus-7-pro",
+    "model": "OnePlus 7 Pro",
+    "manufacturer": "OnePlus",
+    "category": "Smartphones",
+    "year": 2019,
+    "kind": "CONCEPT",
+    "modelText": "7 pro",
+    "candidates": [
+      {
+        "slug": "oneplus_7_pro-9689",
+        "name": "oneplus 7 pro",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "oneplus_7_pro_5g-9704",
+        "name": "oneplus 7 pro 5g",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "huawei-p30-pro",
+    "model": "P30 Pro",
+    "manufacturer": "Huawei",
+    "category": "Smartphones",
+    "year": 2019,
+    "kind": "CONCEPT",
+    "modelText": "p30 pro",
+    "candidates": [
+      {
+        "slug": "huawei_p30_pro-9635",
+        "name": "huawei p30 pro",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "huawei_p30_pro_new_edition-10219",
+        "name": "huawei p30 pro new edition",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "google-pixel-4",
+    "model": "Pixel 4",
+    "manufacturer": "Google",
+    "category": "Smartphones",
+    "year": 2019,
+    "kind": "CONCEPT",
+    "modelText": "pixel 4",
+    "candidates": [
+      {
+        "slug": "google_pixel_4-9896",
+        "name": "google pixel 4",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "google_pixel_4_xl-9895",
+        "name": "google pixel 4 xl",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "realme-x2-pro",
+    "model": "Realme X2 Pro",
+    "manufacturer": "Realme",
+    "category": "Smartphones",
+    "year": 2019,
+    "kind": "CONCEPT",
+    "modelText": "x2 pro",
+    "candidates": [
+      {
+        "slug": "realme_x2_pro-9904",
+        "name": "realme x2 pro",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "redmi-note-7",
+    "model": "Redmi Note 7",
+    "manufacturer": "Redmi",
+    "category": "Smartphones",
+    "year": 2019,
+    "kind": "CONCEPT",
+    "modelText": "note 7",
+    "candidates": [
+      {
+        "slug": "xiaomi_redmi_note_7-9513",
+        "name": "xiaomi redmi note 7",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "oppo-reno-10x-zoom",
+    "model": "Reno 10x Zoom",
+    "manufacturer": "OPPO",
+    "category": "Smartphones",
+    "year": 2019,
+    "kind": "CONCEPT",
+    "modelText": "reno 10x zoom",
+    "candidates": [
+      {
+        "slug": "oppo_reno_10x_zoom-9654",
+        "name": "oppo reno 10x zoom",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "vivo-x27",
+    "model": "X27",
+    "manufacturer": "Vivo",
+    "category": "Smartphones",
+    "year": 2019,
+    "kind": "CONCEPT",
+    "modelText": "x27",
+    "candidates": [
+      {
+        "slug": "vivo_x27-9629",
+        "name": "vivo x27",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "sony-xperia-1",
+    "model": "Xperia 1",
+    "manufacturer": "Sony",
+    "category": "Smartphones",
+    "year": 2019,
+    "kind": "CONCEPT",
+    "modelText": "xperia 1",
+    "candidates": [
+      {
+        "slug": "sony_xperia_1-9543",
+        "name": "sony xperia 1",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "sony_xperia_1_v-12263",
+        "name": "sony xperia 1 v",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "sony_xperia_1_ii-10096",
+        "name": "sony xperia 1 ii",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "sony_xperia_1_iv-11521",
+        "name": "sony xperia 1 iv",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "sony_xperia_1_vi-13003",
+        "name": "sony xperia 1 vi",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "asus-zenfone-6",
+    "model": "ZenFone 6",
+    "manufacturer": "ASUS",
+    "category": "Smartphones",
+    "year": 2019,
+    "kind": "CONCEPT",
+    "modelText": "zenfone 6",
+    "candidates": [
+      {
+        "slug": "asus_zenfone_6_zs630kl-9698",
+        "name": "asus zenfone 6 zs630kl",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-11",
+    "model": "iPhone 11",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2019,
+    "kind": "VERIFIED",
+    "modelText": "iphone 11",
+    "candidates": [
+      {
+        "slug": "apple_iphone_11-9848",
+        "name": "apple iphone 11",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "iqoo-1",
+    "model": "iQOO",
+    "manufacturer": "iQOO",
+    "category": "Smartphones",
+    "year": 2019,
+    "kind": "CONCEPT",
+    "modelText": "",
+    "candidates": []
+  },
+  {
+    "id": "swipe-elite-dual",
+    "model": "Elite Dual",
+    "manufacturer": "Swipe",
+    "category": "Smartphones",
+    "year": 2018,
+    "kind": "CONCEPT",
+    "modelText": "elite dual",
+    "candidates": []
+  },
+  {
+    "id": "oppo-find-x",
+    "model": "Find X",
+    "manufacturer": "OPPO",
+    "category": "Smartphones",
+    "year": 2018,
+    "kind": "CONCEPT",
+    "modelText": "find x",
+    "candidates": [
+      {
+        "slug": "oppo_find_x-7885",
+        "name": "oppo find x",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "oppo_find_x_lamborghini-9248",
+        "name": "oppo find x lamborghini",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-s9",
+    "model": "Galaxy S9",
+    "manufacturer": "Samsung",
+    "category": "Smartphones",
+    "year": 2018,
+    "kind": "CONCEPT",
+    "modelText": "galaxy s9",
+    "candidates": [
+      {
+        "slug": "samsung_galaxy_s9-8966",
+        "name": "samsung galaxy s9",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s9_active-9177",
+        "name": "samsung galaxy s9 active",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_tab_s9-12439",
+        "name": "samsung galaxy tab s9",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "honor-10",
+    "model": "Honor 10",
+    "manufacturer": "Honor",
+    "category": "Smartphones",
+    "year": 2018,
+    "kind": "CONCEPT",
+    "modelText": "10",
+    "candidates": [
+      {
+        "slug": "honor_10-9157",
+        "name": "honor 10",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "honor_note_10-8799",
+        "name": "honor note 10",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "honor_view_10-8938",
+        "name": "honor view 10",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "honor_pad_10-13897",
+        "name": "honor pad 10",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "blackberry-key2",
+    "model": "KEY2",
+    "manufacturer": "BlackBerry",
+    "category": "Smartphones",
+    "year": 2018,
+    "kind": "CONCEPT",
+    "modelText": "key2",
+    "candidates": [
+      {
+        "slug": "blackberry_key2-9187",
+        "name": "blackberry key2",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "blackberry_key2_le-9292",
+        "name": "blackberry key2 le",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "xiaomi-mi-8",
+    "model": "Mi 8",
+    "manufacturer": "Xiaomi",
+    "category": "Smartphones",
+    "year": 2018,
+    "kind": "CONCEPT",
+    "modelText": "mi 8",
+    "candidates": [
+      {
+        "slug": "xiaomi_mi_8-9065",
+        "name": "xiaomi mi 8",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_mi_8_explorer-9218",
+        "name": "xiaomi mi 8 explorer",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "nokia-7-plus",
+    "model": "Nokia 7 Plus",
+    "manufacturer": "Nokia",
+    "category": "Smartphones",
+    "year": 2018,
+    "kind": "CONCEPT",
+    "modelText": "7 plus",
+    "candidates": [
+      {
+        "slug": "nokia_7_plus-9058",
+        "name": "nokia 7 plus",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "oneplus-6",
+    "model": "OnePlus 6",
+    "manufacturer": "OnePlus",
+    "category": "Smartphones",
+    "year": 2018,
+    "kind": "CONCEPT",
+    "modelText": "6",
+    "candidates": [
+      {
+        "slug": "oneplus_6-9109",
+        "name": "oneplus 6",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "huawei-p20-pro",
+    "model": "P20 Pro",
+    "manufacturer": "Huawei",
+    "category": "Smartphones",
+    "year": 2018,
+    "kind": "CONCEPT",
+    "modelText": "p20 pro",
+    "candidates": [
+      {
+        "slug": "huawei_p20_pro-9106",
+        "name": "huawei p20 pro",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "google-pixel-3",
+    "model": "Pixel 3",
+    "manufacturer": "Google",
+    "category": "Smartphones",
+    "year": 2018,
+    "kind": "CONCEPT",
+    "modelText": "pixel 3",
+    "candidates": [
+      {
+        "slug": "google_pixel_3-9256",
+        "name": "google pixel 3",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "google_pixel_3_xl-9257",
+        "name": "google pixel 3 xl",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "google_pixel_watch_3-13253",
+        "name": "google pixel watch 3",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "poco-f1",
+    "model": "Pocophone F1",
+    "manufacturer": "POCO",
+    "category": "Smartphones",
+    "year": 2018,
+    "kind": "CONCEPT",
+    "modelText": "pocophone f1",
+    "candidates": []
+  },
+  {
+    "id": "realme-1",
+    "model": "Realme 1",
+    "manufacturer": "Realme",
+    "category": "Smartphones",
+    "year": 2018,
+    "kind": "CONCEPT",
+    "modelText": "1",
+    "candidates": [
+      {
+        "slug": "realme_1-9200",
+        "name": "realme 1",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "realme-2-pro",
+    "model": "Realme 2 Pro",
+    "manufacturer": "Realme",
+    "category": "Smartphones",
+    "year": 2018,
+    "kind": "CONCEPT",
+    "modelText": "2 pro",
+    "candidates": [
+      {
+        "slug": "realme_2_pro-9345",
+        "name": "realme 2 pro",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "realme_watch_2_pro-10917",
+        "name": "realme watch 2 pro",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "redmi-note-6-pro",
+    "model": "Redmi Note 6 Pro",
+    "manufacturer": "Redmi",
+    "category": "Smartphones",
+    "year": 2018,
+    "kind": "CONCEPT",
+    "modelText": "note 6 pro",
+    "candidates": [
+      {
+        "slug": "xiaomi_redmi_note_6_pro-9333",
+        "name": "xiaomi redmi note 6 pro",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "easyfone-royale",
+    "model": "Royale",
+    "manufacturer": "Easyfone",
+    "category": "Smartphones",
+    "year": 2018,
+    "kind": "CONCEPT",
+    "modelText": "royale",
+    "candidates": []
+  },
+  {
+    "id": "mobiistar-x1",
+    "model": "X1 Dual",
+    "manufacturer": "Mobiistar",
+    "category": "Smartphones",
+    "year": 2018,
+    "kind": "CONCEPT",
+    "modelText": "x1 dual",
+    "candidates": []
+  },
+  {
+    "id": "vivo-x21",
+    "model": "X21",
+    "manufacturer": "Vivo",
+    "category": "Smartphones",
+    "year": 2018,
+    "kind": "CONCEPT",
+    "modelText": "x21",
+    "candidates": [
+      {
+        "slug": "vivo_x21-9124",
+        "name": "vivo x21",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "vivo_x21_ud-9123",
+        "name": "vivo x21 ud",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-xr",
+    "model": "iPhone XR",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2018,
+    "kind": "CONCEPT",
+    "modelText": "iphone xr",
+    "candidates": [
+      {
+        "slug": "apple_iphone_xr-9320",
+        "name": "apple iphone xr",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-xs",
+    "model": "iPhone XS",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2018,
+    "kind": "CONCEPT",
+    "modelText": "iphone xs",
+    "candidates": [
+      {
+        "slug": "apple_iphone_xs-9318",
+        "name": "apple iphone xs",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "intex-aqua-lions-n1",
+    "model": "Aqua Lions N1",
+    "manufacturer": "Intex",
+    "category": "Smartphones",
+    "year": 2017,
+    "kind": "CONCEPT",
+    "modelText": "aqua lions n1",
+    "candidates": []
+  },
+  {
+    "id": "salora-arya",
+    "model": "Arya Z4",
+    "manufacturer": "Salora",
+    "category": "Smartphones",
+    "year": 2017,
+    "kind": "CONCEPT",
+    "modelText": "arya z4",
+    "candidates": []
+  },
+  {
+    "id": "comio-c1",
+    "model": "C1",
+    "manufacturer": "Comio",
+    "category": "Smartphones",
+    "year": 2017,
+    "kind": "CONCEPT",
+    "modelText": "c1",
+    "candidates": []
+  },
+  {
+    "id": "zen-cinemax-4g",
+    "model": "Cinemax 4G",
+    "manufacturer": "Zen",
+    "category": "Smartphones",
+    "year": 2017,
+    "kind": "CONCEPT",
+    "modelText": "cinemax",
+    "candidates": []
+  },
+  {
+    "id": "samsung-galaxy-s8",
+    "model": "Galaxy S8",
+    "manufacturer": "Samsung",
+    "category": "Smartphones",
+    "year": 2017,
+    "kind": "CONCEPT",
+    "modelText": "galaxy s8",
+    "candidates": [
+      {
+        "slug": "samsung_galaxy_s8-8161",
+        "name": "samsung galaxy s8",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s8_active-8676",
+        "name": "samsung galaxy s8 active",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_tab_s8-11343",
+        "name": "samsung galaxy tab s8",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "nokia-6",
+    "model": "Nokia 6",
+    "manufacturer": "Nokia",
+    "category": "Smartphones",
+    "year": 2017,
+    "kind": "CONCEPT",
+    "modelText": "6",
+    "candidates": [
+      {
+        "slug": "nokia_6-6885",
+        "name": "nokia 6",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "nokia_6_1-8972",
+        "name": "nokia 6 1",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "nokia_6_2-9834",
+        "name": "nokia 6 2",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "google-pixel-2",
+    "model": "Pixel 2",
+    "manufacturer": "Google",
+    "category": "Smartphones",
+    "year": 2017,
+    "kind": "CONCEPT",
+    "modelText": "pixel 2",
+    "candidates": [
+      {
+        "slug": "google_pixel_2-8733",
+        "name": "google pixel 2",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "google_pixel_2_xl-8720",
+        "name": "google pixel 2 xl",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "google_pixel_watch_2-12547",
+        "name": "google pixel watch 2",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "redmi-5",
+    "model": "Redmi 5",
+    "manufacturer": "Redmi",
+    "category": "Smartphones",
+    "year": 2017,
+    "kind": "CONCEPT",
+    "modelText": "5",
+    "candidates": [
+      {
+        "slug": "xiaomi_redmi_5-8768",
+        "name": "xiaomi redmi 5",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_redmi_watch_5-13658",
+        "name": "xiaomi redmi watch 5",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "celkon-star-4g-plus",
+    "model": "Star 4G+",
+    "manufacturer": "Celkon",
+    "category": "Smartphones",
+    "year": 2017,
+    "kind": "CONCEPT",
+    "modelText": "star plus",
+    "candidates": []
+  },
+  {
+    "id": "spice-v801",
+    "model": "V801",
+    "manufacturer": "Spice",
+    "category": "Smartphones",
+    "year": 2017,
+    "kind": "CONCEPT",
+    "modelText": "v801",
+    "candidates": []
+  },
+  {
+    "id": "vivo-x20",
+    "model": "X20",
+    "manufacturer": "Vivo",
+    "category": "Smartphones",
+    "year": 2017,
+    "kind": "CONCEPT",
+    "modelText": "x20",
+    "candidates": [
+      {
+        "slug": "vivo_x20-8852",
+        "name": "vivo x20",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "philips-xenium-x598",
+    "model": "Xenium X598",
+    "manufacturer": "Philips",
+    "category": "Smartphones",
+    "year": 2017,
+    "kind": "CONCEPT",
+    "modelText": "xenium x598",
+    "candidates": []
+  },
+  {
+    "id": "asus-zenfone-4",
+    "model": "ZenFone 4",
+    "manufacturer": "ASUS",
+    "category": "Smartphones",
+    "year": 2017,
+    "kind": "CONCEPT",
+    "modelText": "zenfone 4",
+    "candidates": [
+      {
+        "slug": "asus_zenfone_4_ze554kl-8782",
+        "name": "asus zenfone 4 ze554kl",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "asus_zenfone_4_selfie_zd553kl-8784",
+        "name": "asus zenfone 4 selfie zd553kl",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "asus_zenfone_4_selfie_zb553kl-8862",
+        "name": "asus zenfone 4 selfie zb553kl",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-8",
+    "model": "iPhone 8",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2017,
+    "kind": "CONCEPT",
+    "modelText": "iphone 8",
+    "candidates": [
+      {
+        "slug": "apple_iphone_8-8573",
+        "name": "apple iphone 8",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-x",
+    "model": "iPhone X",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2017,
+    "kind": "CONCEPT",
+    "modelText": "iphone x",
+    "candidates": [
+      {
+        "slug": "apple_iphone_x-8858",
+        "name": "apple iphone x",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "reach-allure",
+    "model": "Allure",
+    "manufacturer": "Reach",
+    "category": "Smartphones",
+    "year": 2016,
+    "kind": "CONCEPT",
+    "modelText": "allure",
+    "candidates": []
+  },
+  {
+    "id": "samsung-galaxy-s7",
+    "model": "Galaxy S7",
+    "manufacturer": "Samsung",
+    "category": "Smartphones",
+    "year": 2016,
+    "kind": "CONCEPT",
+    "modelText": "galaxy s7",
+    "candidates": [
+      {
+        "slug": "samsung_galaxy_s7-7821",
+        "name": "samsung galaxy s7",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s7_(usa)-7960",
+        "name": "samsung galaxy s7 (usa)",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s7_active-8004",
+        "name": "samsung galaxy s7 active",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_tab_s7-10337",
+        "name": "samsung galaxy tab s7",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "honor-8",
+    "model": "Honor 8",
+    "manufacturer": "Honor",
+    "category": "Smartphones",
+    "year": 2016,
+    "kind": "CONCEPT",
+    "modelText": "8",
+    "candidates": [
+      {
+        "slug": "honor_8-8195",
+        "name": "honor 8",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "honor_note_8-8231",
+        "name": "honor note 8",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "honor_pad_8-11712",
+        "name": "honor pad 8",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "karbonn-k9-smart",
+    "model": "K9 Smart",
+    "manufacturer": "Karbonn",
+    "category": "Smartphones",
+    "year": 2016,
+    "kind": "CONCEPT",
+    "modelText": "k9 smart",
+    "candidates": []
+  },
+  {
+    "id": "videocon-krypton-3-v50jg",
+    "model": "Krypton3 V50JG",
+    "manufacturer": "Videocon",
+    "category": "Smartphones",
+    "year": 2016,
+    "kind": "CONCEPT",
+    "modelText": "krypton3 v50jg",
+    "candidates": []
+  },
+  {
+    "id": "leeco-le-2",
+    "model": "Le 2",
+    "manufacturer": "LeEco",
+    "category": "Smartphones",
+    "year": 2016,
+    "kind": "CONCEPT",
+    "modelText": "le 2",
+    "candidates": [
+      {
+        "slug": "leeco_le_2-8053",
+        "name": "leeco le 2",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "xiaomi-mi-5",
+    "model": "Mi 5",
+    "manufacturer": "Xiaomi",
+    "category": "Smartphones",
+    "year": 2016,
+    "kind": "CONCEPT",
+    "modelText": "mi 5",
+    "candidates": [
+      {
+        "slug": "xiaomi_mi_5-6948",
+        "name": "xiaomi mi 5",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "motorola-moto-z",
+    "model": "Moto Z",
+    "manufacturer": "Motorola",
+    "category": "Smartphones",
+    "year": 2016,
+    "kind": "CONCEPT",
+    "modelText": "moto z",
+    "candidates": [
+      {
+        "slug": "motorola_moto_z-8094",
+        "name": "motorola moto z",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "motorola_moto_z_play-8310",
+        "name": "motorola moto z play",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "motorola_moto_z_force-8093",
+        "name": "motorola moto z force",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "oneplus-3",
+    "model": "OnePlus 3",
+    "manufacturer": "OnePlus",
+    "category": "Smartphones",
+    "year": 2016,
+    "kind": "CONCEPT",
+    "modelText": "3",
+    "candidates": [
+      {
+        "slug": "oneplus_3-7995",
+        "name": "oneplus 3",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "oneplus_ace_3-12775",
+        "name": "oneplus ace 3",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "oneplus_pad_3-13593",
+        "name": "oneplus pad 3",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "oneplus_nord_3-12135",
+        "name": "oneplus nord 3",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "oneplus_watch_3-13668",
+        "name": "oneplus watch 3",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "huawei-p9",
+    "model": "P9",
+    "manufacturer": "Huawei",
+    "category": "Smartphones",
+    "year": 2016,
+    "kind": "CONCEPT",
+    "modelText": "p9",
+    "candidates": [
+      {
+        "slug": "huawei_p9-7972",
+        "name": "huawei p9",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "google-pixel",
+    "model": "Pixel",
+    "manufacturer": "Google",
+    "category": "Smartphones",
+    "year": 2016,
+    "kind": "CONCEPT",
+    "modelText": "pixel",
+    "candidates": [
+      {
+        "slug": "google_pixel-8346",
+        "name": "google pixel",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "google_pixel_c-7826",
+        "name": "google pixel c",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "google_pixel_2-8733",
+        "name": "google pixel 2",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "google_pixel_3-9256",
+        "name": "google pixel 3",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "google_pixel_4-9896",
+        "name": "google pixel 4",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "redmi-note-4",
+    "model": "Redmi Note 4",
+    "manufacturer": "Redmi",
+    "category": "Smartphones",
+    "year": 2016,
+    "kind": "CONCEPT",
+    "modelText": "note 4",
+    "candidates": [
+      {
+        "slug": "xiaomi_redmi_note_4-8531",
+        "name": "xiaomi redmi note 4",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_redmi_note_4_(mediatek)-8291",
+        "name": "xiaomi redmi note 4 (mediatek)",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "zopo-speed-8",
+    "model": "Speed 8",
+    "manufacturer": "Zopo",
+    "category": "Smartphones",
+    "year": 2016,
+    "kind": "CONCEPT",
+    "modelText": "speed 8",
+    "candidates": []
+  },
+  {
+    "id": "lyf-water-1",
+    "model": "Water 1",
+    "manufacturer": "LYF",
+    "category": "Smartphones",
+    "year": 2016,
+    "kind": "CONCEPT",
+    "modelText": "water 1",
+    "candidates": []
+  },
+  {
+    "id": "vivo-x7",
+    "model": "X7",
+    "manufacturer": "Vivo",
+    "category": "Smartphones",
+    "year": 2016,
+    "kind": "CONCEPT",
+    "modelText": "x7",
+    "candidates": [
+      {
+        "slug": "vivo_x7-8180",
+        "name": "vivo x7",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "sony-xperia-xz",
+    "model": "Xperia XZ",
+    "manufacturer": "Sony",
+    "category": "Smartphones",
+    "year": 2016,
+    "kind": "CONCEPT",
+    "modelText": "xperia xz",
+    "candidates": [
+      {
+        "slug": "sony_xperia_xz-8313",
+        "name": "sony xperia xz",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "sony_xperia_xz_premium-8593",
+        "name": "sony xperia xz premium",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "yu-yunicorn",
+    "model": "Yunicorn",
+    "manufacturer": "YU",
+    "category": "Smartphones",
+    "year": 2016,
+    "kind": "CONCEPT",
+    "modelText": "yunicorn",
+    "candidates": [
+      {
+        "slug": "yu_yunicorn-8002",
+        "name": "yu yunicorn",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "asus-zenfone-3",
+    "model": "ZenFone 3",
+    "manufacturer": "ASUS",
+    "category": "Smartphones",
+    "year": 2016,
+    "kind": "CONCEPT",
+    "modelText": "zenfone 3",
+    "candidates": [
+      {
+        "slug": "asus_zenfone_3_ze552kl-8106",
+        "name": "asus zenfone 3 ze552kl",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "asus_zenfone_3_ze520kl-8197",
+        "name": "asus zenfone 3 ze520kl",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "asus_zenfone_pegasus_3-8156",
+        "name": "asus zenfone pegasus 3",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "asus_zenfone_3_zoom_ze553kl-8509",
+        "name": "asus zenfone 3 zoom ze553kl",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "asus_zenfone_3_laser_zc551kl-8206",
+        "name": "asus zenfone 3 laser zc551kl",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-7",
+    "model": "iPhone 7",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2016,
+    "kind": "CONCEPT",
+    "modelText": "iphone 7",
+    "candidates": [
+      {
+        "slug": "apple_iphone_7-8064",
+        "name": "apple iphone 7",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "iball-andi-5q-cobalt-solus",
+    "model": "Andi 5Q Cobalt Solus",
+    "manufacturer": "iBall",
+    "category": "Smartphones",
+    "year": 2015,
+    "kind": "CONCEPT",
+    "modelText": "andi 5q cobalt solus",
+    "candidates": []
+  },
+  {
+    "id": "samsung-galaxy-s6",
+    "model": "Galaxy S6",
+    "manufacturer": "Samsung",
+    "category": "Smartphones",
+    "year": 2015,
+    "kind": "CONCEPT",
+    "modelText": "galaxy s6",
+    "candidates": [
+      {
+        "slug": "samsung_galaxy_s6-6849",
+        "name": "samsung galaxy s6",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s6_duos-7377",
+        "name": "samsung galaxy s6 duos",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s6_(usa)-7164",
+        "name": "samsung galaxy s6 (usa)",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s6_active-7114",
+        "name": "samsung galaxy s6 active",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_tab_s6-9781",
+        "name": "samsung galaxy tab s6",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "kenxinda-k1",
+    "model": "K1",
+    "manufacturer": "Kenxinda",
+    "category": "Smartphones",
+    "year": 2015,
+    "kind": "CONCEPT",
+    "modelText": "k1",
+    "candidates": []
+  },
+  {
+    "id": "google-nexus-5x",
+    "model": "Nexus 5X",
+    "manufacturer": "Google",
+    "category": "Smartphones",
+    "year": 2015,
+    "kind": "CONCEPT",
+    "modelText": "nexus 5x",
+    "candidates": [
+      {
+        "slug": "lg_nexus_5x-7556",
+        "name": "lg nexus 5x",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "google-nexus-6p",
+    "model": "Nexus 6P",
+    "manufacturer": "Google",
+    "category": "Smartphones",
+    "year": 2015,
+    "kind": "CONCEPT",
+    "modelText": "nexus 6p",
+    "candidates": [
+      {
+        "slug": "huawei_nexus_6p-7588",
+        "name": "huawei nexus 6p",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "redmi-note-3",
+    "model": "Redmi Note 3",
+    "manufacturer": "Redmi",
+    "category": "Smartphones",
+    "year": 2015,
+    "kind": "CONCEPT",
+    "modelText": "note 3",
+    "candidates": [
+      {
+        "slug": "xiaomi_redmi_note_3-7863",
+        "name": "xiaomi redmi note 3",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_redmi_note_3_(mediatek)-7769",
+        "name": "xiaomi redmi note 3 (mediatek)",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "sony-xperia-z5",
+    "model": "Xperia Z5",
+    "manufacturer": "Sony",
+    "category": "Smartphones",
+    "year": 2015,
+    "kind": "CONCEPT",
+    "modelText": "xperia z5",
+    "candidates": [
+      {
+        "slug": "sony_xperia_z5-7534",
+        "name": "sony xperia z5",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "sony_xperia_z5_dual-7537",
+        "name": "sony xperia z5 dual",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "sony_xperia_z5_compact-7535",
+        "name": "sony xperia z5 compact",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "sony_xperia_z5_premium-7536",
+        "name": "sony xperia z5 premium",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "sony_xperia_z5_premium_dual-7538",
+        "name": "sony xperia z5 premium dual",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "asus-zenfone-2",
+    "model": "ZenFone 2",
+    "manufacturer": "ASUS",
+    "category": "Smartphones",
+    "year": 2015,
+    "kind": "CONCEPT",
+    "modelText": "zenfone 2",
+    "candidates": [
+      {
+        "slug": "asus_zenfone_2_ze551ml-6917",
+        "name": "asus zenfone 2 ze551ml",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "asus_zenfone_2_ze500cl-7044",
+        "name": "asus zenfone 2 ze500cl",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "asus_zenfone_2_ze550ml-7120",
+        "name": "asus zenfone 2 ze550ml",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "asus_zenfone_2_laser_ze500kl-7474",
+        "name": "asus zenfone 2 laser ze500kl",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "asus_zenfone_2_laser_ze550kl-7477",
+        "name": "asus zenfone 2 laser ze550kl",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-6s",
+    "model": "iPhone 6s",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2015,
+    "kind": "CONCEPT",
+    "modelText": "iphone 6s",
+    "candidates": [
+      {
+        "slug": "apple_iphone_6s-7242",
+        "name": "apple iphone 6s",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "huawei-ascend-mate-7",
+    "model": "Ascend Mate 7",
+    "manufacturer": "Huawei",
+    "category": "Smartphones",
+    "year": 2014,
+    "kind": "CONCEPT",
+    "modelText": "ascend mate 7",
+    "candidates": []
+  },
+  {
+    "id": "oppo-find-7",
+    "model": "Find 7",
+    "manufacturer": "OPPO",
+    "category": "Smartphones",
+    "year": 2014,
+    "kind": "CONCEPT",
+    "modelText": "find 7",
+    "candidates": [
+      {
+        "slug": "oppo_find_7-6214",
+        "name": "oppo find 7",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-s5",
+    "model": "Galaxy S5",
+    "manufacturer": "Samsung",
+    "category": "Smartphones",
+    "year": 2014,
+    "kind": "CONCEPT",
+    "modelText": "galaxy s5",
+    "candidates": [
+      {
+        "slug": "samsung_galaxy_s5-6033",
+        "name": "samsung galaxy s5",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s5_duos-6272",
+        "name": "samsung galaxy s5 duos",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s5_(usa)-6338",
+        "name": "samsung galaxy s5 (usa)",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s5_sport-6460",
+        "name": "samsung galaxy s5 sport",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s5_active-6356",
+        "name": "samsung galaxy s5 active",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "honor-6",
+    "model": "Honor 6",
+    "manufacturer": "Honor",
+    "category": "Smartphones",
+    "year": 2014,
+    "kind": "CONCEPT",
+    "modelText": "6",
+    "candidates": [
+      {
+        "slug": "honor_6-6461",
+        "name": "honor 6",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "honor_pad_6-10424",
+        "name": "honor pad 6",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "xiaomi-mi-4",
+    "model": "Mi 4",
+    "manufacturer": "Xiaomi",
+    "category": "Smartphones",
+    "year": 2014,
+    "kind": "CONCEPT",
+    "modelText": "mi 4",
+    "candidates": [
+      {
+        "slug": "xiaomi_mi_4-6518",
+        "name": "xiaomi mi 4",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_mi_4_lte-6866",
+        "name": "xiaomi mi 4 lte",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_mi_pad_4-9249",
+        "name": "xiaomi mi pad 4",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "google-nexus-6",
+    "model": "Nexus 6",
+    "manufacturer": "Google",
+    "category": "Smartphones",
+    "year": 2014,
+    "kind": "CONCEPT",
+    "modelText": "nexus 6",
+    "candidates": [
+      {
+        "slug": "motorola_nexus_6-6604",
+        "name": "motorola nexus 6",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "oneplus-one",
+    "model": "OnePlus One",
+    "manufacturer": "OnePlus",
+    "category": "Smartphones",
+    "year": 2014,
+    "kind": "CONCEPT",
+    "modelText": "one",
+    "candidates": [
+      {
+        "slug": "oneplus_one-6327",
+        "name": "oneplus one",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "redmi-note",
+    "model": "Redmi Note",
+    "manufacturer": "Redmi",
+    "category": "Smartphones",
+    "year": 2014,
+    "kind": "CONCEPT",
+    "modelText": "note",
+    "candidates": [
+      {
+        "slug": "xiaomi_redmi_note-6217",
+        "name": "xiaomi redmi note",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_redmi_note_4g-6561",
+        "name": "xiaomi redmi note 4g",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_redmi_note_2-6992",
+        "name": "xiaomi redmi note 2",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_redmi_note_3-7863",
+        "name": "xiaomi redmi note 3",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_redmi_note_4-8531",
+        "name": "xiaomi redmi note 4",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "vivo-x5",
+    "model": "X5",
+    "manufacturer": "Vivo",
+    "category": "Smartphones",
+    "year": 2014,
+    "kind": "CONCEPT",
+    "modelText": "x5",
+    "candidates": [
+      {
+        "slug": "vivo_x5-6870",
+        "name": "vivo x5",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "asus-zenfone-5",
+    "model": "ZenFone 5",
+    "manufacturer": "ASUS",
+    "category": "Smartphones",
+    "year": 2014,
+    "kind": "CONCEPT",
+    "modelText": "zenfone 5",
+    "candidates": [
+      {
+        "slug": "asus_zenfone_5_ze620kl-9061",
+        "name": "asus zenfone 5 ze620kl",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "asus_zenfone_5_a500cg_(2014)-5952",
+        "name": "asus zenfone 5 a500cg (2014)",
+        "score": 87,
+        "year": 2014
+      },
+      {
+        "slug": "asus_zenfone_5_a500kl_(2014)-6429",
+        "name": "asus zenfone 5 a500kl (2014)",
+        "score": 87,
+        "year": 2014
+      },
+      {
+        "slug": "asus_zenfone_5_a501cg_(2015)-7160",
+        "name": "asus zenfone 5 a501cg (2015)",
+        "score": 87,
+        "year": 2015
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-6",
+    "model": "iPhone 6",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2014,
+    "kind": "CONCEPT",
+    "modelText": "iphone 6",
+    "candidates": [
+      {
+        "slug": "apple_iphone_6-6378",
+        "name": "apple iphone 6",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "huawei-ascend-p6",
+    "model": "Ascend P6",
+    "manufacturer": "Huawei",
+    "category": "Smartphones",
+    "year": 2013,
+    "kind": "CONCEPT",
+    "modelText": "ascend p6",
+    "candidates": [
+      {
+        "slug": "huawei_ascend_p6-5467",
+        "name": "huawei ascend p6",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "huawei_ascend_p6_s-5979",
+        "name": "huawei ascend p6 s",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-s4",
+    "model": "Galaxy S4",
+    "manufacturer": "Samsung",
+    "category": "Smartphones",
+    "year": 2013,
+    "kind": "CONCEPT",
+    "modelText": "galaxy s4",
+    "candidates": [
+      {
+        "slug": "samsung_galaxy_s4_cdma-5388",
+        "name": "samsung galaxy s4 cdma",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s4_zoom-5447",
+        "name": "samsung galaxy s4 zoom",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_i9500_galaxy_s4-5125",
+        "name": "samsung i9500 galaxy s4",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "samsung_i9505_galaxy_s4-5371",
+        "name": "samsung i9505 galaxy s4",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "samsung_i9502_galaxy_s4-5420",
+        "name": "samsung i9502 galaxy s4",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "nokia-lumia-1020",
+    "model": "Lumia 1020",
+    "manufacturer": "Nokia",
+    "category": "Smartphones",
+    "year": 2013,
+    "kind": "CONCEPT",
+    "modelText": "lumia 1020",
+    "candidates": [
+      {
+        "slug": "nokia_lumia_1020-5506",
+        "name": "nokia lumia 1020",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "xiaomi-mi-3",
+    "model": "Mi 3",
+    "manufacturer": "Xiaomi",
+    "category": "Smartphones",
+    "year": 2013,
+    "kind": "CONCEPT",
+    "modelText": "mi 3",
+    "candidates": [
+      {
+        "slug": "xiaomi_mi_3-5678",
+        "name": "xiaomi mi 3",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_mi_pad_3-8477",
+        "name": "xiaomi mi pad 3",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_mi_mix_3-9378",
+        "name": "xiaomi mi mix 3",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_mi_note_3-8707",
+        "name": "xiaomi mi note 3",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_mi_mix_3_5g-9602",
+        "name": "xiaomi mi mix 3 5g",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "motorola-moto-g",
+    "model": "Moto G (1st generation)",
+    "manufacturer": "Motorola",
+    "category": "Smartphones",
+    "year": 2013,
+    "kind": "CONCEPT",
+    "modelText": "moto g",
+    "candidates": [
+      {
+        "slug": "motorola_moto_g-5831",
+        "name": "motorola moto g",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "motorola_moto_g_4g-6355",
+        "name": "motorola moto g 4g",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "motorola_moto_g_5g-10577",
+        "name": "motorola moto g 5g",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "motorola_moto_g_dual_sim-5978",
+        "name": "motorola moto g dual sim",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "motorola_moto_g_turbo-7743",
+        "name": "motorola moto g turbo",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "motorola-moto-x",
+    "model": "Moto X (1st generation)",
+    "manufacturer": "Motorola",
+    "category": "Smartphones",
+    "year": 2013,
+    "kind": "CONCEPT",
+    "modelText": "moto x",
+    "candidates": [
+      {
+        "slug": "motorola_moto_x-5601",
+        "name": "motorola moto x",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "motorola_moto_x_play-7454",
+        "name": "motorola moto x play",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "motorola_moto_x_style-7229",
+        "name": "motorola moto x style",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "motorola_moto_x_force-7555",
+        "name": "motorola moto x force",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "motorola_moto_x_play_dual_sim-7470",
+        "name": "motorola moto x play dual sim",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "google-nexus-5",
+    "model": "Nexus 5",
+    "manufacturer": "Google",
+    "category": "Smartphones",
+    "year": 2013,
+    "kind": "CONCEPT",
+    "modelText": "nexus 5",
+    "candidates": [
+      {
+        "slug": "lg_nexus_5-5705",
+        "name": "lg nexus 5",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "redmi-1",
+    "model": "Redmi",
+    "manufacturer": "Redmi",
+    "category": "Smartphones",
+    "year": 2013,
+    "kind": "CONCEPT",
+    "modelText": "",
+    "candidates": []
+  },
+  {
+    "id": "vivo-x3",
+    "model": "X3",
+    "manufacturer": "Vivo",
+    "category": "Smartphones",
+    "year": 2013,
+    "kind": "CONCEPT",
+    "modelText": "x3",
+    "candidates": []
+  },
+  {
+    "id": "sony-xperia-z",
+    "model": "Xperia Z",
+    "manufacturer": "Sony",
+    "category": "Smartphones",
+    "year": 2013,
+    "kind": "CONCEPT",
+    "modelText": "xperia z",
+    "candidates": [
+      {
+        "slug": "sony_xperia_z-5204",
+        "name": "sony xperia z",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "sony_xperia_tablet_z_lte-5255",
+        "name": "sony xperia tablet z lte",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-5s",
+    "model": "iPhone 5s",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2013,
+    "kind": "CONCEPT",
+    "modelText": "iphone 5s",
+    "candidates": [
+      {
+        "slug": "apple_iphone_5s-5685",
+        "name": "apple iphone 5s",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "huawei-ascend-p1",
+    "model": "Ascend P1",
+    "manufacturer": "Huawei",
+    "category": "Smartphones",
+    "year": 2012,
+    "kind": "CONCEPT",
+    "modelText": "ascend p1",
+    "candidates": [
+      {
+        "slug": "huawei_ascend_p1-4410",
+        "name": "huawei ascend p1",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "huawei_ascend_p1_lte-5022",
+        "name": "huawei ascend p1 lte",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "huawei_ascend_p1_xl_u9200e-5003",
+        "name": "huawei ascend p1 xl u9200e",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-s3",
+    "model": "Galaxy S III",
+    "manufacturer": "Samsung",
+    "category": "Smartphones",
+    "year": 2012,
+    "kind": "CONCEPT",
+    "modelText": "galaxy s iii",
+    "candidates": [
+      {
+        "slug": "samsung_galaxy_s_iii_cdma-4799",
+        "name": "samsung galaxy s iii cdma",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s_iii_i747-4803",
+        "name": "samsung galaxy s iii i747",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s_iii_t999-4804",
+        "name": "samsung galaxy s iii t999",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_i9300_galaxy_s_iii-4238",
+        "name": "samsung i9300 galaxy s iii",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "samsung_i9305_galaxy_s_iii-5001",
+        "name": "samsung i9305 galaxy s iii",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "nokia-lumia-920",
+    "model": "Lumia 920",
+    "manufacturer": "Nokia",
+    "category": "Smartphones",
+    "year": 2012,
+    "kind": "CONCEPT",
+    "modelText": "lumia 920",
+    "candidates": [
+      {
+        "slug": "nokia_lumia_920-4967",
+        "name": "nokia lumia 920",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "xiaomi-mi-2",
+    "model": "Mi 2",
+    "manufacturer": "Xiaomi",
+    "category": "Smartphones",
+    "year": 2012,
+    "kind": "CONCEPT",
+    "modelText": "mi 2",
+    "candidates": [
+      {
+        "slug": "xiaomi_mi_2-4928",
+        "name": "xiaomi mi 2",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_mi_pad_2-7770",
+        "name": "xiaomi mi pad 2",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_mi_mix_2-8529",
+        "name": "xiaomi mi mix 2",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "xiaomi_mi_note_2-8014",
+        "name": "xiaomi mi note 2",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "google-nexus-4",
+    "model": "Nexus 4",
+    "manufacturer": "Google",
+    "category": "Smartphones",
+    "year": 2012,
+    "kind": "CONCEPT",
+    "modelText": "nexus 4",
+    "candidates": [
+      {
+        "slug": "lg_nexus_4_e960-5048",
+        "name": "lg nexus 4 e960",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "asus-padfone",
+    "model": "PadFone",
+    "manufacturer": "ASUS",
+    "category": "Smartphones",
+    "year": 2012,
+    "kind": "CONCEPT",
+    "modelText": "padfone",
+    "candidates": [
+      {
+        "slug": "asus_padfone-3965",
+        "name": "asus padfone",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "asus_padfone_2-5017",
+        "name": "asus padfone 2",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "asus_padfone_e-5993",
+        "name": "asus padfone e",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "asus_padfone_s-6238",
+        "name": "asus padfone s",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "asus_padfone_x-6519",
+        "name": "asus padfone x",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "vivo-x1",
+    "model": "X1",
+    "manufacturer": "Vivo",
+    "category": "Smartphones",
+    "year": 2012,
+    "kind": "CONCEPT",
+    "modelText": "x1",
+    "candidates": []
+  },
+  {
+    "id": "apple-iphone-5",
+    "model": "iPhone 5",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2012,
+    "kind": "CONCEPT",
+    "modelText": "iphone 5",
+    "candidates": [
+      {
+        "slug": "apple_iphone_5-4910",
+        "name": "apple iphone 5",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "motorola-atrix-4g",
+    "model": "Atrix 4G",
+    "manufacturer": "Motorola",
+    "category": "Smartphones",
+    "year": 2011,
+    "kind": "CONCEPT",
+    "modelText": "atrix",
+    "candidates": [
+      {
+        "slug": "motorola_atrix-3709",
+        "name": "motorola atrix",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "motorola_atrix_4g-3708",
+        "name": "motorola atrix 4g",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "motorola_atrix_2_mb865-4199",
+        "name": "motorola atrix 2 mb865",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "motorola_atrix_tv_xt682-4797",
+        "name": "motorola atrix tv xt682",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "motorola_atrix_hd_mb886-4867",
+        "name": "motorola atrix hd mb886",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "google-galaxy-nexus",
+    "model": "Galaxy Nexus",
+    "manufacturer": "Google",
+    "category": "Smartphones",
+    "year": 2011,
+    "kind": "CONCEPT",
+    "modelText": "galaxy nexus",
+    "candidates": []
+  },
+  {
+    "id": "samsung-galaxy-s2",
+    "model": "Galaxy S II",
+    "manufacturer": "Samsung",
+    "category": "Smartphones",
+    "year": 2011,
+    "kind": "CONCEPT",
+    "modelText": "galaxy s ii",
+    "candidates": [
+      {
+        "slug": "samsung_galaxy_s_ii_tv-6785",
+        "name": "samsung galaxy s ii tv",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s_ii_t989-4129",
+        "name": "samsung galaxy s ii t989",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s_ii_i777-4130",
+        "name": "samsung galaxy s ii i777",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s_ii_hd_lte-4198",
+        "name": "samsung galaxy s ii hd lte",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s_ii_4g_i9100m-4059",
+        "name": "samsung galaxy s ii 4g i9100m",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "nokia-lumia-800",
+    "model": "Lumia 800",
+    "manufacturer": "Nokia",
+    "category": "Smartphones",
+    "year": 2011,
+    "kind": "CONCEPT",
+    "modelText": "lumia 800",
+    "candidates": [
+      {
+        "slug": "nokia_lumia_800-4240",
+        "name": "nokia lumia 800",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "xiaomi-mi-1",
+    "model": "Mi 1",
+    "manufacturer": "Xiaomi",
+    "category": "Smartphones",
+    "year": 2011,
+    "kind": "CONCEPT",
+    "modelText": "mi 1",
+    "candidates": []
+  },
+  {
+    "id": "apple-iphone-4s",
+    "model": "iPhone 4s",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2011,
+    "kind": "CONCEPT",
+    "modelText": "iphone 4s",
+    "candidates": [
+      {
+        "slug": "apple_iphone_4s-4212",
+        "name": "apple iphone 4s",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-s",
+    "model": "Galaxy S",
+    "manufacturer": "Samsung",
+    "category": "Smartphones",
+    "year": 2010,
+    "kind": "CONCEPT",
+    "modelText": "galaxy s",
+    "candidates": [
+      {
+        "slug": "samsung_galaxy_s_4g_t959-3719",
+        "name": "samsung galaxy s 4g t959",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_i909_galaxy_s-3487",
+        "name": "samsung i909 galaxy s",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "samsung_i9000_galaxy_s-3115",
+        "name": "samsung i9000 galaxy s",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "samsung_m110s_galaxy_s-3418",
+        "name": "samsung m110s galaxy s",
+        "score": 87,
+        "year": null
+      },
+      {
+        "slug": "samsung_galaxy_s_ii_tv-6785",
+        "name": "samsung galaxy s ii tv",
+        "score": 87,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "nokia-n8",
+    "model": "N8",
+    "manufacturer": "Nokia",
+    "category": "Smartphones",
+    "year": 2010,
+    "kind": "CONCEPT",
+    "modelText": "n8",
+    "candidates": [
+      {
+        "slug": "nokia_n8-3252",
+        "name": "nokia n8",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "google-nexus-one",
+    "model": "Nexus One",
+    "manufacturer": "Google",
+    "category": "Smartphones",
+    "year": 2010,
+    "kind": "CONCEPT",
+    "modelText": "nexus one",
+    "candidates": [
+      {
+        "slug": "htc_google_nexus_one-3069",
+        "name": "htc google nexus one",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "google-nexus-s",
+    "model": "Nexus S",
+    "manufacturer": "Google",
+    "category": "Smartphones",
+    "year": 2010,
+    "kind": "CONCEPT",
+    "modelText": "nexus s",
+    "candidates": [
+      {
+        "slug": "samsung_google_nexus_s-3620",
+        "name": "samsung google nexus s",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "samsung_google_nexus_s_4g-3884",
+        "name": "samsung google nexus s 4g",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "samsung_google_nexus_s_i9023-3910",
+        "name": "samsung google nexus s i9023",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "samsung_google_nexus_s_i9020a-3920",
+        "name": "samsung google nexus s i9020a",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "sony-ericsson-xperia-x10",
+    "model": "Sony Ericsson Xperia X10",
+    "manufacturer": "Sony",
+    "category": "Smartphones",
+    "year": 2010,
+    "kind": "CONCEPT",
+    "modelText": "xperia x10",
+    "candidates": [
+      {
+        "slug": "sony_ericsson_xperia_x10-2964",
+        "name": "sony ericsson xperia x10",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-4",
+    "model": "iPhone 4",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2010,
+    "kind": "CONCEPT",
+    "modelText": "iphone 4",
+    "candidates": [
+      {
+        "slug": "apple_iphone_4-3275",
+        "name": "apple iphone 4",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "apple_iphone_4_cdma-3716",
+        "name": "apple iphone 4 cdma",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "motorola-droid",
+    "model": "Droid",
+    "manufacturer": "Motorola",
+    "category": "Smartphones",
+    "year": 2009,
+    "kind": "CONCEPT",
+    "modelText": "droid",
+    "candidates": [
+      {
+        "slug": "motorola_droid_x-3473",
+        "name": "motorola droid x",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "motorola_droid_2-3475",
+        "name": "motorola droid 2",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "motorola_droid_3-4036",
+        "name": "motorola droid 3",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "motorola_droid_x2-3959",
+        "name": "motorola droid x2",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "motorola_droid_maxx-5604",
+        "name": "motorola droid maxx",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-3gs",
+    "model": "iPhone 3GS",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2009,
+    "kind": "CONCEPT",
+    "modelText": "iphone 3gs",
+    "candidates": [
+      {
+        "slug": "apple_iphone_3gs-2826",
+        "name": "apple iphone 3gs",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "nokia-5800-xpressmusic",
+    "model": "5800 XpressMusic",
+    "manufacturer": "Nokia",
+    "category": "Smartphones",
+    "year": 2008,
+    "kind": "CONCEPT",
+    "modelText": "5800 xpressmusic",
+    "candidates": [
+      {
+        "slug": "nokia_5800_xpressmusic-2537",
+        "name": "nokia 5800 xpressmusic",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "nokia-e71",
+    "model": "E71",
+    "manufacturer": "Nokia",
+    "category": "Smartphones",
+    "year": 2008,
+    "kind": "CONCEPT",
+    "modelText": "e71",
+    "candidates": [
+      {
+        "slug": "nokia_e71-2425",
+        "name": "nokia e71",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "motorola-rokr-e8",
+    "model": "ROKR E8",
+    "manufacturer": "Motorola",
+    "category": "Smartphones",
+    "year": 2008,
+    "kind": "CONCEPT",
+    "modelText": "rokr e8",
+    "candidates": [
+      {
+        "slug": "motorola_rokr_e8-2104",
+        "name": "motorola rokr e8",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "sony-ericsson-xperia-x1",
+    "model": "Sony Ericsson Xperia X1",
+    "manufacturer": "Sony",
+    "category": "Smartphones",
+    "year": 2008,
+    "kind": "CONCEPT",
+    "modelText": "xperia x1",
+    "candidates": [
+      {
+        "slug": "sony_ericsson_xperia_x1-2246",
+        "name": "sony ericsson xperia x1",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-3g",
+    "model": "iPhone 3G",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2008,
+    "kind": "CONCEPT",
+    "modelText": "iphone 3g",
+    "candidates": [
+      {
+        "slug": "apple_iphone_3g-2424",
+        "name": "apple iphone 3g",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "nokia-n95",
+    "model": "N95",
+    "manufacturer": "Nokia",
+    "category": "Smartphones",
+    "year": 2007,
+    "kind": "CONCEPT",
+    "modelText": "n95",
+    "candidates": [
+      {
+        "slug": "nokia_n95-1716",
+        "name": "nokia n95",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "motorola-razr2-v8",
+    "model": "RAZR2 V8",
+    "manufacturer": "Motorola",
+    "category": "Smartphones",
+    "year": 2007,
+    "kind": "CONCEPT",
+    "modelText": "razr2 v8",
+    "candidates": []
+  },
+  {
+    "id": "apple-iphone-original",
+    "model": "iPhone (1st generation)",
+    "manufacturer": "Apple",
+    "category": "Smartphones",
+    "year": 2007,
+    "kind": "CONCEPT",
+    "modelText": "iphone",
+    "candidates": [
+      {
+        "slug": "apple_iphone-1827",
+        "name": "apple iphone",
+        "score": 110,
+        "year": null
+      },
+      {
+        "slug": "apple_iphone_4-3275",
+        "name": "apple iphone 4",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "apple_iphone_5-4910",
+        "name": "apple iphone 5",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "apple_iphone_6-6378",
+        "name": "apple iphone 6",
+        "score": 91,
+        "year": null
+      },
+      {
+        "slug": "apple_iphone_7-8064",
+        "name": "apple iphone 7",
+        "score": 91,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "motorola-krzr-k1",
+    "model": "KRZR K1",
+    "manufacturer": "Motorola",
+    "category": "Smartphones",
+    "year": 2006,
+    "kind": "CONCEPT",
+    "modelText": "krzr k1",
+    "candidates": [
+      {
+        "slug": "motorola_krzr_k1-1646",
+        "name": "motorola krzr k1",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "asus-p535",
+    "model": "P535",
+    "manufacturer": "ASUS",
+    "category": "Smartphones",
+    "year": 2006,
+    "kind": "CONCEPT",
+    "modelText": "p535",
+    "candidates": [
+      {
+        "slug": "asus_p535-1780",
+        "name": "asus p535",
+        "score": 110,
+        "year": null
+      }
+    ]
+  },
+  {
+    "id": "samsung-sgh-d900",
+    "model": "SGH-D900",
+    "manufacturer": "Samsung",
+    "category": "Smartphones",
+    "year": 2006,
+    "kind": "CONCEPT",
+    "modelText": "sgh d900",
+    "candidates": []
+  },
+  {
+    "id": "sony-ericsson-k800i",
+    "model": "Sony Ericsson K800i",
+    "manufacturer": "Sony",
+    "category": "Smartphones",
+    "year": 2006,
+    "kind": "CONCEPT",
+    "modelText": "k800i",
+    "candidates": []
+  }
+]

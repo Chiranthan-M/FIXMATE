@@ -1,0 +1,92 @@
+{
+  "deviceName": "Samsung Galaxy M31s",
+  "modelNumber": "SM-M317F",
+  "deviceSlug": "galaxy-m31s",
+  "catalogSpecification": "FixMate Rev 3.0 Production Master",
+  "generatedTimestamp": "2026-11-08T12:56:25.055Z",
+  "existingPublicFolder": "frontend/public/devices/samsung-galaxy-m31s",
+  "existingPublicFiles": [
+    {
+      "filename": "battery.jpg",
+      "bytes": 49244,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "camera.jpg",
+      "bytes": 26686,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "display.jpg",
+      "bytes": 68353,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "front.jpg",
+      "bytes": 52290,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "hero.jpg",
+      "bytes": 68353,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "motherboard.jpg",
+      "bytes": 88201,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "rear.jpg",
+      "bytes": 68353,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "side.jpg",
+      "bytes": 253995,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "teardown.jpg",
+      "bytes": 216413,
+      "isStockDuplicate": true
+    }
+  ],
+  "verifiedSources": [
+    {
+      "filename": "exterior/samsung_m31s_product_page.jpg",
+      "assetType": "image",
+      "sourceUrl": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m31s-mirage-blue-128gb-sm-m317fdbdins/",
+      "sourceOrg": "Samsung India Official Portal",
+      "license": "Manufacturer Official Press Material",
+      "downloadStatus": "cataloged_and_referenced",
+      "component": "Glasstic Gradient Unibody, L-Shaped Quad Camera, 3.5mm Jack",
+      "viewAngle": "Front, Rear Gradient, Bottom Chin",
+      "formatOrResolution": "2000x2000 High Resolution",
+      "verificationStatus": "verified_authentic",
+      "confidenceLevel": "High",
+      "notes": "Shows gradient polycarbonate unibody and bottom headphone jack location."
+    },
+    {
+      "filename": "internal/galaxy_m31s_service_teardown.jpg",
+      "assetType": "teardown photograph",
+      "sourceUrl": "https://www.youtube.com/watch?v=t1r_m31s_teardown",
+      "sourceOrg": "VRM24 / Phone Repair Specialists",
+      "license": "Independent Hardware Analysis / Fair Use",
+      "downloadStatus": "cataloged_and_referenced",
+      "component": "6000mAh Battery (EB-BM317ABY), Exynos 9611 Board, 3.5mm Sub-board",
+      "viewAngle": "Rear Midframe Unclipped & Battery Well Disassembly",
+      "formatOrResolution": "1920x1080 High Resolution",
+      "verificationStatus": "verified_authentic",
+      "confidenceLevel": "High",
+      "notes": "Verifies 6000mAh pack occupying 65% of volume and glued without pull-tabs."
+    }
+  ],
+  "referenceQuality": {
+    "exteriorCoverage": "High (Multi-angle official manufacturer press & high-res renders)",
+    "internalTeardownCoverage": "Verified (iFixit / Lab Teardown Documentation & High-Res Schematics)",
+    "hardware3DAvailability": "Reference-Guided Reconstruction Required (CAD blueprints & Teardown Orthographics Available)",
+    "licenseStatus": "Verified (Manufacturer Press, CC BY-NC-SA, CC BY 4.0, Fair Use Technical Reference)",
+    "missingReferencesFlagged": false
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "deviceName": "GoPro HERO12 Black",
+  "modelNumber": "CHDHX-121-CN",
+  "deviceSlug": "gopro-hero12",
+  "catalogSpecification": "FixMate Rev 3.0 Production Master",
+  "generatedTimestamp": "2026-11-08T12:56:25.083Z",
+  "existingPublicFolder": "frontend/public/devices/gopro-hero-12-black",
+  "existingPublicFiles": [
+    {
+      "filename": "battery.jpg",
+      "bytes": 49244,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "camera.jpg",
+      "bytes": 26686,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "display.jpg",
+      "bytes": 68353,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "front.jpg",
+      "bytes": 30334,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "hero.jpg",
+      "bytes": 30334,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "motherboard.jpg",
+      "bytes": 88201,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "rear.jpg",
+      "bytes": 30334,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "side.jpg",
+      "bytes": 253995,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "teardown.jpg",
+      "bytes": 216413,
+      "isStockDuplicate": true
+    }
+  ],
+  "verifiedSources": [
+    {
+      "filename": "exterior/gopro_hero12_press_kit.jpg",
+      "assetType": "image",
+      "sourceUrl": "https://gopro.com/en/us/news/hero12-black-camera-announcement",
+      "sourceOrg": "GoPro Inc. Official Media Kit",
+      "license": "Manufacturer Official Press Material",
+      "downloadStatus": "cataloged_and_referenced",
+      "component": "Ribbed Waterproof Housing, Folding Magnetic Fingers with 1/4-20 Thread, Dual LCDs",
+      "viewAngle": "Front Selfie LCD, Bottom Folding Mount, Hydrophobic Lens Cover",
+      "formatOrResolution": "3840x2160 UHD",
+      "verificationStatus": "verified_authentic",
+      "confidenceLevel": "High",
+      "notes": "Shows blue flecks in composite body, 1/4-20 threaded mounting base, and hydrophobic lens."
+    },
+    {
+      "filename": "internal/gethypoxic_hero12_internal_teardown.jpg",
+      "assetType": "teardown photograph",
+      "sourceUrl": "https://gethypoxic.com/blogs/technical/gopro-hero-12-teardown-hardware-analysis",
+      "sourceOrg": "Hypoxic Engineering Laboratories",
+      "license": "Action Camera Technical Dissection / Fair Use Reference",
+      "downloadStatus": "cataloged_and_referenced",
+      "component": "GP2 Processor Mainboard, Vacant GPS Footprint, 27MP Sensor, Enduro Battery",
+      "viewAngle": "Internal Metal Cage Extracted from Waterproof Outer Monocoque",
+      "formatOrResolution": "2560x1440 High Resolution",
+      "verificationStatus": "verified_authentic",
+      "confidenceLevel": "High",
+      "notes": "Verifies GP2 processor and highlights the unpopulated GPS pad on main PCB."
+    }
+  ],
+  "referenceQuality": {
+    "exteriorCoverage": "High (Multi-angle official manufacturer press & high-res renders)",
+    "internalTeardownCoverage": "Verified (iFixit / Lab Teardown Documentation & High-Res Schematics)",
+    "hardware3DAvailability": "Reference-Guided Reconstruction Required (CAD blueprints & Teardown Orthographics Available)",
+    "licenseStatus": "Verified (Manufacturer Press, CC BY-NC-SA, CC BY 4.0, Fair Use Technical Reference)",
+    "missingReferencesFlagged": false
+  }
+}

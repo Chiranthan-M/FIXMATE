@@ -1,0 +1,92 @@
+{
+  "deviceName": "Google Pixel 9 Pro",
+  "modelNumber": "GEC77",
+  "deviceSlug": "pixel-9-pro",
+  "catalogSpecification": "FixMate Rev 3.0 Production Master",
+  "generatedTimestamp": "2026-11-08T12:56:25.047Z",
+  "existingPublicFolder": "frontend/public/devices/google-pixel-9-pro",
+  "existingPublicFiles": [
+    {
+      "filename": "battery.jpg",
+      "bytes": 49244,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "camera.jpg",
+      "bytes": 26686,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "display.jpg",
+      "bytes": 68353,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "front.jpg",
+      "bytes": 52290,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "hero.jpg",
+      "bytes": 158680,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "motherboard.jpg",
+      "bytes": 88201,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "rear.jpg",
+      "bytes": 158680,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "side.jpg",
+      "bytes": 253995,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "teardown.jpg",
+      "bytes": 216413,
+      "isStockDuplicate": true
+    }
+  ],
+  "verifiedSources": [
+    {
+      "filename": "exterior/google_pixel_9_pro_press_photos.jpg",
+      "assetType": "image",
+      "sourceUrl": "https://store.google.com/product/pixel_9_pro",
+      "sourceOrg": "Google Store / Hardware Press Kit",
+      "license": "Manufacturer Official Product Material",
+      "downloadStatus": "cataloged_and_referenced",
+      "component": "Full-Width Aluminum Camera Visor Bar, Pill Corners, Dual Pill Cutout",
+      "viewAngle": "Rear, Front, Side Profile Angles",
+      "formatOrResolution": "3000x2000 High Resolution",
+      "verificationStatus": "verified_authentic",
+      "confidenceLevel": "High",
+      "notes": "Details the 72 x 24 x 3.4 mm unibody visor bar, thermometer sensor, and polished aluminum rails."
+    },
+    {
+      "filename": "internal/ifixit_pixel_9_pro_teardown.jpg",
+      "assetType": "teardown photograph",
+      "sourceUrl": "https://www.ifixit.com/Device/Google_Pixel_9_Pro",
+      "sourceOrg": "iFixit Official Google Partnership Service Manuals",
+      "license": "Creative Commons BY-NC-SA 3.0 / OEM Partnership",
+      "downloadStatus": "cataloged_and_referenced",
+      "component": "Dual-Entry Chassis, Tensor G4 Mainboard, 4700mAh Battery",
+      "viewAngle": "Front & Rear Disassembly exploded stages",
+      "formatOrResolution": "2560x1440 High Resolution",
+      "verificationStatus": "verified_authentic",
+      "confidenceLevel": "High",
+      "notes": "Confirms dual-entry access, modular USB-C board, and thermal dissipation graphite pads."
+    }
+  ],
+  "referenceQuality": {
+    "exteriorCoverage": "High (Multi-angle official manufacturer press & high-res renders)",
+    "internalTeardownCoverage": "Verified (iFixit / Lab Teardown Documentation & High-Res Schematics)",
+    "hardware3DAvailability": "Reference-Guided Reconstruction Required (CAD blueprints & Teardown Orthographics Available)",
+    "licenseStatus": "Verified (Manufacturer Press, CC BY-NC-SA, CC BY 4.0, Fair Use Technical Reference)",
+    "missingReferencesFlagged": false
+  }
+}

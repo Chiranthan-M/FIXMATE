@@ -1,0 +1,61 @@
+{
+  "deviceName": "Apple iPhone 16 Pro",
+  "modelIdentifier": "A3297",
+  "year": 2024,
+  "familyIdentifier": "iPhone17,1",
+  "dimensionsMm": {
+    "height": 149.6,
+    "width": 71.5,
+    "depth": 8.25,
+    "cameraBumpDepth": 3.45,
+    "cameraPlateauWidth": 36.2,
+    "cameraPlateauHeight": 38.5,
+    "cornerFilletRadius": 11.2,
+    "displayBorderThicknessMm": 1.44
+  },
+  "weightGrams": 199,
+  "materials": {
+    "perimeterBand": "Grade 5 Titanium (Ti-6Al-4V) with fine-brushed PVD vapor deposition coating",
+    "internalSubstructure": "100% Recycled Aluminum thermal bond core",
+    "frontGlass": "Ceramic Shield 2 (dual-ion exchange matrix, 50% tougher crystal structure)",
+    "rearGlass": "Custom formulated textured dual-ion matte glass",
+    "cameraControlSurface": "Fine-milled sapphire crystal with capacitive electrode layer and stainless steel bezel ring"
+  },
+  "display": {
+    "type": "Super Retina XDR OLED with ProMotion (1-120Hz)",
+    "sizeDiagonalInches": 6.3,
+    "resolutionPixels": "2622 x 1206",
+    "pixelDensityPpi": 460,
+    "peakBrightnessOutdoorNits": 2000,
+    "minimumBrightnessNits": 1,
+    "touchSamplingHz": 240
+  },
+  "battery": {
+    "capacityMilliampHours": 3582,
+    "capacityWattHours": 13.94,
+    "nominalVoltage": 3.89,
+    "casingConstruction": "Laser-welded stainless steel jacket (rigid debonding enclosure)",
+    "adhesiveSystem": "Dual lateral stretch-release adhesive tabs with electrical debonding grounding shield",
+    "fastChargeRating": "50% in 30 minutes with 20W+ USB-C Power Delivery adapter"
+  },
+  "fasteners": {
+    "bottomSecurityScrews": {
+      "type": "Pentalobe P2 (0.8mm)",
+      "count": 2,
+      "lengthMm": 3.8,
+      "torqueRatingNm": "0.08 Nm +/- 0.01 Nm"
+    },
+    "internalLogicBoardBrackets": {
+      "type": "Tri-point Y000 (0.6mm)",
+      "count": 6,
+      "lengthMm": 1.2,
+      "torqueRatingNm": "0.07 Nm +/- 0.01 Nm"
+    },
+    "standoffFasteners": {
+      "type": "Specialized Standoff #00",
+      "count": 4,
+      "lengthMm": 2.4,
+      "torqueRatingNm": "0.09 Nm"
+    }
+  }
+}

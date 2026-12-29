@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hardware Lab 3D — Complete Multi-Device Teardown Studio</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="stage-shell">
+    <div id="stage" class="stage" aria-label="Interactive 3D Hardware Lab"></div>
+    <div id="pins" class="pins-layer" aria-hidden="true"></div>
+    <div id="overlay-pins" class="pins-layer overlay-pins-layer" aria-hidden="true"></div>
+    <div id="tooltip" class="tooltip hidden"></div>
+
+    <!-- Top-left device header + device switcher + finish picker -->
+    <section class="card hero-card">
+      <div class="hero-top-row">
+        <div id="device-eyebrow" class="eyebrow">HARDWARE LAB · PROCEDURAL 3D</div>
+        <button id="btn-catalog" type="button" class="catalog-pill">
+          <span id="catalog-count">0</span> Devices ▾
+        </button>
+      </div>
+      <h1 id="device-name">Loading Device…</h1>
+      <p id="device-tagline" class="tagline"></p>
+      <div class="finish-row">
+        <span class="finish-label">Finish</span>
+        <div id="finish-swatches" class="swatches" role="group" aria-label="Hardware finishes"></div>
+        <span id="finish-name" class="finish-name"></span>
+      </div>
+    </section>
+
+    <!-- Top-right quick specs card -->
+    <aside class="card specs-card">
+      <div class="eyebrow">KEY SPECIFICATIONS</div>
+      <dl id="specs-list" class="specs-list"></dl>
+    </aside>
+
+    <!-- Left parts & inspector panel (shown when Labels is active or a part is selected) -->
+    <aside id="parts-panel" class="card parts-panel hidden">
+      <div class="parts-head">
+        <span class="eyebrow">COMPONENTS · <span id="parts-count">0</span> PARTS</span>
+        <button id="btn-clear-sel" class="link-btn hidden" type="button">Reset view</button>
+      </div>
+      <div id="part-detail" class="part-detail hidden"></div>
+      <ol id="parts-list" class="parts-list"></ol>
+    </aside>
+
+    <!-- Bottom floating controls -->
+    <div class="dock">
+      <button id="btn-fix-float" type="button" class="fix-float-btn hidden">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <span id="btn-fix-float-label">Fix &amp; Assemble Module</span>
+      </button>
+      <div class="toolbar" role="toolbar" aria-label="3D viewer controls">
+        <div class="btn-group" aria-label="Camera views">
+          <button type="button" class="tool-btn active" data-view="iso">3/4</button>
+          <button type="button" class="tool-btn" data-view="backIso">Back 3/4</button>
+          <button type="button" class="tool-btn" data-view="front">Front</button>
+          <button type="button" class="tool-btn" data-view="back">Back</button>
+          <button type="button" class="tool-btn" data-view="sideRight">Side</button>
+          <button type="button" class="tool-btn" data-view="bottom">Bottom</button>
+        </div>
+        <div class="divider"></div>
+        <button id="btn-rotate" type="button" class="tool-btn active" aria-pressed="true">Rotate</button>
+        <button id="btn-labels" type="button" class="tool-btn" aria-pressed="false">Labels</button>
+        <button id="btn-xray" type="button" class="tool-btn" aria-pressed="false" title="Ghost outer shell to inspect internal ribbons & coils">X-Ray</button>
+        <button id="btn-hazards" type="button" class="tool-btn" aria-pressed="false" title="Highlight fragile flex cables & no-pry zones">Pry Zones</button>
+        <button id="btn-screws" type="button" class="tool-btn" aria-pressed="false" title="Project chassis screw lengths & driver bits">Screw Map</button>
+        <select id="sim-mode" class="tool-select" aria-label="Dynamic fault simulation mode" title="Simulate thermal load, power rail, or short circuit">
+          <option value="off">Sim: Off</option>
+          <option value="thermal">Thermal Load</option>
+          <option value="power-rail">Power Rail</option>
+          <option value="short-fault">Short / VBUS</option>
+        </select>
+        <button id="btn-dismantle" type="button" class="tool-btn" aria-pressed="false">Dismantle it</button>
+        <button id="btn-assemble" type="button" class="tool-btn" aria-pressed="false">Assemble it</button>
+        <div class="divider"></div>
+        <label class="explode-ctrl">
+          <span>Explode</span>
+          <input id="explode-range" type="range" min="0" max="100" value="0" />
+          <span id="explode-pct" class="explode-pct">0%</span>
+        </label>
+      </div>
+
+      <!-- Brand Categorizer + Robotics Lab Bottom Model Dock -->
+      <div class="brand-dock-section">
+        <div id="brand-popover" class="brand-popover hidden" role="dialog" aria-label="All Brands">
+          <div class="brand-pop-head">
+            <span class="brand-pop-title">ALL BRANDS · <span id="brand-pop-count">88</span></span>
+            <input id="brand-pop-search" class="brand-pop-search" type="search" placeholder="Filter brand (Google, Apple, Nokia, DJI…)" />
+            <button id="btn-brand-pop-close" type="button" class="brand-pop-close">Close</button>
+          </div>
+          <div id="brand-pop-grid" class="brand-pop-grid"></div>
+        </div>
+
+        <div class="brand-bar" role="region" aria-label="Brand categories">
+          <button id="btn-all-brands" type="button" class="brand-all-btn" aria-expanded="false">
+            <span>Brands</span>
+            <span id="brand-total" class="brand-total">88</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div id="brand-pills" class="brand-pills" role="tablist" aria-label="Hardware brands"></div>
+          <button id="btn-dock-toggle" type="button" class="brand-toggle-btn" aria-expanded="true" title="Toggle model shelf">▾</button>
+        </div>
+
+        <div id="model-dock" class="model-dock" role="region" aria-label="Models for selected brand">
+          <button id="btn-dock-prev" type="button" class="dock-nav dock-nav-prev hidden" aria-label="Scroll models left">‹</button>
+          <div id="model-dock-track" class="model-dock-track"></div>
+          <button id="btn-dock-next" type="button" class="dock-nav dock-nav-next hidden" aria-label="Scroll models right">›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Searchable Multi-Device Picker Modal -->
+    <div id="catalog-modal" class="catalog-modal hidden" role="dialog" aria-modal="true" aria-label="Device Catalog">
+      <div class="card catalog-dialog">
+        <div class="catalog-head">
+          <div>
+            <div class="eyebrow">3D HARDWARE CATALOG</div>
+            <h2 class="catalog-title">Select Any Device Model</h2>
+          </div>
+          <select id="catalog-brand" class="catalog-brand-select" aria-label="Filter by brand"></select>
+          <input id="catalog-search" class="catalog-search" type="search" placeholder="Search brand, model, chipset…" />
+          <button id="btn-catalog-close" type="button" class="tool-btn active">Close</button>
+        </div>
+        <div id="catalog-cats" class="catalog-cats"></div>
+        <div id="catalog-grid" class="catalog-grid"></div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+device_id,brand,model,model_number,category,year,db_kinematic_fk,ts_profile,profile_components,profile_separable,db_components,db_serviceable,guides,guide_steps,images,img_hero,img_front,img_rear,img_side,img_internal_teardown,img_teardown,img_battery,img_motherboard,img_display,img_camera_module,img_camera,img_charging_board,img_speaker,img_xray,asset_status_3d,has_internal_teardown_3d,eligible,tier,blocking_reason
+motorola-edge-50-ultra,Motorola,Edge 50 Ultra,XT2401-1,smartphones,2024,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_EXACT,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph
+oppo-find-x7-ultra,OPPO,Find X7 Ultra,PHY110,smartphones,2024,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_APPROXIMATION,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph
+framework-laptop-16,Framework,Framework Laptop 16,FRANMZ0001,laptops,2024,,yes,7,6,0,0,0,0,10,2,1,1,1,1,0,1,1,1,1,0,0,0,0,VERIFIED_EXACT,True,NO,PROFILE_PARTIAL,no repair guide
+samsung-galaxy-s24-ultra,Samsung,Galaxy S24 Ultra,SM-S928B,smartphones,2024,,yes,5,4,0,0,0,0,10,2,1,1,1,1,0,1,1,1,1,0,0,0,0,VERIFIED_EXACT,True,NO,PROFILE_PARTIAL,no repair guide
+apple-macbook-air-13-m3,Apple,MacBook Air 13-inch (M3),A3113,laptops,2024,,yes,6,5,0,0,0,0,10,2,1,1,1,1,0,1,1,1,1,0,0,0,0,VERIFIED_APPROXIMATION,True,NO,PROFILE_PARTIAL,no repair guide
+oneplus-12,OnePlus,OnePlus 12,CPH2581,smartphones,2024,,yes,7,6,0,0,0,0,10,2,1,1,1,1,0,1,1,1,1,0,0,0,0,VERIFIED_APPROXIMATION,True,NO,PROFILE_PARTIAL,no repair guide
+poco-f6-pro,POCO,POCO F6 Pro,23113RKC6G,smartphones,2024,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_APPROXIMATION,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph
+google-pixel-9-pro,Google,Pixel 9 Pro,GEC77,smartphones,2024,,yes,5,4,0,0,0,0,10,2,1,1,1,1,0,1,1,1,1,0,0,0,0,VERIFIED_EXACT,True,NO,PROFILE_PARTIAL,no repair guide
+asus-rog-phone-8-pro,ASUS,ROG Phone 8 Pro,AI2401,smartphones,2024,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_APPROXIMATION,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph
+realme-gt-5-pro,Realme,Realme GT 5 Pro,RMX3888,smartphones,2024,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_APPROXIMATION,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph
+redmi-note-13-pro-plus,Redmi,Redmi Note 13 Pro+,23090RA98G,smartphones,2024,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_APPROXIMATION,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph
+hp-spectre-x360-14,HP Inc.,Spectre x360 14,14-eu0000,laptops,2024,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_APPROXIMATION,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph
+microsoft-surface-pro-10,Microsoft,Surface Pro 10,2079,tablets,2024,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_EXACT,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph
+acer-swift-go-14,Acer,Swift Go 14,SFG14-73,laptops,2024,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_APPROXIMATION,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph
+lenovo-thinkpad-x1-carbon-gen-12,Lenovo,ThinkPad X1 Carbon Gen 12,21KC,laptops,2024,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_EXACT,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph
+vivo-x100-pro,Vivo,Vivo X100 Pro,V2324A,smartphones,2024,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_APPROXIMATION,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph
+xiaomi-14-ultra,Xiaomi,Xiaomi 14 Ultra,24030PN60G,smartphones,2024,,no,0,0,7,7,1,4,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_EXACT,True,NO,PHOTO_ONLY,no verified kinematic profile
+sony-xperia-1-vi,Sony,Xperia 1 VI,XQ-EC54,smartphones,2024,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_EXACT,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph
+apple-ipad-pro-13-m4,Apple,iPad Pro 13-inch (M4),A2925,tablets,2024,,yes,6,5,0,0,0,0,10,2,1,1,1,1,0,1,1,1,1,0,0,0,0,VERIFIED_APPROXIMATION,True,NO,PROFILE_PARTIAL,no repair guide
+apple-iphone-16-pro,Apple,iPhone 16 Pro,A3297,smartphones,2024,iphone-16-pro-provisional,yes,28,27,19,15,1,6,12,2,1,1,1,1,0,2,1,1,2,0,0,0,0,VERIFIED_EXACT,True,YES,TEARDOWN_ELIGIBLE,
+apple-airpods-pro-2-usbc,Apple,"AirPods Pro (2nd Gen, USB-C)",A2968,audio,2023,,yes,5,4,0,0,0,0,10,2,1,1,1,1,0,1,1,1,1,0,0,0,0,VERIFIED_APPROXIMATION,True,NO,PROFILE_PARTIAL,no repair guide
+apple-watch-ultra-2,Apple,Apple Watch Ultra 2,A2986,wearables,2023,,yes,6,5,0,0,0,0,10,2,1,1,1,1,0,1,1,1,1,0,0,0,0,VERIFIED_EXACT,True,NO,PROFILE_PARTIAL,no repair guide
+samsung-galaxy-tab-s9-ultra,Samsung,Galaxy Tab S9 Ultra,SM-X910,tablets,2023,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_APPROXIMATION,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph
+samsung-galaxy-watch-6-classic,Samsung,Galaxy Watch 6 Classic (47mm),SM-R960,wearables,2023,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_EXACT,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph
+gopro-hero-12-black,GoPro,HERO12 Black,CHDHX-121-CN,cameras,2023,,yes,6,5,0,0,0,0,10,2,1,1,1,1,0,1,1,1,1,0,0,0,0,VERIFIED_APPROXIMATION,True,NO,PROFILE_PARTIAL,no repair guide
+nikon-z8,Nikon,Nikon Z8,N2120,cameras,2023,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_EXACT,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph
+nokia-g22,Nokia / HMD,Nokia G22 QuickFix,TA-1528,smartphones,2023,,no,0,0,7,7,1,4,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_EXACT,True,NO,PHOTO_ONLY,no verified kinematic profile
+nothing-phone-2,Nothing,Nothing Phone (2),A065,smartphones,2023,,no,0,0,7,7,1,4,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_EXACT,True,NO,PHOTO_ONLY,no verified kinematic profile
+google-pixel-watch-2,Google,Pixel Watch 2,G4FPL,wearables,2023,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_APPROXIMATION,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph
+sony-playstation-5-slim,Sony,PlayStation 5 Slim,CFI-2000,gaming,2023,,yes,7,6,0,0,0,0,10,2,1,1,1,1,0,1,1,1,1,0,0,0,0,VERIFIED_APPROXIMATION,True,NO,PROFILE_PARTIAL,no repair guide
+bose-quietcomfort-ultra,Bose,QuietComfort Ultra Headphones,880066,audio,2023,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_EXACT,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph
+asus-rog-ally-z1-extreme,ASUS,ROG Ally (Z1 Extreme),RC71L,gaming,2023,,no,0,0,7,7,1,4,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_EXACT,True,NO,PHOTO_ONLY,no verified kinematic profile
+valve-steam-deck-oled,Valve,Steam Deck OLED,Model 1030,gaming,2023,,yes,7,6,3,3,1,4,10,2,1,1,1,1,0,1,1,1,1,0,0,0,0,VERIFIED_EXACT,True,YES,TEARDOWN_ELIGIBLE,
+dell-xps-15-9530,Dell,XPS 15 (9530),9530,laptops,2023,,no,0,0,7,7,1,4,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_EXACT,True,NO,PHOTO_ONLY,no verified kinematic profile
+apple-imac-24-m3,Apple,iMac 24-inch (M3),A2873,desktops,2023,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_EXACT,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph
+canon-eos-r6-mark-ii,Canon,EOS R6 Mark II,DS126866,cameras,2022,,no,0,0,7,7,1,4,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_EXACT,True,NO,PHOTO_ONLY,no verified kinematic profile
+samsung-galaxy-buds-2-pro,Samsung,Galaxy Buds 2 Pro,SM-R510,audio,2022,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_EXACT,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph
+sony-wh-1000xm5,Sony,Sony WH-1000XM5,WH-1000XM5,audio,2022,,yes,5,4,0,0,0,0,10,2,1,1,1,1,0,1,1,1,1,0,0,0,0,VERIFIED_APPROXIMATION,True,NO,PROFILE_PARTIAL,no repair guide
+dyson-v15-detect,Dyson,Dyson V15 Detect,SV22,appliances,2021,,yes,6,5,0,0,0,0,10,2,1,1,1,1,0,1,1,1,1,0,0,0,0,VERIFIED_APPROXIMATION,True,NO,PROFILE_PARTIAL,no repair guide
+nintendo-switch-oled,Nintendo,Nintendo Switch OLED Model,HEG-001,gaming,2021,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_EXACT,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph
+samsung-galaxy-m31s,Samsung,Galaxy M31s,SM-M317F,smartphones,2020,,yes,7,6,3,3,1,4,10,2,1,1,1,1,0,1,1,1,1,0,0,0,0,VERIFIED_APPROXIMATION,True,YES,TEARDOWN_ELIGIBLE,
+microsoft-xbox-series-x,Microsoft,Xbox Series X,1882,gaming,2020,,no,0,0,7,7,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VERIFIED_EXACT,True,NO,CATALOGUE_ONLY,no verified kinematic profile; no licensed device photograph

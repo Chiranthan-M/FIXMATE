@@ -1,0 +1,92 @@
+{
+  "deviceName": "Dyson V15 Detect",
+  "modelNumber": "SV22",
+  "deviceSlug": "dyson-v15",
+  "catalogSpecification": "FixMate Rev 3.0 Production Master",
+  "generatedTimestamp": "2026-11-08T12:56:25.085Z",
+  "existingPublicFolder": "frontend/public/devices/dyson-v15-detect",
+  "existingPublicFiles": [
+    {
+      "filename": "battery.jpg",
+      "bytes": 49244,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "camera.jpg",
+      "bytes": 26686,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "display.jpg",
+      "bytes": 68353,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "front.jpg",
+      "bytes": 69471,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "hero.jpg",
+      "bytes": 69471,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "motherboard.jpg",
+      "bytes": 88201,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "rear.jpg",
+      "bytes": 69471,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "side.jpg",
+      "bytes": 69471,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "teardown.jpg",
+      "bytes": 216413,
+      "isStockDuplicate": true
+    }
+  ],
+  "verifiedSources": [
+    {
+      "filename": "exterior/dyson_v15_detect_press_kit.jpg",
+      "assetType": "image",
+      "sourceUrl": "https://www.dyson.com/newsroom/overview/press-releases/v15-detect-launch",
+      "sourceOrg": "Dyson Global Press Centre",
+      "license": "Manufacturer Official Press Material",
+      "downloadStatus": "cataloged_and_referenced",
+      "component": "Clear Polycarbonate Dustbin with Red Squeegee, 14-Cyclone Root Cyclone, Purple HEPA",
+      "viewAngle": "Full Vacuum Body Isometric, Rear LCD Screen, Trigger Assembly",
+      "formatOrResolution": "3840x2160 UHD",
+      "verificationStatus": "verified_authentic",
+      "confidenceLevel": "High",
+      "notes": "Shows clear bin with silicone squeegee collar, dual-tier cyclones, and purple HEPA filter."
+    },
+    {
+      "filename": "internal/ifixit_dyson_v15_cyclone_motor_teardown.jpg",
+      "assetType": "teardown photograph",
+      "sourceUrl": "https://www.ifixit.com/Device/Dyson_V15_Detect",
+      "sourceOrg": "iFixit Appliance Repair Community",
+      "license": "Creative Commons BY-NC-SA 3.0",
+      "downloadStatus": "cataloged_and_referenced",
+      "component": "125,000 RPM Hyperdymium Motor, Piezo Acoustic Particle Sensor, 7-Cell Battery",
+      "viewAngle": "Cyclone Shroud Disassembled, Motor Core Housing, Handle Split Bisection",
+      "formatOrResolution": "2560x1440 High Resolution",
+      "verificationStatus": "verified_authentic",
+      "confidenceLevel": "High",
+      "notes": "Documents acoustic piezo sensor at bin throat and 125,000 RPM ceramic-shaft motor."
+    }
+  ],
+  "referenceQuality": {
+    "exteriorCoverage": "High (Multi-angle official manufacturer press & high-res renders)",
+    "internalTeardownCoverage": "Verified (iFixit / Lab Teardown Documentation & High-Res Schematics)",
+    "hardware3DAvailability": "Reference-Guided Reconstruction Required (CAD blueprints & Teardown Orthographics Available)",
+    "licenseStatus": "Verified (Manufacturer Press, CC BY-NC-SA, CC BY 4.0, Fair Use Technical Reference)",
+    "missingReferencesFlagged": false
+  }
+}

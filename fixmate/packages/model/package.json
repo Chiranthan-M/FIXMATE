@@ -1,0 +1,10 @@
+{
+  "name": "@fixmate/model",
+  "version": "1.0.0",
+  "description": "FixMate Pure Deterministic Smartphone Teardown Kinematics Engine",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "node --test test/hand-checks.test.js"
+  }
+}

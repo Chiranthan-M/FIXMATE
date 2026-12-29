@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "deviceId": "apple-iphone-17-pro-max",
+  "deviceName": "iPhone 17 Pro Max",
+  "brand": "Apple",
+  "modelNumber": null,
+  "model": {
+    "url": null,
+    "format": null,
+    "role": "none",
+    "status": "missing",
+    "unitScale": 1,
+    "rotationDeg": [0, 0, 0],
+    "center": true,
+    "ground": false,
+    "source": {
+      "label": null,
+      "url": null,
+      "author": null,
+      "license": null,
+      "retrievedAt": null
+    },
+    "notes": "No licensed iPhone 17 Pro Max teardown model has been supplied. The linked Sketchfab item is an iPhone 12 teardown, a different device, and is not used as this device's geometry. This slot intentionally contains no generated or primitive stand-in."
+  },
+  "components": [
+    {
+      "key": "display",
+      "label": "Display assembly",
+      "required": true,
+      "status": "missing",
+      "nodes": [],
+      "subsystem": "display",
+      "aliases": ["display-assembly", "screen"],
+      "source": {
+        "label": null,
+        "url": null,
+        "author": null,
+        "license": null,
+        "retrievedAt": null
+      },
+      "notes": "Awaiting a licensed iPhone 17 Pro Max model with a named display node."
+    },
+    {
+      "key": "battery",
+      "label": "Battery",
+      "required": true,
+      "status": "missing",
+      "nodes": [],
+      "subsystem": "battery",
+      "aliases": ["battery-pack"],
+      "source": {
+        "label": null,
+        "url": null,
+        "author": null,
+        "license": null,
+        "retrievedAt": null
+      },
+      "notes": "Awaiting a licensed iPhone 17 Pro Max model with a named battery node."
+    },
+    {
+      "key": "motherboard",
+      "label": "Motherboard",
+      "required": true,
+      "status": "missing",
+      "nodes": [],
+      "subsystem": "motherboard",
+      "aliases": ["logic-board", "mainboard"],
+      "source": {
+        "label": null,
+        "url": null,
+        "author": null,
+        "license": null,
+        "retrievedAt": null
+      },
+      "notes": "Awaiting a licensed iPhone 17 Pro Max model with a named logic-board node."
+    },
+    {
+      "key": "cameras",
+      "label": "Camera modules",
+      "required": true,
+      "status": "missing",
+      "nodes": [],
+      "subsystem": "camera",
+      "aliases": ["camera", "camera-module"],
+      "source": {
+        "label": null,
+        "url": null,
+        "author": null,
+        "license": null,
+        "retrievedAt": null
+      },
+      "notes": "Awaiting a licensed iPhone 17 Pro Max model with named camera nodes."
+    },
+    {
+      "key": "speakers",
+      "label": "Speakers",
+      "required": true,
+      "status": "missing",
+      "nodes": [],
+      "subsystem": "speaker",
+      "aliases": ["speaker", "loudspeaker", "earpiece"],
+      "source": {
+        "label": null,
+        "url": null,
+        "author": null,
+        "license": null,
+        "retrievedAt": null
+      },
+      "notes": "Awaiting a licensed iPhone 17 Pro Max model with named speaker nodes."
+    },
+    {
+      "key": "frame",
+      "label": "Frame / chassis",
+      "required": true,
+      "status": "missing",
+      "nodes": [],
+      "subsystem": "frame",
+      "aliases": ["chassis", "midframe", "housing"],
+      "source": {
+        "label": null,
+        "url": null,
+        "author": null,
+        "license": null,
+        "retrievedAt": null
+      },
+      "notes": "Awaiting a licensed iPhone 17 Pro Max model with a named frame or chassis node."
+    }
+  ],
+  "metadata": {
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z",
+    "notes": "Device asset slot created for the GLB/GLTF pipeline. No model file, dimensions, node mapping or repair claims are included because no licensed iPhone 17 Pro Max teardown asset was provided. The Sketchfab iPhone 12 teardown is a different device and is recorded as a reference only, not as geometry."
+  }
+}

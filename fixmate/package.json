@@ -1,0 +1,23 @@
+{
+  "name": "fixmate",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "FixMate Universal Smartphone Repair and Teardown Simulator",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "concurrently -n \"DJANGO,VITE\" -c \"green,cyan\" \"python backend/manage.py runserver 0.0.0.0:8000\" \"npm --prefix frontend run dev\"",
+    "dev:public": "concurrently -n \"DJANGO,VITE,TUNNEL\" -c \"green,cyan,magenta\" \"python backend/manage.py runserver 0.0.0.0:8000\" \"npm --prefix frontend run dev\" \"bin\\cloudflared.exe tunnel --url http://localhost:5173\"",
+    "tunnel": "bin\\cloudflared.exe tunnel --url http://localhost:5173",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "python backend/manage.py runserver 0.0.0.0:8000",
+    "build": "cd frontend && npm run build",
+    "test": "node --experimental-strip-types packages/model/test/hand-checks.test.js",
+    "stills": "node scripts/capture-key-moments.js",
+    "audio": "node scripts/generate-audio.js",
+    "django:migrate": "python backend/manage.py migrate",
+    "django:run": "python backend/manage.py runserver 8000"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}

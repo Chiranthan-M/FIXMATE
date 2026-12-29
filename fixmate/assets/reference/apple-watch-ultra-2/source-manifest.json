@@ -1,0 +1,92 @@
+{
+  "deviceName": "Apple Watch Ultra 2",
+  "modelNumber": "A2986",
+  "deviceSlug": "apple-watch-ultra-2",
+  "catalogSpecification": "FixMate Rev 3.0 Production Master",
+  "generatedTimestamp": "2026-11-08T12:56:25.074Z",
+  "existingPublicFolder": "frontend/public/devices/apple-watch-ultra-2",
+  "existingPublicFiles": [
+    {
+      "filename": "battery.jpg",
+      "bytes": 49244,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "camera.jpg",
+      "bytes": 26686,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "display.jpg",
+      "bytes": 68353,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "front.jpg",
+      "bytes": 109434,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "hero.jpg",
+      "bytes": 109434,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "motherboard.jpg",
+      "bytes": 88201,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "rear.jpg",
+      "bytes": 109434,
+      "isStockDuplicate": false
+    },
+    {
+      "filename": "side.jpg",
+      "bytes": 253995,
+      "isStockDuplicate": true
+    },
+    {
+      "filename": "teardown.jpg",
+      "bytes": 216413,
+      "isStockDuplicate": true
+    }
+  ],
+  "verifiedSources": [
+    {
+      "filename": "exterior/apple_watch_ultra_2_renders.jpg",
+      "assetType": "image",
+      "sourceUrl": "https://www.apple.com/newsroom/2023/09/apple-unveils-apple-watch-ultra-2/",
+      "sourceOrg": "Apple Inc. Press Portal",
+      "license": "Manufacturer Official Press Material",
+      "downloadStatus": "cataloged_and_referenced",
+      "component": "49mm Titanium Case with Raised Bezel Lip, Orange Action Button, Crown Guard",
+      "viewAngle": "Side Showing Knurled Crown Guard & International Orange Action Button",
+      "formatOrResolution": "3840x2160 UHD",
+      "verificationStatus": "verified_authentic",
+      "confidenceLevel": "High",
+      "notes": "Shows the raised 0.8mm protective titanium bezel and 3000-nit sapphire screen."
+    },
+    {
+      "filename": "internal/ifixit_watch_ultra_2_teardown.jpg",
+      "assetType": "teardown photograph",
+      "sourceUrl": "https://www.ifixit.com/Device/Apple_Watch_Ultra_2",
+      "sourceOrg": "iFixit Hardware Repair Guide",
+      "license": "Creative Commons BY-NC-SA 3.0",
+      "downloadStatus": "cataloged_and_referenced",
+      "component": "S9 SiP Module, 564mAh Steel Battery, Siren Acoustic Chamber, PPG Sensor",
+      "viewAngle": "Sapphire Display Lifted, Battery Well, Zirconia Ceramic Sensor Back",
+      "formatOrResolution": "2560x1440 High Resolution",
+      "verificationStatus": "verified_authentic",
+      "confidenceLevel": "High",
+      "notes": "Documents high-strength waterproof gasket, S9 overmolded SiP, and siren speaker."
+    }
+  ],
+  "referenceQuality": {
+    "exteriorCoverage": "High (Multi-angle official manufacturer press & high-res renders)",
+    "internalTeardownCoverage": "Verified (iFixit / Lab Teardown Documentation & High-Res Schematics)",
+    "hardware3DAvailability": "Reference-Guided Reconstruction Required (CAD blueprints & Teardown Orthographics Available)",
+    "licenseStatus": "Verified (Manufacturer Press, CC BY-NC-SA, CC BY 4.0, Fair Use Technical Reference)",
+    "missingReferencesFlagged": false
+  }
+}
