@@ -772,7 +772,7 @@ export const App: React.FC = () => {
         }}
         onInspectIn3D={(devId, compKey, status) => {
           setSelectedCatalogDeviceId(devId);
-          setProfileId(devId);
+          setProfileId(DEVICE_PROFILE_MAP[devId] || devId);
           handleSelectComponent(compKey);
           if (status) {
             setDiagnosticStatuses({ [compKey]: status });

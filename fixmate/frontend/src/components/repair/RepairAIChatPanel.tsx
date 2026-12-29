@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Sparkles, Send, X, Bot, User, Wrench, AlertTriangle, Loader2 } from 'lucide-react';
 import { apiService } from '../../services/api';
+import { FormattedAIMarkdown } from '../ai/FormattedAIMarkdown';
 
 export interface RepairAIContext {
   deviceName?: string;
@@ -24,54 +25,6 @@ interface Props {
   deviceId: string;
   context?: RepairAIContext;
 }
-
-function renderInline(text: string) {
-  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean).map((part, index) => {
-    if (part.startsWith('**') && part.endsWith('**')) {
-      return <strong key={index} className="font-bold">{part.slice(2, -2)}</strong>;
-    }
-    if (part.startsWith('`') && part.endsWith('`')) {
-      return <code key={index} className="rounded bg-studio-surfaceSecondary px-1 py-0.5 font-mono text-[0.9em]">{part.slice(1, -1)}</code>;
-    }
-    return <React.Fragment key={index}>{part}</React.Fragment>;
-  });
-}
-
-const FormattedMessage: React.FC<{ text: string }> = ({ text }) => (
-  <div className="space-y-1.5">
-    {text.split('\n').map((line, index) => {
-      const trimmed = line.trim();
-      if (!trimmed) return <div key={index} className="h-1" />;
-      if (trimmed.startsWith('### ')) {
-        return <h4 key={index} className="text-xs font-bold text-studio-text mt-2">{renderInline(trimmed.slice(4))}</h4>;
-      }
-      if (trimmed.startsWith('## ')) {
-        return <h3 key={index} className="text-sm font-bold text-studio-text mt-2">{renderInline(trimmed.slice(3))}</h3>;
-      }
-      if (trimmed.startsWith('# ')) {
-        return <h3 key={index} className="text-sm font-bold text-studio-text mt-2">{renderInline(trimmed.slice(2))}</h3>;
-      }
-      if (trimmed.startsWith('• ') || trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
-        return (
-          <div key={index} className="flex gap-1.5">
-            <span className="text-studio-accent shrink-0">•</span>
-            <span>{renderInline(trimmed.slice(2))}</span>
-          </div>
-        );
-      }
-      const numbered = trimmed.match(/^(\d+)\.\s+(.*)$/);
-      if (numbered) {
-        return (
-          <div key={index} className="flex gap-1.5">
-            <span className="font-mono font-bold text-studio-accent shrink-0">{numbered[1]}.</span>
-            <span>{renderInline(numbered[2])}</span>
-          </div>
-        );
-      }
-      return <p key={index}>{renderInline(trimmed)}</p>;
-    })}
-  </div>
-);
 
 const uniqueId = () => `msg_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
@@ -284,7 +237,7 @@ export const RepairAIChatPanel: React.FC<Props> = ({ open, onClose, deviceId, co
                 {message.role === 'user' ? (
                   <p className="whitespace-pre-wrap">{message.text}</p>
                 ) : message.text ? (
-                  <FormattedMessage text={message.text} />
+                  <FormattedAIMarkdown text={message.text} compact />
                 ) : (
                   <span className="inline-flex items-center gap-1.5 text-studio-muted font-mono text-[11px]">
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />

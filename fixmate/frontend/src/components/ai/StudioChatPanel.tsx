@@ -20,6 +20,7 @@ import { apiService } from '../../services/api';
 import { getComponentRepairInfo, getDeviceRepairSummary } from '../../data/componentRepairInfo';
 import { createProceduralComponent, inferSubsystemFromMeshId } from '../../data/proceduralComponents';
 import type { Lab3DPart, Lab3DStudioAction } from '../studio3d/HardwareLab3DStudio';
+import { FormattedAIMarkdown } from './FormattedAIMarkdown';
 
 interface ChatMessage {
   id: string;
@@ -159,45 +160,6 @@ function localAnswer(query: string, profile: DeviceProfile, matches: ComponentDe
     ...Array.from(new Set(profile.components.map((comp) => comp.subsystem))).map((subsystem) => `• ${subsystem}`)
   ].join('\n');
 }
-
-function renderInline(text: string) {
-  return text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean).map((part, index) => {
-    if (part.startsWith('**') && part.endsWith('**')) {
-      return <strong key={index} className="font-semibold text-studio-text">{part.slice(2, -2)}</strong>;
-    }
-    return <React.Fragment key={index}>{part}</React.Fragment>;
-  });
-}
-
-const MessageBody: React.FC<{ text: string }> = ({ text }) => (
-  <div className="space-y-1">
-    {text.split('\n').map((line, index) => {
-      const trimmed = line.trim();
-      if (!trimmed) return <div key={index} className="h-1.5" />;
-      if (trimmed.startsWith('### ')) {
-        return <h4 key={index} className="text-[11px] font-bold text-studio-text pt-1">{renderInline(trimmed.slice(4))}</h4>;
-      }
-      if (/^\d+\.\s/.test(trimmed)) {
-        const match = trimmed.match(/^(\d+)\.\s+(.*)$/);
-        return (
-          <div key={index} className="flex gap-1.5">
-            <span className="font-mono font-bold text-studio-accent shrink-0">{match?.[1]}.</span>
-            <span>{renderInline(match?.[2] || '')}</span>
-          </div>
-        );
-      }
-      if (trimmed.startsWith('• ') || trimmed.startsWith('* ') || trimmed.startsWith('- ')) {
-        return (
-          <div key={index} className="flex gap-1.5">
-            <span className="text-studio-accent">•</span>
-            <span>{renderInline(trimmed.slice(2))}</span>
-          </div>
-        );
-      }
-      return <p key={index}>{renderInline(trimmed)}</p>;
-    })}
-  </div>
-);
 
 const LAB_PART_SUBSYSTEM_OVERRIDE: Record<string, SubsystemGroup> = {
   taptic: 'speaker',
@@ -655,7 +617,7 @@ export const StudioChatPanel: React.FC<Props> = ({
                             Reading the repair record…
                           </span>
                         ) : (
-                          <MessageBody text={message.text} />
+                          <FormattedAIMarkdown text={message.text} compact />
                         )}
                       </div>
                       {!!message.componentIds?.length && (

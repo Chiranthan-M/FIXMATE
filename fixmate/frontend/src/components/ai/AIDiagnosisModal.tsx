@@ -82,6 +82,12 @@ export const AIDiagnosisModal: React.FC<Props> = ({
   const [feedbackState, setFeedbackState] = useState<'helpful' | 'not_helpful' | null>(null);
 
   useEffect(() => {
+    if (isOpen) {
+      setActiveTab(initialMode);
+    }
+  }, [isOpen, initialMode]);
+
+  useEffect(() => {
     if (initialDeviceId) {
       setSelectedDevice(initialDeviceId);
     }
@@ -897,7 +903,7 @@ export const AIDiagnosisModal: React.FC<Props> = ({
                   <Sparkles className="w-10 h-10 text-studio-accent opacity-40 mb-3" />
                   <h4 className="text-sm font-semibold text-studio-text">Describe a hardware failure to begin diagnosis</h4>
                   <p className="text-xs text-studio-muted mt-1 max-w-sm">
-                    FixMate AI cross-references verified component architecture, multimeter probe sequences, and Samsung Galaxy M31s hardware diagnostics.
+                    FixMate AI cross-references verified component architecture, multimeter probe sequences, and {CATALOG_DEVICE_DATA[selectedDevice]?.name || 'device-specific'} hardware diagnostics.
                   </p>
                 </div>
               )}

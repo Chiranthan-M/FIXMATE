@@ -23,6 +23,7 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 import { apiService } from '../../services/api';
 import { FixMatePip } from '../studio3d/FixMatePip';
+import { FormattedAIMarkdown } from './FormattedAIMarkdown';
 
 interface Message {
   id: string;
@@ -41,55 +42,10 @@ interface Props {
   onNavigateToGuide?: (deviceId: string, guideId: string) => void;
 }
 
-function renderInlineMarkdown(text: string) {
-  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean).map((part, index) => {
-    if (part.startsWith('**') && part.endsWith('**')) {
-      return <strong key={index} className="font-bold">{part.slice(2, -2)}</strong>;
-    }
-    if (part.startsWith('`') && part.endsWith('`')) {
-      return <code key={index} className="rounded bg-studio-surfaceSecondary px-1 py-0.5 font-mono text-[0.9em]">{part.slice(1, -1)}</code>;
-    }
-    return <React.Fragment key={index}>{part}</React.Fragment>;
-  });
-}
-
-const FormattedMessage: React.FC<{ text: string }> = ({ text }) => (
-  <div className="space-y-1.5">
-    {text.split('\n').map((line, index) => {
-      const trimmed = line.trim();
-      if (!trimmed) return <div key={index} className="h-1" />;
-      if (trimmed.startsWith('### ')) {
-        return <h4 key={index} className="text-sm font-bold text-studio-text">{renderInlineMarkdown(trimmed.slice(4))}</h4>;
-      }
-      if (trimmed.startsWith('# ')) {
-        return <h3 key={index} className="text-base font-bold text-studio-text">{renderInlineMarkdown(trimmed.slice(2))}</h3>;
-      }
-      if (trimmed.startsWith('â€¢ ') || trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
-        return (
-          <div key={index} className="flex gap-1.5">
-            <span className="text-studio-accent">â€¢</span>
-            <span>{renderInlineMarkdown(trimmed.slice(2))}</span>
-          </div>
-        );
-      }
-      const numbered = trimmed.match(/^(\d+)\.\s+(.*)$/);
-      if (numbered) {
-        return (
-          <div key={index} className="flex gap-1.5">
-            <span className="font-mono font-bold text-studio-accent">{numbered[1]}.</span>
-            <span>{renderInlineMarkdown(numbered[2])}</span>
-          </div>
-        );
-      }
-      return <p key={index}>{renderInlineMarkdown(trimmed)}</p>;
-    })}
-  </div>
-);
-
 const WELCOME_MESSAGE: Message = {
   id: 'welcome',
   sender: 'ai',
-  text: `Hi â€” I'm **FixMate AI**, one assistant for the entire device catalogue.\n\nAsk me about any brand or model, compare generations, explain a symptom, or ask which repair path is realistic. Name the device in your question (for example **iPhone 15**, **Galaxy S24 Ultra** or **Pixel 9 Pro**) and I'll detect it automatically.\n\nI only reference parts, guides and 3D records that actually exist in FixMate's verified catalogue â€” if a model has no teardown or guide, I'll say so.`,
+  text: `Hi — I'm **FixMate AI**, one assistant for the entire device catalogue.\n\nAsk me about any brand or model, compare generations, explain a symptom, or ask which repair path is realistic. Name the device in your question (for example **iPhone 15**, **Galaxy S24 Ultra** or **Pixel 9 Pro**) and I'll detect it automatically.\n\nI only reference parts, guides and 3D records that actually exist in FixMate's verified catalogue — if a model has no teardown or guide, I'll say so.`,
   timestamp: 'Now'
 };
 
@@ -104,13 +60,22 @@ export const AIAssistantView: React.FC<Props> = ({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  // Chat conversation threads
+  // Per-thread conversation state so switching/starting threads isolates history
   const [threads, setThreads] = useState([
     { id: '1', title: 'New conversation', date: 'Just now' }
   ]);
   const [activeThreadId, setActiveThreadId] = useState('1');
+  const [threadMessages, setThreadMessages] = useState<Record<string, Message[]>>({
+    '1': [WELCOME_MESSAGE]
+  });
 
-  const [messages, setMessages] = useState<Message[]>([WELCOME_MESSAGE]);
+  const messages = threadMessages[activeThreadId] || [WELCOME_MESSAGE];
+  const updateActiveMessages = (updater: (prev: Message[]) => Message[], threadId = activeThreadId) => {
+    setThreadMessages((prevMap) => ({
+      ...prevMap,
+      [threadId]: updater(prevMap[threadId] || [WELCOME_MESSAGE])
+    }));
+  };
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -129,6 +94,7 @@ export const AIAssistantView: React.FC<Props> = ({
         content: message.text
       }));
 
+    const targetThreadId = activeThreadId;
     const userMessage: Message = {
       id: `msg_${Date.now()}`,
       sender: 'user',
@@ -137,7 +103,12 @@ export const AIAssistantView: React.FC<Props> = ({
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
 
-    setMessages((prev) => [...prev, userMessage]);
+    updateActiveMessages((prev) => [...prev, userMessage], targetThreadId);
+    setThreads((prev) => prev.map((t) => (
+      t.id === targetThreadId && t.title === 'New conversation'
+        ? { ...t, title: textToSend.slice(0, 36) + (textToSend.length > 36 ? '...' : '') }
+        : t
+    )));
     setInputQuery('');
     const curImg = attachedImage;
     setAttachedImage(null);
@@ -145,7 +116,7 @@ export const AIAssistantView: React.FC<Props> = ({
 
     const aiMessageId = `msg_${Date.now() + 1}`;
     let accumulated = '';
-    setMessages((prev) => [
+    updateActiveMessages((prev) => [
       ...prev,
       {
         id: aiMessageId,
@@ -154,7 +125,7 @@ export const AIAssistantView: React.FC<Props> = ({
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         isStreaming: true
       }
-    ]);
+    ], targetThreadId);
 
     try {
       const metadata = await apiService.streamAIChat(
@@ -166,9 +137,9 @@ export const AIAssistantView: React.FC<Props> = ({
         {
           onDelta: (delta) => {
             accumulated += delta;
-            setMessages((prev) => prev.map((message) => (
+            updateActiveMessages((prev) => prev.map((message) => (
               message.id === aiMessageId ? { ...message, text: accumulated } : message
-            )));
+            )), targetThreadId);
           }
         }
       );
@@ -177,7 +148,7 @@ export const AIAssistantView: React.FC<Props> = ({
         throw new Error('The assistant returned an empty response');
       }
 
-      setMessages((prev) => prev.map((message) => (
+      updateActiveMessages((prev) => prev.map((message) => (
         message.id === aiMessageId
           ? {
               ...message,
@@ -188,10 +159,10 @@ export const AIAssistantView: React.FC<Props> = ({
               suggestedGuideId: metadata?.guide_ids?.[0]
             }
           : message
-      )));
+      )), targetThreadId);
     } catch (err) {
       console.warn('[AI Assistant] Streaming response failed:', err);
-      setMessages((prev) => prev.map((message) => (
+      updateActiveMessages((prev) => prev.map((message) => (
         message.id === aiMessageId
           ? {
               ...message,
@@ -199,7 +170,7 @@ export const AIAssistantView: React.FC<Props> = ({
               isStreaming: false
             }
           : message
-      )));
+      )), targetThreadId);
     } finally {
       setIsGenerating(false);
     }
@@ -239,8 +210,8 @@ export const AIAssistantView: React.FC<Props> = ({
             onClick={() => {
               const newId = String(Date.now());
               setThreads((prev) => [{ id: newId, title: 'New conversation', date: 'Just now' }, ...prev]);
+              setThreadMessages((prev) => ({ ...prev, [newId]: [WELCOME_MESSAGE] }));
               setActiveThreadId(newId);
-              setMessages([WELCOME_MESSAGE]);
             }}
             className="p-1.5 rounded-lg border border-studio-border hover:bg-studio-surfaceSecondary text-studio-muted hover:text-studio-text transition-colors shadow-xs fm-variant-icon"
             title="Start new conversation"
@@ -260,7 +231,7 @@ export const AIAssistantView: React.FC<Props> = ({
             </div>
             <div className="min-w-0">
               <p className="text-xs font-bold text-studio-text">All FixMate devices</p>
-              <p className="text-[10px] font-mono text-studio-muted leading-snug">One assistant Â· detects the model from your question</p>
+              <p className="text-[10px] font-mono text-studio-muted leading-snug">One assistant · detects the model from your question</p>
             </div>
           </div>
         </div>
@@ -321,7 +292,7 @@ export const AIAssistantView: React.FC<Props> = ({
 
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-mono text-studio-muted hidden sm:inline-block">
-              All devices Â· auto-detects the model
+              All devices · auto-detects the model
             </span>
           </div>
         </div>
@@ -373,7 +344,7 @@ export const AIAssistantView: React.FC<Props> = ({
                         </span>
                       ) : (
                         <>
-                          <FormattedMessage text={msg.text} />
+                          <FormattedAIMarkdown text={msg.text} />
                           {msg.isStreaming && (
                             <span className="inline-block w-1.5 h-4 ml-0.5 align-middle bg-studio-accent animate-pulse" aria-label="Response streaming" />
                           )}
