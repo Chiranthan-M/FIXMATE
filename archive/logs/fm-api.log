@@ -1,0 +1,10 @@
+[22/Nov/2026 12:16:59] "GET /api/categories/ HTTP/1.1" 200 2478
+[22/Nov/2026 12:17:21] "GET /api/categories/ HTTP/1.1" 200 2478
+[22/Nov/2026 12:17:30] "GET /api/categories/ HTTP/1.1" 200 2478
+[22/Nov/2026 12:17:30] "GET /api/manufacturers/ HTTP/1.1" 200 11992
+[22/Nov/2026 12:17:30] "GET /api/devices/? HTTP/1.1" 200 146598
+[22/Nov/2026 12:17:30] "GET /api/repair-guides/ HTTP/1.1" 200 13204
+[22/Nov/2026 12:17:32] "GET /api/repair-guides/steam-deck-thumbstick-replacement/ HTTP/1.1" 200 3743
+[22/Nov/2026 12:17:32] "GET /api/repair-guides/dji-air-3s-battery-replacement/ HTTP/1.1" 200 1843
+[22/Nov/2026 12:17:32] "GET /api/repair-guides/canon-eos-r6-mark-ii-battery-replacement/ HTTP/1.1" 200 1889
+[22/Nov/2026 12:17:32] "GET /api/repair-guides/motorola-edge-50-ultra-battery-replacement/ HTTP/1.1" 200 1889
